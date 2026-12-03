@@ -268,6 +268,16 @@ tr.cur td { background: var(--lapis-soft); }
   .stepper input { font-size: 22px; }
 }
 
+/* site footer: maker credit + disclaimer */
+.site-foot { border-top: 1px solid var(--line); background: var(--surface); }
+.site-foot .wrap { padding-block: 26px 88px; display: grid; gap: 8px; text-align: center; justify-items: center; color: var(--muted); font-size: 13.5px; }
+.site-foot p { max-width: 62ch; }
+.site-foot .maker { font-size: 15px; color: var(--fg); }
+.site-foot .maker b { color: var(--lapis); }
+.site-foot .heart { color: var(--warn); }
+.site-foot .fine { font-size: 12px; line-height: 1.7; opacity: .85; }
+main .wrap { padding-bottom: 40px; }
+
 /* zoomable images */
 figure.map a, .guides .scroll img { cursor: zoom-in; }
 /* lightbox */
@@ -1328,6 +1338,22 @@ footer.src li { break-inside: avoid; }
   </section>
 </div>
 </main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p class="maker">
+      <span class="k">Made with <span class="heart" aria-hidden="true">♥</span> by <b>윈디 (Windy)</b> · <b>#1017</b> 서버</span>
+      <span class="e">Made with <span class="heart" aria-hidden="true">♥</span> by <b>Windy</b> · Server <b>#1017</b></span>
+      <span class="j">Made with <span class="heart" aria-hidden="true">♥</span> by <b>Windy（ウィンディ）</b>・<b>#1017</b> サーバー</span>
+    </p>
+    <p class="k">연맹원을 위해 만든 비공식 팬 가이드입니다. 틀린 내용이나 제안은 게임 안에서 #1017 서버 윈디에게 알려 주세요.</p>
+    <p class="e">An unofficial fan guide made for alliance members. Spotted a mistake or have an idea? Message Windy on server #1017 in game.</p>
+    <p class="j">連盟メンバーのために作った非公式ファンガイドです。誤りやご意見は、ゲーム内で#1017サーバーのWindyまでお知らせください。</p>
+    <p class="fine k">정보 출처: Last War 공식 위키 · Cpt Hedgehog's Battle HQ · 마지막 업데이트 2026-12-04<br>Last War: Survival 및 FunFly Pte. Ltd.와 관련이 없습니다. 게임 이미지와 상표의 권리는 각 소유자에게 있습니다.</p>
+    <p class="fine e">Sources: official Last War wiki · Cpt Hedgehog's Battle HQ · Last updated 2026-12-04<br>Not affiliated with Last War: Survival or FunFly Pte. Ltd. Game images and trademarks belong to their owners.</p>
+    <p class="fine j">情報元：Last War 公式Wiki・Cpt Hedgehog's Battle HQ・最終更新 2026-12-04<br>Last War: Survival および FunFly Pte. Ltd. とは関係ありません。ゲーム画像と商標の権利は各権利者に帰属します。</p>
+  </div>
+</footer>
 
 <div class="lb" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Image">
   <div class="lb-bar">
