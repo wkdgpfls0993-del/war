@@ -95,7 +95,14 @@ a { color: var(--lapis); }
 .lang button { border: 0; background: transparent; color: var(--muted); font: inherit; font-weight: 600; letter-spacing: .04em; padding: 2px 4px; border-radius: 4px; cursor: pointer; }
 .lang button:hover { color: var(--fg); }
 .lang button[aria-pressed="true"] { color: var(--fg); background: var(--surface-2); }
-@media (max-width: 460px) { .tabs button { font-size: 14px; padding-inline: 7px; } .lang .globe { display: none; } .top .eyebrow { padding-right: 120px; } }
+.tabs .short { display: none; }
+@media (max-width: 600px) {
+  .tabs { flex: 1; gap: 0; overflow: visible; }
+  .tabs button { flex: 1 1 0; min-width: 0; font-size: 14.5px; padding: 13px 2px 11px; text-align: center; }
+  .tabs .full { display: none; }
+  .tabs .short { display: inline; }
+}
+@media (max-width: 460px) { .lang .globe { display: none; } .top .eyebrow { padding-right: 120px; } }
 
 main .wrap { padding-block: 28px 64px; display: grid; gap: 36px; }
 section.block { display: grid; gap: 14px; min-width: 0; }
@@ -119,6 +126,11 @@ table { border-collapse: collapse; width: 100%; font-size: 14px; font-variant-nu
 th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
 th { background: var(--surface-2); font-size: 12.5px; font-weight: 600; color: var(--muted); white-space: nowrap; }
 tr:last-child td { border-bottom: 0; }
+/* readability: zebra rows, a bolder first column, hover highlight */
+tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--surface-2) 45%, var(--surface)); }
+tbody tr:hover td { background: var(--lapis-soft); }
+tbody td:first-child { font-weight: 600; }
+td { line-height: 1.55; }
 td.n, th.n { text-align: right; white-space: nowrap; }
 th.n, td.n { padding-right: 20px; }
 td.nowrap { white-space: nowrap; }
@@ -246,25 +258,35 @@ figure.map figcaption { font-size: 12.5px; color: var(--muted); }
 .dr.ok { color: var(--ok); }
 .dr.mid { color: var(--gold); }
 .dr.bad { color: var(--warn); }
-tr.cur td { background: var(--lapis-soft); }
+tbody tr.cur td { background: var(--lapis-soft); box-shadow: inset 3px 0 0 var(--gold); }
 
 /* phone: tables with 3+ columns become stacked label/value rows */
 @media (max-width: 600px) {
-  table { font-size: 13.5px; }
-  th, td { padding: 8px 10px; }
+  table { font-size: 14px; }
+  th, td { padding: 9px 10px; }
+  th.n, td.n { padding-right: 12px; }
+  /* 2-column tables: keep the label column narrow so the content gets the room */
+  table:not(.stack) td:first-child { width: 34%; }
+  /* text-heavy tables become a stack of cards */
+  .tbl:has(table.stack) { background: var(--surface-2); border: 0; overflow: visible; }
   table.stack thead { display: none; }
-  table.stack, table.stack tbody, table.stack tr { display: block; width: 100%; }
-  table.stack tr { border-bottom: 1px solid var(--line); padding: 6px 0; }
-  table.stack tr:last-child { border-bottom: 0; }
-  table.stack td { display: grid; grid-template-columns: minmax(5.5em, 32%) 1fr; gap: 10px; border: 0; padding: 3px 12px; text-align: left !important; white-space: normal !important; }
-  table.stack td::before { color: var(--muted); font-size: 12px; font-weight: 600; line-height: 1.6; }
+  table.stack, table.stack tbody { display: grid; gap: 8px; width: 100%; }
+  table.stack tr { display: block; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px 8px; }
+  table.stack tr td, table.stack tbody tr:nth-child(even) td, table.stack tbody tr:hover td { background: transparent; }
+  table.stack td { display: grid; grid-template-columns: 6.2em 1fr; gap: 10px; border: 0; padding: 3px 0; text-align: left !important; white-space: normal !important; font-weight: 400; }
+  table.stack td::before { color: var(--muted); font-size: 12px; font-weight: 600; line-height: 1.75; }
   html:not([data-lang="en"]):not([data-lang="ja"]) table.stack td[data-lk]::before { content: attr(data-lk); }
   html[data-lang="en"] table.stack td[data-le]::before { content: attr(data-le); }
   html[data-lang="ja"] table.stack td[data-lj]::before { content: attr(data-lj); }
-  table.stack td:not([data-lk]) { display: block; }
-  table.stack td.pn { display: grid; }
-  table.stack td.pn .pi { width: 28px; height: 28px; }
-  .tbl.tall { max-height: none; }
+  /* first cell = card title */
+  table.stack td:first-child { display: flex; align-items: baseline; gap: 8px; font-size: 16px; font-weight: 700; color: var(--lapis); padding: 0 0 6px; margin-bottom: 4px; border-bottom: 1px dashed var(--line); }
+  table.stack td:first-child::before { font-size: 11.5px; line-height: 1; }
+  table.stack td.pn:first-child, table.stack td.pn { display: flex; align-items: center; gap: 8px; }
+  table.stack td.pn .pi { width: 30px; height: 30px; margin: 0; }
+  /* section rows inside a stacked table (e.g. Offense / Support / Development) */
+  table.stack tr:has(td[colspan]) { background: transparent; border: 0; padding: 8px 2px 0; }
+  table.stack td[colspan] { display: block; border: 0; padding: 0; margin: 0; font-size: 14px; }
+  table.stack td[colspan]::before { content: none !important; }
   .stepper input { font-size: 22px; }
 }
 
@@ -331,10 +353,10 @@ footer.src li { break-inside: avoid; }
 <nav class="bar" aria-label="View">
   <div class="wrap">
     <div class="tabs" role="tablist">
-      <button id="tab-overview" role="tab" aria-selected="true" data-view="overview"><span class="k">전체 요약</span><span class="e">Overview</span><span class="j">全体まとめ</span></button>
-      <button id="tab-cal" role="tab" aria-selected="false" data-view="cal"><span class="k">시즌 캘린더</span><span class="e">Calendar</span><span class="j">カレンダー</span></button>
-      <button id="tab-details" role="tab" aria-selected="false" data-view="details"><span class="k">파트별 세부</span><span class="e">Details by part</span><span class="j">パート別詳細</span></button>
-      <button id="tab-calc" role="tab" aria-selected="false" data-view="calc"><span class="k">내성 계산기</span><span class="e">Resistance calc</span><span class="j">耐性計算</span></button>
+      <button id="tab-overview" role="tab" aria-selected="true" data-view="overview"><span class="k"><span class="full">전체 요약</span><span class="short">요약</span></span><span class="e"><span class="full">Overview</span><span class="short">Overview</span></span><span class="j"><span class="full">全体まとめ</span><span class="short">概要</span></span></button>
+      <button id="tab-cal" role="tab" aria-selected="false" data-view="cal"><span class="k"><span class="full">시즌 캘린더</span><span class="short">캘린더</span></span><span class="e"><span class="full">Calendar</span><span class="short">Calendar</span></span><span class="j"><span class="full">カレンダー</span><span class="short">日程</span></span></button>
+      <button id="tab-details" role="tab" aria-selected="false" data-view="details"><span class="k"><span class="full">파트별 세부</span><span class="short">세부</span></span><span class="e"><span class="full">Details by part</span><span class="short">Details</span></span><span class="j"><span class="full">パート別詳細</span><span class="short">詳細</span></span></button>
+      <button id="tab-calc" role="tab" aria-selected="false" data-view="calc"><span class="k"><span class="full">내성 계산기</span><span class="short">계산기</span></span><span class="e"><span class="full">Resistance calc</span><span class="short">Calc</span></span><span class="j"><span class="full">耐性計算</span><span class="short">計算</span></span></button>
     </div>
 
   </div>
@@ -1682,7 +1704,8 @@ footer.src li { break-inside: avoid; }
       if (cells.length && cells.every(function (c) { return c.classList.contains('n'); })) th.classList.add('n');
     });
     /* phone layout: tables with 3+ columns stack into label/value rows; labels come from the header in each language */
-    if (heads.length >= 3) {
+    var hasText = Array.prototype.some.call(heads, function (th, i) { return i > 0 && !th.classList.contains('n'); });
+    if (heads.length >= 3 && hasText) {
       t.classList.add('stack');
       var labels = Array.prototype.map.call(heads, function (th) {
         function pick(c) { var s = th.querySelector('.' + c); return (s ? s.textContent : th.textContent).trim(); }
