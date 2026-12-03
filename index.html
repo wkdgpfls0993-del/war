@@ -11,6 +11,17 @@ img { max-width: 100%; }
 [hidden] { display: none !important; }
 </style>
 <title>Last War S7 Guide</title>
+<meta name="description" content="라스트워 시즌7 「황금 제국으로의 귀환」 연맹 가이드 · 일정, 시즌 캘린더, 전투 계획, 내성 계산기 (한국어 · English · 日本語)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Last War S7 Guide">
+<meta property="og:title" content="Last War S7 Guide · 황금 제국으로의 귀환">
+<meta property="og:description" content="일정 · 시즌 캘린더 · 전투 계획 · 내성 계산기 | 한국어 · English · 日本語">
+<meta property="og:url" content="https://lastwar-nvll-guide.vercel.app/">
+<meta property="og:image" content="https://lastwar-nvll-guide.vercel.app/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://lastwar-nvll-guide.vercel.app/og-image.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Sans+JP:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap">
@@ -61,7 +72,9 @@ a { color: var(--lapis); }
 :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 
 .top { background: var(--surface); border-bottom: 1px solid var(--line); }
-.top .wrap { padding-block: 28px 20px; display: grid; gap: 10px; }
+.top .wrap { padding-block: 28px 20px; display: grid; gap: 10px; position: relative; }
+.top .lang { position: absolute; top: 14px; right: max(16px, env(safe-area-inset-right, 0px)); background: var(--surface); }
+.top .eyebrow { padding-right: 150px; }
 .eyebrow { font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); }
 .top h1 { font-size: clamp(26px, 5vw, 38px); font-weight: 700; }
 .top h1 .s7 { color: var(--lapis); }
@@ -82,7 +95,7 @@ a { color: var(--lapis); }
 .lang button { border: 0; background: transparent; color: var(--muted); font: inherit; font-weight: 600; letter-spacing: .04em; padding: 2px 4px; border-radius: 4px; cursor: pointer; }
 .lang button:hover { color: var(--fg); }
 .lang button[aria-pressed="true"] { color: var(--fg); background: var(--surface-2); }
-@media (max-width: 460px) { .tabs button { font-size: 14px; padding-inline: 7px; } .lang .globe { display: none; } }
+@media (max-width: 460px) { .tabs button { font-size: 14px; padding-inline: 7px; } .lang .globe { display: none; } .top .eyebrow { padding-right: 120px; } }
 
 main .wrap { padding-block: 28px 64px; display: grid; gap: 36px; }
 section.block { display: grid; gap: 14px; min-width: 0; }
@@ -284,6 +297,14 @@ footer.src li { break-inside: avoid; }
 
 <header class="top">
   <div class="wrap">
+    <div class="lang" role="group" aria-label="Language / 언어 / 言語">
+      <svg class="globe" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M1.5 8h13M8 1.5c2 2 2.8 4.2 2.8 6.5S10 12.5 8 14.5M8 1.5C6 3.5 5.2 5.7 5.2 8S6 12.5 8 14.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+      <button id="lang-ko" aria-pressed="true" data-lang="ko" title="한국어">KO</button>
+      <span class="sep" aria-hidden="true">/</span>
+      <button id="lang-en" aria-pressed="false" data-lang="en" title="English">EN</button>
+      <span class="sep" aria-hidden="true">/</span>
+      <button id="lang-ja" aria-pressed="false" data-lang="ja" title="日本語">JA</button>
+    </div>
     <div class="eyebrow">Last War: Survival · Season 7</div>
     <h1><span class="k"><span class="s7">S7</span> 황금 제국으로의 귀환</span><span class="e"><span class="s7">S7</span> Return to the Golden Realm</span><span class="j"><span class="s7">S7</span> 黄金の幻邦、再び</span></h1>
     <p class="sub k">연맹원 공유용 시즌 가이드. 일정과 수치는 공식 위키를 우선했고, 세부 내용은 Cpt Hedge 가이드를 참고했습니다. 한국어 명칭은 공식 위키 표기를 따릅니다.</p>
@@ -301,17 +322,11 @@ footer.src li { break-inside: avoid; }
   <div class="wrap">
     <div class="tabs" role="tablist">
       <button id="tab-overview" role="tab" aria-selected="true" data-view="overview"><span class="k">전체 요약</span><span class="e">Overview</span><span class="j">全体まとめ</span></button>
+      <button id="tab-cal" role="tab" aria-selected="false" data-view="cal"><span class="k">시즌 캘린더</span><span class="e">Calendar</span><span class="j">カレンダー</span></button>
       <button id="tab-details" role="tab" aria-selected="false" data-view="details"><span class="k">파트별 세부</span><span class="e">Details by part</span><span class="j">パート別詳細</span></button>
       <button id="tab-calc" role="tab" aria-selected="false" data-view="calc"><span class="k">내성 계산기</span><span class="e">Resistance calc</span><span class="j">耐性計算</span></button>
     </div>
-    <div class="lang" role="group" aria-label="Language / 언어 / 言語">
-      <svg class="globe" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M1.5 8h13M8 1.5c2 2 2.8 4.2 2.8 6.5S10 12.5 8 14.5M8 1.5C6 3.5 5.2 5.7 5.2 8S6 12.5 8 14.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
-      <button id="lang-ko" aria-pressed="true" data-lang="ko" title="한국어">KO</button>
-      <span class="sep" aria-hidden="true">/</span>
-      <button id="lang-en" aria-pressed="false" data-lang="en" title="English">EN</button>
-      <span class="sep" aria-hidden="true">/</span>
-      <button id="lang-ja" aria-pressed="false" data-lang="ja" title="日本語">JA</button>
-    </div>
+
   </div>
 </nav>
 
@@ -404,31 +419,6 @@ footer.src li { break-inside: avoid; }
     </table></div>
   </section>
 
-  <section class="block" id="season-cal">
-    <h2><span class="k">시즌 캘린더</span><span class="e">Season calendar</span><span class="j">シーズンカレンダー</span></h2>
-    <div class="cal-ctl">
-      <label for="cal-start"><span class="k">우리 서버 시즌 시작일 (1일차)</span><span class="e">Your server's season start (day 1)</span><span class="j">自サーバーのシーズン開始日（1日目）</span></label>
-      <input id="cal-start" type="date" value="2027-01-04">
-      <button type="button" id="cal-reset"><span class="k">기본값(2027-01-04)</span><span class="e">Default (2027-01-04)</span><span class="j">初期値（2027-01-04）</span></button>
-      <span class="cal-note" id="cal-note"></span>
-    </div>
-    <div class="cal-month" id="cal-month">
-      <div class="cal-head">
-        <button type="button" class="cal-nav" id="cal-prev" aria-label="Previous month / 이전 달 / 前の月"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        <h3 id="cal-title" aria-live="polite"></h3>
-        <button type="button" class="cal-nav" id="cal-next" aria-label="Next month / 다음 달 / 次の月"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      </div>
-      <div class="cal-dows" id="cal-dows"></div>
-      <div class="cal-viewport"><div class="cal-grid" id="cal-grid"></div></div>
-      <p class="cal-swipe-hint"><span class="k">화살표를 누르거나 달력을 옆으로 밀어 달을 넘기세요.</span><span class="e">Use the arrows or swipe the calendar to change month.</span><span class="j">矢印をタップするか、カレンダーを横にスワイプして月を切り替えます。</span></p>
-    </div>
-    <div class="cal-legend" id="cal-legend"></div>
-    <div class="cal-list" id="cal-list"></div>
-    <p class="small-note k">날짜는 공식 일정표의 「N일차」를 시작일에 더해 계산합니다. 줄무늬 띠는 여러 날 이어지는 이벤트, 칸 안의 글자는 그날 열리거나 진행되는 일정입니다. 서버 시간 기준이며 게임 내 안내가 최종 기준입니다.</p>
-    <p class="small-note e">Dates are the official "Day N" added to your start date. Colored strips are multi-day events; text inside a day is what opens or happens that day. Server time; the game always wins.</p>
-    <p class="small-note j">日付は公式日程の「N日目」を開始日に足して計算しています。色の帯は複数日にわたるイベント、マス内の文字はその日に開放・開催される予定です。サーバー時間基準で、ゲーム内の表示が最優先です。</p>
-  </section>
-
   <section class="block">
     <h2><span class="k">주차별 흐름</span><span class="e">Week by week</span><span class="j">週ごとの流れ</span></h2>
     <div class="weeks">
@@ -477,6 +467,35 @@ footer.src li { break-inside: avoid; }
       </tbody>
     </table></div>
   </section>
+</div>
+
+<!-- ============ CALENDAR ============ -->
+<div id="view-cal" class="wrap" hidden>
+  <section class="block" id="season-cal">
+    <h2><span class="k">시즌 캘린더</span><span class="e">Season calendar</span><span class="j">シーズンカレンダー</span></h2>
+    <div class="cal-ctl">
+      <label for="cal-start"><span class="k">우리 서버 시즌 시작일 (1일차)</span><span class="e">Your server's season start (day 1)</span><span class="j">自サーバーのシーズン開始日（1日目）</span></label>
+      <input id="cal-start" type="date" value="2027-01-04">
+      <button type="button" id="cal-reset"><span class="k">기본값(2027-01-04)</span><span class="e">Default (2027-01-04)</span><span class="j">初期値（2027-01-04）</span></button>
+      <span class="cal-note" id="cal-note"></span>
+    </div>
+    <div class="cal-month" id="cal-month">
+      <div class="cal-head">
+        <button type="button" class="cal-nav" id="cal-prev" aria-label="Previous month / 이전 달 / 前の月"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <h3 id="cal-title" aria-live="polite"></h3>
+        <button type="button" class="cal-nav" id="cal-next" aria-label="Next month / 다음 달 / 次の月"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+      <div class="cal-dows" id="cal-dows"></div>
+      <div class="cal-viewport"><div class="cal-grid" id="cal-grid"></div></div>
+      <p class="cal-swipe-hint"><span class="k">화살표를 누르거나 달력을 옆으로 밀어 달을 넘기세요.</span><span class="e">Use the arrows or swipe the calendar to change month.</span><span class="j">矢印をタップするか、カレンダーを横にスワイプして月を切り替えます。</span></p>
+    </div>
+    <div class="cal-legend" id="cal-legend"></div>
+    <div class="cal-list" id="cal-list"></div>
+    <p class="small-note k">날짜는 공식 일정표의 「N일차」를 시작일에 더해 계산합니다. 줄무늬 띠는 여러 날 이어지는 이벤트, 칸 안의 글자는 그날 열리거나 진행되는 일정입니다. 서버 시간 기준이며 게임 내 안내가 최종 기준입니다.</p>
+    <p class="small-note e">Dates are the official "Day N" added to your start date. Colored strips are multi-day events; text inside a day is what opens or happens that day. Server time; the game always wins.</p>
+    <p class="small-note j">日付は公式日程の「N日目」を開始日に足して計算しています。色の帯は複数日にわたるイベント、マス内の文字はその日に開放・開催される予定です。サーバー時間基準で、ゲーム内の表示が最優先です。</p>
+  </section>
+
 </div>
 
 <!-- ============ DETAILS ============ -->
@@ -1686,6 +1705,7 @@ footer.src li { break-inside: avoid; }
     document.getElementById('view-overview').hidden = view !== 'overview';
     document.getElementById('view-details').hidden = view !== 'details';
     document.getElementById('view-calc').hidden = view !== 'calc';
+    document.getElementById('view-cal').hidden = view !== 'cal';
     document.querySelectorAll('[data-view]').forEach(function (b) {
       b.setAttribute('aria-selected', String(b.getAttribute('data-view') === view));
     });
@@ -1695,7 +1715,7 @@ footer.src li { break-inside: avoid; }
   var savedLang = load('s7-lang');
   setLang(LANGS.indexOf(savedLang) >= 0 ? savedLang : 'ko');
   var savedView = load('s7-view');
-  setView(savedView === 'details' || savedView === 'calc' ? savedView : 'overview');
+  setView(['details', 'calc', 'cal'].indexOf(savedView) >= 0 ? savedView : 'overview');
 
   document.querySelectorAll('button[data-lang]').forEach(function (b) {
     b.addEventListener('click', function () { setLang(b.getAttribute('data-lang')); });
