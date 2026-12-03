@@ -1678,6 +1678,9 @@ footer.src li { break-inside: avoid; }
       a.href = a.href.replace(/wiki\.lastwar\.com\/(ko|en|ja)\//, 'wiki.lastwar.com/' + lang + '/');
     });
     store('s7-lang', lang);
+    /* load the chosen language's pictures right away (some mobile browsers never lazy-load images that were hidden) */
+    var cls = lang === 'en' ? 'e' : lang === 'ja' ? 'j' : 'k';
+    document.querySelectorAll('.' + cls + ' img, img.' + cls).forEach(function (im) { im.loading = 'eager'; });
   }
   function setView(view) {
     document.getElementById('view-overview').hidden = view !== 'overview';
