@@ -221,21 +221,41 @@ figure.map figcaption { font-size: 12.5px; color: var(--muted); }
 .cal-dots i { width: 7px; height: 7px; border-radius: 50%; display: block; }
 .cal-week-tag { font-size: 10px; font-weight: 700; color: var(--muted); letter-spacing: .03em; }
 .cal-swipe-hint { font-size: 12px; color: var(--muted); text-align: center; }
-.cal-list { display: none; }
-.cal-list .li-day { display: grid; grid-template-columns: 92px 1fr; gap: 10px; padding: 8px 12px; border-bottom: 1px solid var(--line); }
-.cal-list .li-day:last-child { border-bottom: 0; }
-.cal-list .li-date { font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
-.cal-list .li-date small { display: block; color: var(--gold); font-weight: 700; }
-.cal-list .li-evs { display: grid; gap: 3px; }
-.cal-list .li-run { padding: 10px 12px; font-size: 12.5px; color: var(--muted); background: var(--surface-2); }
-@media (max-width: 700px) {
+/* day-by-day agenda (all widths) */
+.cal-list { display: grid; gap: 12px; }
+.li-run { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 12px; font-size: 13px; color: var(--muted); }
+.li-run-t { font-weight: 700; color: var(--fg); margin-right: 2px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; background: var(--surface-2); border-radius: 999px; padding: 3px 10px; color: var(--fg); font-size: 12.5px; }
+.chip i { width: 8px; height: 8px; border-radius: 50%; display: block; }
+.chip small { color: var(--muted); font-variant-numeric: tabular-nums; }
+.li-days { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 8px; }
+.li-week { grid-column: 1 / -1; font-family: var(--font-display); font-weight: 700; font-size: 14px; color: var(--lapis); padding: 8px 2px 0; display: flex; align-items: center; gap: 10px; }
+.li-week::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.li-day { display: grid; grid-template-columns: 52px 1fr; gap: 12px; align-items: start; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 12px; scroll-margin: 90px; }
+.li-day.today { border-color: var(--gold); box-shadow: inset 0 0 0 1px var(--gold); }
+.li-day.flash { animation: liFlash 1.2s ease-out; }
+@keyframes liFlash { 0%, 40% { background: var(--gold-soft); } 100% { background: var(--surface); } }
+@media (prefers-reduced-motion: reduce) { .li-day.flash { animation: none; } }
+.li-badge { display: grid; justify-items: center; align-content: center; background: var(--surface-2); border-radius: 10px; padding: 6px 0 5px; line-height: 1.1; }
+.li-badge b { font-family: var(--font-display); font-size: 22px; font-variant-numeric: tabular-nums; }
+.li-badge span { font-size: 11.5px; font-weight: 600; color: var(--muted); margin-top: 2px; }
+.li-badge.sun b, .li-badge.sun span { color: var(--warn); }
+.li-badge.sat b, .li-badge.sat span { color: var(--ev-trade); }
+.li-body { display: grid; gap: 5px; min-width: 0; }
+.li-meta { font-size: 12px; color: var(--muted); }
+.li-d { font-weight: 700; color: var(--gold); font-variant-numeric: tabular-nums; }
+.li-evs { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.li-evs li { display: flex; align-items: baseline; gap: 8px; font-size: 14px; line-height: 1.45; }
+.li-evs li i { flex: none; width: 9px; height: 9px; border-radius: 3px; display: block; transform: translateY(1px); }
+.cal-cell[data-k] { cursor: pointer; }
+.cal-cell[data-k]:hover { border-color: var(--lapis); }@media (max-width: 700px) {
   .cal-month { padding: 10px 6px; }
   .cal-dows, .cal-grid { gap: 2px; }
   .cal-cell { min-height: 58px; padding: 4px 3px; align-items: center; }
   .cal-top { flex-direction: column; align-items: center; gap: 0; }
   .cal-cell .cal-ev, .cal-cell .cal-strips, .cal-cell .cal-week-tag { display: none; }
   .cal-dots { display: flex; justify-content: center; }
-  .cal-list { display: block; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+  .li-days { grid-template-columns: 1fr; }
 }
 
 /* calculator */
@@ -519,7 +539,7 @@ footer.src li { break-inside: avoid; }
       </div>
       <div class="cal-dows" id="cal-dows"></div>
       <div class="cal-viewport"><div class="cal-grid" id="cal-grid"></div></div>
-      <p class="cal-swipe-hint"><span class="k">화살표를 누르거나 달력을 옆으로 밀어 달을 넘기세요.</span><span class="e">Use the arrows or swipe the calendar to change month.</span><span class="j">矢印をタップするか、カレンダーを横にスワイプして月を切り替えます。</span></p>
+      <p class="cal-swipe-hint"><span class="k">화살표나 옆으로 밀기로 달을 넘기고, 날짜를 누르면 아래 일자별 일정으로 이동합니다.</span><span class="e">Swipe or use the arrows to change month. Tap a day to jump to it in the list below.</span><span class="j">矢印またはスワイプで月を切り替え、日付をタップすると下の日別予定へ移動します。</span></p>
     </div>
     <div class="cal-legend" id="cal-legend"></div>
     <div class="cal-list" id="cal-list"></div>
@@ -1504,7 +1524,7 @@ footer.src li { break-inside: avoid; }
       var inSeason = sd >= 1 && sd <= 56;
       var dw = date.getDay();
       var cls = 'cal-cell' + (inMonth ? '' : ' other') + (inSeason ? ' season' : '') + (same(date, today) ? ' today' : '');
-      var cell = '<div class="' + cls + '"><div class="cal-top"><span class="cal-date' + (dw === 0 ? ' sun' : dw === 6 ? ' sat' : '') + '">' + esc(fmtD.format(date)) + '</span>' + (inSeason ? '<span class="cal-day">D' + sd + '</span>' : '') + '</div>';
+      var cell = '<div class="' + cls + '"' + (inSeason ? ' data-k="' + sd + '"' : '') + '><div class="cal-top"><span class="cal-date' + (dw === 0 ? ' sun' : dw === 6 ? ' sat' : '') + '">' + esc(fmtD.format(date)) + '</span>' + (inSeason ? '<span class="cal-day">D' + sd + '</span>' : '') + '</div>';
       if (inSeason) {
         var evs = EV.filter(function (e) { return e.d === sd; });
         if ((sd - 1) % 7 === 0) cell += '<span class="cal-week-tag">' + esc(WEEK[L](Math.ceil(sd / 7))) + '</span>';
@@ -1520,21 +1540,34 @@ footer.src li { break-inside: avoid; }
     grid.classList.remove('slide-l', 'slide-r');
     if (dir) { void grid.offsetWidth; grid.classList.add(dir > 0 ? 'slide-l' : 'slide-r'); }
 
-    // phone: this month's events as a list under the grid
+    // day-by-day agenda for the shown month (phone and PC)
+    var fmtDay = new Intl.DateTimeFormat(LOC[L], { day: 'numeric' });
+    var fmtWd = new Intl.DateTimeFormat(LOC[L], { weekday: 'short' });
+    var fmtMd = new Intl.DateTimeFormat(LOC[L], { month: 'long', day: 'numeric' });
     var out = '';
     if (monthDays.length) {
       var from = monthDays[0][1], to = monthDays[monthDays.length - 1][1];
-      var running = RANGES.filter(function (r) { return r[0] <= to && r[1] >= from; }).map(function (r) { return rName(r, L); });
-      if (running.length) out += '<div class="li-run">' + esc(RUN[L]) + ': ' + esc(running.join(' · ')) + '</div>';
+      var running = RANGES.filter(function (r) { return r[0] <= to && r[1] >= from; });
+      if (running.length) {
+        out += '<div class="li-run"><span class="li-run-t">' + esc(RUN[L]) + '</span>' +
+          running.map(function (r) { return '<span class="chip"><i style="background:' + r[2] + '"></i>' + esc(rName(r, L)) + ' <small>D' + r[0] + '–D' + r[1] + '</small></span>'; }).join('') + '</div>';
+      }
+      out += '<div class="li-days">';
+      var lastWeek = 0;
       monthDays.forEach(function (m) {
         if (!m[2].length) return;
-        out += '<div class="li-day"><div class="li-date">' + esc(fmtFull.format(m[0])) + '<small>D' + m[1] + '</small></div><div class="li-evs">' +
-          m[2].map(function (e) { return '<div class="cal-ev" style="border-left-color:' + T[e.t][0] + '">' + esc(e[L]) + '</div>'; }).join('') + '</div></div>';
+        var wk = Math.ceil(m[1] / 7);
+        if (wk !== lastWeek) { out += '<div class="li-week">' + esc(WEEK[L](wk)) + '</div>'; lastWeek = wk; }
+        var dw = m[0].getDay();
+        out += '<div class="li-day' + (same(m[0], today) ? ' today' : '') + '" id="li-d' + m[1] + '">' +
+          '<div class="li-badge' + (dw === 0 ? ' sun' : dw === 6 ? ' sat' : '') + '"><b>' + esc(fmtDay.format(m[0]).replace(/[^0-9]/g, '')) + '</b><span>' + esc(fmtWd.format(m[0])) + '</span></div>' +
+          '<div class="li-body"><div class="li-meta">' + esc(fmtMd.format(m[0])) + ' · <span class="li-d">D' + m[1] + '</span></div><ul class="li-evs">' +
+          m[2].map(function (e) { return '<li><i style="background:' + T[e.t][0] + '"></i>' + esc(e[L]) + '</li>'; }).join('') + '</ul></div></div>';
       });
+      out += '</div>';
     } else {
       out = '<div class="li-run">' + esc(NONE_M[L]) + '</div>';
-    }
-    list.innerHTML = out;
+    }    list.innerHTML = out;
     try { localStorage.setItem('s7-start', input.value); } catch (e) {}
   }
 
@@ -1546,6 +1579,12 @@ footer.src li { break-inside: avoid; }
     view = nv;
     render(n);
   }
+  grid.addEventListener('click', function (e) {
+    var c = e.target.closest('.cal-cell[data-k]'); if (!c) return;
+    var item = document.getElementById('li-d' + c.getAttribute('data-k')); if (!item) return;
+    item.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    item.classList.remove('flash'); void item.offsetWidth; item.classList.add('flash');
+  });
   prevBtn.addEventListener('click', function () { go(-1); });
   nextBtn.addEventListener('click', function () { go(1); });
   // swipe: drag left = next month, drag right = previous month
