@@ -248,7 +248,25 @@ figure.map figcaption { font-size: 12.5px; color: var(--muted); }
 .li-evs li { display: flex; align-items: baseline; gap: 8px; font-size: 14px; line-height: 1.45; }
 .li-evs li i { flex: none; width: 9px; height: 9px; border-radius: 3px; display: block; transform: translateY(1px); }
 .cal-cell[data-k] { cursor: pointer; }
-.cal-cell[data-k]:hover { border-color: var(--lapis); }/* selected day (tapped) */
+.cal-cell[data-k]:hover { border-color: var(--lapis); }/* PC month grid: soft cells, round date mark, tinted event chips */
+.cal-dows { border-bottom: 1px solid var(--line); padding-bottom: 4px; }
+.cal-grid { gap: 6px; }
+.cal-cell { min-height: 122px; padding: 8px 8px 8px; gap: 5px; border-radius: 12px; border-color: transparent; background: color-mix(in srgb, var(--surface-2) 45%, var(--surface)); transition: border-color .15s, box-shadow .15s; }
+.cal-cell.season { background: var(--surface); border-color: var(--line); }
+.cal-cell.other { opacity: .35; }
+.cal-cell.today { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold); }
+.cal-top { align-items: center; }
+.cal-date { font-size: 14px; min-width: 26px; height: 26px; display: inline-grid; place-items: center; border-radius: 50%; padding: 0 2px; }
+.cal-cell.today .cal-date { background: var(--gold); color: #fff; }
+.cal-day { font-size: 10.5px; background: var(--gold-soft); border-radius: 999px; padding: 1px 7px; }
+.cal-week-tag { align-self: flex-start; font-size: 10px; background: var(--lapis-soft); color: var(--lapis); border-radius: 4px; padding: 0 6px; }
+.cal-strips { gap: 2px; }
+.cal-strips i { height: 3px; opacity: .6; }
+.cal-cell .cal-ev { --c: var(--ev-misc); border-left: 0; padding: 2px 6px 2px 16px; position: relative; border-radius: 6px; font-size: 11.5px; line-height: 1.3; background: color-mix(in srgb, var(--c) 14%, transparent); color: var(--fg); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cal-cell .cal-ev::before { content: ""; position: absolute; left: 6px; top: 50%; width: 6px; height: 6px; margin-top: -3px; border-radius: 50%; background: var(--c); }
+.cal-more { font-size: 11px; font-weight: 700; color: var(--muted); padding-left: 6px; }
+.cal-cell[data-k]:hover { border-color: var(--lapis); }
+.cal-cell.sel { border-color: var(--lapis); box-shadow: 0 0 0 1px var(--lapis); }/* selected day (tapped) */
 .cal-cell.sel { border-color: var(--lapis); box-shadow: inset 0 0 0 1px var(--lapis); }
 @media (max-width: 700px) {
   /* phone month grid: clean cells, round date marks, event dots */
@@ -265,7 +283,10 @@ figure.map figcaption { font-size: 12.5px; color: var(--muted); }
   .cal-date { width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; font-size: 15px; font-weight: 700; }
   .cal-cell.today .cal-date { background: var(--gold); color: #fff; }
   .cal-cell.sel .cal-date { box-shadow: 0 0 0 2px var(--lapis); }
-  .cal-day { font-size: 9.5px; line-height: 1; opacity: .9; }
+  .cal-day { font-size: 9.5px; line-height: 1; opacity: .9; background: none; padding: 0; }
+  .cal-more { display: none; }
+  .cal-grid { gap: 4px 2px; }
+  .cal-dows { border-bottom: 0; padding-bottom: 0; }
   .cal-cell .cal-ev, .cal-cell .cal-strips, .cal-cell .cal-week-tag { display: none; }
   .cal-dots { display: flex; justify-content: center; flex-wrap: wrap; gap: 3px; max-width: 34px; margin-top: 1px; }
   .cal-dots i { width: 6px; height: 6px; }
@@ -1545,7 +1566,8 @@ footer.src li { break-inside: avoid; }
         if ((sd - 1) % 7 === 0) cell += '<span class="cal-week-tag">' + esc(WEEK[L](Math.ceil(sd / 7))) + '</span>';
         var strips = RANGES.filter(function (r) { return sd >= r[0] && sd <= r[1]; });
         if (strips.length) cell += '<div class="cal-strips">' + strips.map(function (r) { return '<i style="background:' + r[2] + '" title="' + esc(rName(r, L)) + '"></i>'; }).join('') + '</div>';
-        evs.forEach(function (e) { cell += '<div class="cal-ev" style="border-left-color:' + T[e.t][0] + '">' + esc(e[L]) + '</div>'; });
+        evs.slice(0, 3).forEach(function (e) { cell += '<div class="cal-ev" style="--c:' + T[e.t][0] + '" title="' + esc(e[L]) + '">' + esc(e[L]) + '</div>'; });
+        if (evs.length > 3) cell += '<div class="cal-more">+' + (evs.length - 3) + '</div>';
         if (evs.length) cell += '<div class="cal-dots">' + evs.map(function (e) { return '<i style="background:' + T[e.t][0] + '"></i>'; }).join('') + '</div>';
         if (inMonth) monthDays.push([date, sd, evs]);
       }
