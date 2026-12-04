@@ -606,6 +606,16 @@ tbody tr.tgt td:first-child { box-shadow: inset 4px 0 0 var(--fg); }
 /* collapsible editor */
 .tr-setup-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; }
 .tr-setup-head h2 { margin: 0; }
+.tr-head-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+.tr-help-btn[aria-expanded="true"] { background: var(--lime); color: var(--on-lime); border-color: var(--fg); }
+.tr-help { border: 1px solid var(--line); border-left: 4px solid var(--lime); background: var(--surface); padding: 16px 18px; display: grid; gap: 12px; }
+.tr-help[hidden] { display: none; }
+.tr-help > div:not(.tr-btns) { display: grid; gap: 12px; max-width: 82ch; }
+.tr-help-lead { font-weight: 600; margin: 0; }
+.tr-help ol { margin: 0; padding-left: 1.4em; display: grid; gap: 10px; font-size: 15px; line-height: 1.6; }
+.tr-help ol li::marker { font-family: var(--font-mono); font-weight: 600; }
+.tr-help-note { margin: 0; font-size: 14px; line-height: 1.6; background: var(--bg-off); border: 1px solid var(--rule); padding: 10px 12px; }
+@media (max-width: 600px) { .tr-head-btns, .tr-head-btns .tr-btn { width: 100%; } .tr-help { padding: 14px; } .tr-help ol { font-size: 14.5px; } }
 .tr-setup-body { display: grid; gap: 16px; }
 .tr-setup-body[hidden] { display: none; }
 .tr-toggle[aria-expanded="true"] .when-closed, .tr-toggle[aria-expanded="false"] .when-open { display: none; }
@@ -2044,10 +2054,58 @@ footer.src li { break-inside: avoid; }
   <section class="block tr-setup">
     <div class="tr-setup-head">
       <h2><span class="k">기차 차장 편성</span><span class="e">Train conductor setup</span><span class="j">列車の車掌設定</span></h2>
-      <button type="button" class="tr-btn tr-toggle" id="tr-toggle" aria-expanded="false" aria-controls="tr-setup-body">
-        <span class="when-closed"><span class="k">편집 화면 열기 ▾</span><span class="e">Open editor ▾</span><span class="j">編集画面を開く ▾</span></span>
-        <span class="when-open"><span class="k">편집 화면 닫기 ▴</span><span class="e">Close editor ▴</span><span class="j">編集画面を閉じる ▴</span></span>
-      </button>
+      <div class="tr-head-btns">
+        <button type="button" class="tr-btn tr-help-btn" id="tr-help-btn" aria-expanded="false" aria-controls="tr-help"><span class="k">차장 편성표 설정 방법</span><span class="e">How to set it up</span><span class="j">設定のしかた</span></button>
+        <button type="button" class="tr-btn tr-toggle" id="tr-toggle" aria-expanded="false" aria-controls="tr-setup-body">
+          <span class="when-closed"><span class="k">편집 화면 열기 ▾</span><span class="e">Open editor ▾</span><span class="j">編集画面を開く ▾</span></span>
+          <span class="when-open"><span class="k">편집 화면 닫기 ▴</span><span class="e">Close editor ▴</span><span class="j">編集画面を閉じる ▴</span></span>
+        </button>
+      </div>
+    </div>
+    <div class="tr-help" id="tr-help" hidden>
+      <div class="k">
+        <p class="tr-help-lead">처음 한 번만 설정해 두면, 그다음부터는 달력을 넘겨 보고 복사해서 공지하기만 하면 됩니다.</p>
+        <ol>
+          <li><b>편집 화면 열기</b>를 누르고, 비밀번호를 넣은 뒤 <b>잠금 해제</b>를 누릅니다. 비밀번호는 R5·R4에게 물어보세요.</li>
+          <li><b>운행</b>: 하루에 기차가 2대 가면 <b>하루 2대 운행</b>에 체크하고, 2대가 시작되는 날을 <b>시작일</b>에 넣습니다. 그 전 날짜는 1대로 계산됩니다.</li>
+          <li><b>R4 순번</b>: 차장을 돌아가며 맡을 R4 이름을 <b>한 줄에 한 명씩</b>, 맡는 순서대로 적습니다. 다음 달 순서가 바뀌면 줄 순서만 바꾸면 됩니다.</li>
+          <li><b>요일별 고정</b>: 요일마다 정해진 차장이 있으면 그 요일 <b>차장</b> 칸에 이름을 적습니다(예: 월 Reknock, 화 Pom). <b>칸을 비워 두면 그날은 R4 순번이 자동으로 들어갑니다.</b> 수호천사/우등승객 칸에는 그날 태울 사람이나 「기부1등」 같은 기준을 적고, 없으면 비워 둡니다.</li>
+          <li><b>기차 2번</b>(2대 운행일 때만): 매주 같은 요일에 같은 사람이면 <b>요일마다 고정</b>을 고르고 요일별 고정 표의 기차 2번 칸에 적습니다. 주마다 바뀌면 <b>매주 직접 입력</b>을 고른 뒤, 아래 「기차 2번 · 주별 입력」에서 ‹ › 로 주를 넘기며 날짜별로 적습니다. 지난주와 비슷하면 <b>지난주 내용 붙여넣기</b>를 누르고 바뀐 칸만 고치면 됩니다.</li>
+          <li><b>이 달 첫 R4 순번</b>: 달력 위 칸입니다. 보통은 「자동」이면 지난달 마지막 사람 다음부터 이어집니다. 이번 달은 특정 사람부터 시작해야 하면 그 이름을 고릅니다.</li>
+          <li><b>확인하고 공유하기</b>: 아래 달력에서 날짜별 차장을 확인하고 <b>이 달 편성표 복사</b>를 눌러 연맹 채팅이나 공지에 붙여 넣습니다.</li>
+          <li>다 했으면 <b>다시 잠그기</b>와 <b>편집 화면 닫기</b>를 누릅니다.</li>
+        </ol>
+        <p class="tr-help-note"><b>꼭 알아 두세요.</b> 입력한 내용은 <b>지금 쓰는 기기(브라우저)에만 저장</b>됩니다. 다른 사람 화면에는 바뀐 내용이 보이지 않으니, 확정되면 꼭 <b>복사해서 공지</b>해 주세요. 날짜와 DAY 번호는 서버 시간 기준이고, 한국 시간 오전 11시에 다음 날로 넘어갑니다.</p>
+      </div>
+      <div class="e">
+        <p class="tr-help-lead">Set it up once; after that you only flip through the calendar, copy, and post.</p>
+        <ol>
+          <li>Tap <b>Open editor</b>, enter the password and tap <b>Unlock</b>. Ask an R5 or R4 for the password.</li>
+          <li><b>Trains</b>: if two trains run each day, tick <b>2 trains a day</b> and set the <b>From</b> date. Days before it count as one train.</li>
+          <li><b>R4 rotation</b>: write the R4s who take turns as conductor, <b>one name per line</b>, in turn order. If next month's order changes, just reorder the lines.</li>
+          <li><b>Fixed by weekday</b>: if a weekday has a set conductor, write the name in that day's <b>conductor</b> box (e.g. Mon Reknock, Tue Pom). <b>Leave it empty and the R4 rotation fills that day.</b> In the VIP / passenger box write the person or rule (e.g. "top donor"), or leave it empty.</li>
+          <li><b>Train 2</b> (two-train days only): if it's the same person on the same weekday every week, pick <b>Fixed by weekday</b> and use the train 2 boxes in the weekday table. If it changes weekly, pick <b>Set each week</b>, then fill "Train 2 · week by week" date by date, moving weeks with ‹ ›. If it's close to last week, tap <b>Paste last week</b> and fix only what changed.</li>
+          <li><b>First R4 turn this month</b> (above the calendar): leave it on "Auto" to continue after last month's final person, or pick a name to start this month with them.</li>
+          <li><b>Check and share</b>: check the calendar below, tap <b>Copy this month</b> and paste it into alliance chat or a notice.</li>
+          <li>When you're done, tap <b>Lock again</b> and <b>Close editor</b>.</li>
+        </ol>
+        <p class="tr-help-note"><b>Important:</b> your entries are <b>saved only on this device (browser)</b>. Other people won't see your changes, so <b>copy and post</b> the final schedule. Dates and DAY numbers follow server time; the day changes at 02:00 UTC.</p>
+      </div>
+      <div class="j">
+        <p class="tr-help-lead">最初に一度設定すれば、あとはカレンダーを見てコピーし、告知するだけです。</p>
+        <ol>
+          <li><b>編集画面を開く</b>を押し、パスワードを入れて<b>ロック解除</b>を押します。パスワードはR5・R4に聞いてください。</li>
+          <li><b>運行</b>：1日に2本走るなら<b>1日2本運行</b>にチェックし、始まる日を<b>開始日</b>に入れます。それより前の日は1本で計算されます。</li>
+          <li><b>R4の順番</b>：交代で車掌をするR4の名前を<b>1行に1人ずつ</b>、担当順に書きます。来月の順番が変わったら行の順番を入れ替えるだけです。</li>
+          <li><b>曜日ごとの固定</b>：曜日ごとに決まった車掌がいれば、その曜日の<b>車掌</b>欄に名前を書きます（例：月 Reknock、火 Pom）。<b>空欄にするとその日はR4の順番が自動で入ります。</b>VIP/優等乗客欄にはその日の人や「寄付1位」などの基準を書き、なければ空欄のままにします。</li>
+          <li><b>列車2</b>（2本運行の日のみ）：毎週同じ曜日に同じ人なら<b>曜日ごとに固定</b>を選び、曜日表の列車2欄に書きます。週ごとに変わるなら<b>毎週入力</b>を選び、下の「列車2・週ごとの入力」で ‹ › で週を移動しながら日付ごとに書きます。先週と似ていれば<b>先週の内容を貼り付け</b>を押し、変わった欄だけ直します。</li>
+          <li><b>今月最初のR4</b>（カレンダーの上）：「自動」なら前月の最後の人の次から続きます。今月は特定の人から始めたいときはその名前を選びます。</li>
+          <li><b>確認して共有</b>：下のカレンダーで確認し、<b>今月の表をコピー</b>を押して連盟チャットや告知に貼り付けます。</li>
+          <li>終わったら<b>再ロック</b>と<b>編集画面を閉じる</b>を押します。</li>
+        </ol>
+        <p class="tr-help-note"><b>注意：</b>入力内容は<b>今使っている端末（ブラウザ）にだけ保存</b>されます。他の人の画面には反映されないので、確定したら必ず<b>コピーして告知</b>してください。日付とDAY番号はサーバー時間基準で、日本・韓国時間の午前11時に翌日になります。</p>
+      </div>
+      <div class="tr-btns"><button type="button" class="tr-btn" id="tr-help-close"><span class="k">설정 방법 닫기 ▴</span><span class="e">Close guide ▴</span><span class="j">説明を閉じる ▴</span></button></div>
     </div>
     <div class="tr-setup-body" id="tr-setup-body" hidden>
     <p class="small-note k">요일마다 고정 차장과 수호천사를 넣고, 차장 칸을 비워 둔 날은 R4 순번대로 차례차례 채웁니다. 입력한 내용은 이 기기에 저장되고, 다음 달은 지난달 마지막 순번 다음 사람부터 이어집니다.</p>
@@ -3103,6 +3161,10 @@ footer.src li { break-inside: avoid; }
   }
   $('tr-toggle').addEventListener('click', function () { setOpen($('tr-setup-body').hidden); });
   $('tr-close').addEventListener('click', function () { setOpen(false); $('tr-toggle').scrollIntoView({ block: 'center' }); });
+  /* setup guide panel */
+  function setHelp(open) { $('tr-help').hidden = !open; $('tr-help-btn').setAttribute('aria-expanded', String(open)); }
+  $('tr-help-btn').addEventListener('click', function () { setHelp($('tr-help').hidden); });
+  $('tr-help-close').addEventListener('click', function () { setHelp(false); $('tr-help-btn').scrollIntoView({ block: 'center' }); });
   var wasOpen = false;
   try { wasOpen = localStorage.getItem(OPEN_KEY) === '1'; } catch (e) {}
   setOpen(wasOpen);
