@@ -83,12 +83,49 @@ a { color: var(--lapis); }
 .meta span { background: var(--surface-2); border-radius: 999px; padding: 3px 10px; }
 
 .bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: color-mix(in srgb, var(--surface) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
-.bar .wrap { display: flex; align-items: stretch; justify-content: space-between; gap: 12px; }
-.tabs { display: flex; gap: 4px; min-width: 0; overflow-x: auto; scrollbar-width: none; }
-.tabs::-webkit-scrollbar { display: none; }
-.tabs button { border: 0; background: transparent; color: var(--muted); font: inherit; font-family: var(--font-display); font-size: 16px; font-weight: 700; padding: 14px 12px 12px; border-bottom: 3px solid transparent; cursor: pointer; white-space: nowrap; }
-.tabs button:hover { color: var(--fg); }
-.tabs button[aria-selected="true"] { color: var(--lapis); border-bottom-color: var(--gold); }
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  padding-block: 8px;
+}
+.tabs > button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 48px;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-bottom-width: 3px;
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  color: var(--fg);
+  font: 700 15px/1.2 var(--font-display);
+  text-align: center;
+  cursor: pointer;
+}
+.tabs > button > svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  color: var(--lapis);
+}
+@media (hover: hover) {
+  .tabs > button:hover { background: var(--lapis-soft); border-color: var(--lapis); }
+}
+.tabs > button[aria-selected="true"] {
+  background: var(--lapis-soft);
+  color: var(--lapis);
+  border-color: var(--lapis);
+  border-bottom-color: var(--gold);
+}
+.tabs > button:focus-visible { outline-offset: -4px; }
 .lang { display: inline-flex; align-items: center; gap: 2px; align-self: center; color: var(--muted); font-size: 12.5px; border: 1px solid var(--line); border-radius: 6px; padding: 3px 6px; flex-shrink: 0; }
 .lang .globe { margin-right: 4px; }
 .lang .sep { opacity: .5; }
@@ -96,9 +133,22 @@ a { color: var(--lapis); }
 .lang button:hover { color: var(--fg); }
 .lang button[aria-pressed="true"] { color: var(--fg); background: var(--surface-2); }
 .tabs .short { display: none; }
+@media (max-width: 760px) {
+  .tabs > button { flex-direction: column; gap: 4px; }
+}
 @media (max-width: 600px) {
-  .tabs { flex: 1; gap: 0; overflow: visible; }
-  .tabs button { flex: 1 1 0; min-width: 0; font-size: 14.5px; padding: 13px 2px 11px; text-align: center; }
+  .bar .wrap {
+    padding-inline: max(8px, env(safe-area-inset-left, 0px)) max(8px, env(safe-area-inset-right, 0px));
+  }
+  .tabs { gap: 3px; }
+  .tabs > button {
+    min-height: 52px;
+    padding: 6px 1px;
+    font-size: clamp(11px, 3.4vw, 14px);
+    white-space: nowrap;
+  }
+  .tabs > button > svg { width: 16px; height: 16px; }
+  .tabs > button > .e { letter-spacing: -.025em; }
   .tabs .full { display: none; }
   .tabs .short { display: inline; }
 }
@@ -447,11 +497,11 @@ footer.src li { break-inside: avoid; }
 <nav class="bar" aria-label="View">
   <div class="wrap">
     <div class="tabs" role="tablist">
-      <button id="tab-overview" role="tab" aria-selected="true" data-view="overview"><span class="k"><span class="full">전체 요약</span><span class="short">요약</span></span><span class="e"><span class="full">Overview</span><span class="short">Overview</span></span><span class="j"><span class="full">全体まとめ</span><span class="short">概要</span></span></button>
-      <button id="tab-cal" role="tab" aria-selected="false" data-view="cal"><span class="k"><span class="full">시즌 캘린더</span><span class="short">캘린더</span></span><span class="e"><span class="full">Calendar</span><span class="short">Calendar</span></span><span class="j"><span class="full">カレンダー</span><span class="short">日程</span></span></button>
-      <button id="tab-details" role="tab" aria-selected="false" data-view="details"><span class="k"><span class="full">파트별 세부</span><span class="short">세부</span></span><span class="e"><span class="full">Details by part</span><span class="short">Details</span></span><span class="j"><span class="full">パート別詳細</span><span class="short">詳細</span></span></button>
-      <button id="tab-lab" role="tab" aria-selected="false" data-view="lab"><span class="k"><span class="full">연구소 계산기</span><span class="short">연구소</span></span><span class="e"><span class="full">Lab calc</span><span class="short">Lab</span></span><span class="j"><span class="full">研究所計算</span><span class="short">研究所</span></span></button>
-      <button id="tab-calc" role="tab" aria-selected="false" data-view="calc"><span class="k"><span class="full">내성 계산기</span><span class="short">계산기</span></span><span class="e"><span class="full">Resistance calc</span><span class="short">Calc</span></span><span class="j"><span class="full">耐性計算</span><span class="short">計算</span></span></button>
+      <button id="tab-overview" role="tab" aria-selected="true" data-view="overview"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18m-11 0v12"/></svg><span class="k"><span class="full">전체 요약</span><span class="short">요약</span></span><span class="e"><span class="full">Overview</span><span class="short">Overview</span></span><span class="j"><span class="full">全体まとめ</span><span class="short">概要</span></span></button>
+      <button id="tab-cal" role="tab" aria-selected="false" data-view="cal"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4m8-4v4M3 10h18m-13 5h2m4 0h2"/></svg><span class="k"><span class="full">시즌 캘린더</span><span class="short">캘린더</span></span><span class="e"><span class="full">Calendar</span><span class="short">Calendar</span></span><span class="j"><span class="full">カレンダー</span><span class="short">日程</span></span></button>
+      <button id="tab-details" role="tab" aria-selected="false" data-view="details"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h12M9 12h12M9 18h12M3 6h1M3 12h1M3 18h1"/></svg><span class="k"><span class="full">파트별 세부</span><span class="short">세부</span></span><span class="e"><span class="full">Details by part</span><span class="short">Details</span></span><span class="j"><span class="full">パート別詳細</span><span class="short">詳細</span></span></button>
+      <button id="tab-lab" role="tab" aria-selected="false" data-view="lab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6m-5 0v7l-5.5 8.5A1.6 1.6 0 0 0 6 21h12a1.6 1.6 0 0 0 1.5-2.5L14 10V3M7 15h10"/></svg><span class="k"><span class="full">연구소 계산기</span><span class="short">연구소</span></span><span class="e"><span class="full">Lab calc</span><span class="short">Lab</span></span><span class="j"><span class="full">研究所計算</span><span class="short">研究所</span></span></button>
+      <button id="tab-calc" role="tab" aria-selected="false" data-view="calc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v5c0 5-3 8-8 10-5-2-8-5-8-10V6l8-3zM9 11h6m-6 4h6"/></svg><span class="k"><span class="full">내성 계산기</span><span class="short">계산기</span></span><span class="e"><span class="full">Resistance calc</span><span class="short">Calc</span></span><span class="j"><span class="full">耐性計算</span><span class="short">計算</span></span></button>
     </div>
 
   </div>
