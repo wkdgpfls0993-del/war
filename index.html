@@ -212,7 +212,7 @@ figure.map figcaption { font-size: 12.5px; color: var(--muted); }
 .cal-cell.season { background: var(--surface); }
 .cal-cell.today { border-color: var(--gold); box-shadow: inset 0 0 0 1px var(--gold); }
 .cal-top { display: flex; justify-content: space-between; align-items: baseline; gap: 4px; }
-.cal-date { font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.cal-date { font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .cal-day { font-size: 10.5px; font-weight: 700; color: var(--gold); font-variant-numeric: tabular-nums; }
 .cal-strips { display: grid; gap: 2px; }
 .cal-strips i { display: block; height: 4px; border-radius: 2px; opacity: .55; }
@@ -452,13 +452,14 @@ footer.src li { break-inside: avoid; }
   </section>
 
   <section class="block">
-    <h2><span class="k">처음 하는 사람을 위한 다섯 가지</span><span class="e">Five things for every member</span><span class="j">全員に覚えてほしい5つのこと</span></h2>
+    <h2><span class="k">처음 하는 사람을 위한 여섯 가지</span><span class="e">Six things for every member</span><span class="j">全員に覚えてほしい6つのこと</span></h2>
     <ol class="tips k">
       <li><span><b>저주 내성이 전부</b>입니다. 저주 연구소를 최우선으로 올리고, 축복의 샘으로 성수를 확보하세요.</span></li>
       <li><span><b>전투 계획은 매일 쓰세요.</b> 하루 사용 한도(연산력 150)는 다음 날로 넘어가지 않습니다.</span></li>
       <li><span><b>연맹센터 근처에 붙어 있으세요.</b> 모래벌레가 범위 밖 기지를 날려버리고, 망자의 귀환도 연맹센터에서 막습니다.</span></li>
       <li><span><b>각성 조각은 주력 병종 영웅 한 명에 몰아주세요.</b> 항공 칼리, 미사일 맥그리거, 탱크 머피.</span></li>
       <li><span><b>군공을 벌어 계급을 올리세요.</b> 7·15·29일차에 UR 전술 카드 팩이 하나씩 열립니다.</span></li>
+      <li><span><b>시즌 시작 우편의 배틀 패스 바우처 2장을 첫날 바로 쓰세요.</b> 패스가 무료이고, 일일 임무 보상이 두 배가 됩니다.</span></li>
     </ol>
     <ol class="tips e">
       <li><span><b>Curse Resistance comes first.</b> Push the Curse Research Lab and keep Sacred Water flowing from the Blessing Fountain.</span></li>
@@ -466,6 +467,7 @@ footer.src li { break-inside: avoid; }
       <li><span><b>Stay near the Alliance Center.</b> Large Sandworms blast bases outside its range, and Return of the Dead is fought there.</span></li>
       <li><span><b>Put all Awakening Shards into one hero of your main type.</b> Aircraft Carlie, Missile McGregor, Tank Murphy.</span></li>
       <li><span><b>Earn War Merit to rank up.</b> A UR Tactics Card Pack unlocks on days 7, 15 and 29.</span></li>
+      <li><span><b>Redeem both Battle Pass vouchers from the season-start mail on day 1.</b> The passes are free and double your daily task rewards.</span></li>
     </ol>
     <ol class="tips j">
       <li><span><b>耐性がすべて</b>です。Curse Research Labを最優先で上げ、聖水を確保しましょう。</span></li>
@@ -473,6 +475,7 @@ footer.src li { break-inside: avoid; }
       <li><span><b>連盟センターの近くにいましょう。</b>大型砂虫は範囲外の基地を吹き飛ばし、亡者の逆襲も連盟センターで防衛します。</span></li>
       <li><span><b>覚醒の欠片は主力兵種の英雄1人に集中。</b>戦闘機ならカーリー、ミサイルならマクレガー、戦車ならマーフィー。</span></li>
       <li><span><b>軍功を稼いで階級を上げましょう。</b>7・15・29日目にURの戦術カードパックが1つずつ解放されます。</span></li>
+      <li><span><b>シーズン開始メールのバトルパス引換券2枚を初日に使いましょう。</b>パスは無料で、デイリー報酬が2倍になります。</span></li>
     </ol>
   </section>
 
@@ -593,9 +596,12 @@ footer.src li { break-inside: avoid; }
     <div class="index">
       <span class="grp k">시즌 시스템</span><span class="grp e">Season systems</span><span class="grp j">シーズンシステム</span>
       <button data-go="p-pre"><span class="k">프리시즌·부스트</span><span class="e">Pre-Season</span><span class="j">プレシーズン</span></button>
+      <button data-go="p-diff"><span class="k">S3과 달라진 점</span><span class="e">vs Season 3</span><span class="j">S3との違い</span></button>
       <button data-go="p-map"><span class="k">지도</span><span class="e">Map</span><span class="j">マップ</span></button>
       <button data-go="p-lab"><span class="k">전투 연구소·전투 계획</span><span class="e">Combat Lab &amp; Plans</span><span class="j">作戦実験室・作戦計画</span></button>
       <button data-go="p-curse"><span class="k">저주 내성·수호자·모래벌레</span><span class="e">Curse, Protectors, Sandworms</span><span class="j">耐性・守護者・砂虫</span></button>
+      <button data-go="p-daily"><span class="k">매일 할 일·자원</span><span class="e">Daily routine</span><span class="j">毎日やること</span></button>
+      <button data-go="p-prot"><span class="k">수호자 스킬</span><span class="e">Protector skills</span><span class="j">守護者スキル</span></button>
       <span class="grp k">초반 이벤트</span><span class="grp e">Early events</span><span class="grp j">序盤イベント</span>
       <button data-go="p-purge"><span class="k">토벌 작전</span><span class="e">Purge Action</span><span class="j">殲滅作戦</span></button>
       <button data-go="p-strong"><span class="k">요새 쟁탈전</span><span class="e">Stronghold Conquest</span><span class="j">拠点争奪戦</span></button>
@@ -603,6 +609,7 @@ footer.src li { break-inside: avoid; }
       <button data-go="p-rotd"><span class="k">망자의 귀환</span><span class="e">Return of the Dead</span><span class="j">亡者の逆襲</span></button>
       <button data-go="p-worm"><span class="k">모래벌레의 위협·벌레사냥 달인</span><span class="e">Sandworm Crisis &amp; Worm Slayer</span><span class="j">Sandworm Crisis・虫狩りの達人</span></button>
       <span class="grp k">영토·진영전</span><span class="grp e">Territory &amp; faction war</span><span class="grp j">領土・陣営戦</span>
+      <button data-go="p-ac"><span class="k">연맹센터</span><span class="e">Alliance Center</span><span class="j">連盟センター</span></button>
       <button data-go="p-oasis"><span class="k">녹지화</span><span class="e">Build an Oasis</span><span class="j">緑化</span></button>
       <button data-go="p-temple"><span class="k">신전 쟁탈전·연맹 스킬</span><span class="e">Temple Conquest</span><span class="j">神殿争奪戦・連盟スキル</span></button>
       <button data-go="p-gold"><span class="k">금가루 쟁탈전·국회·진영 대결</span><span class="e">Golddust, Capitol, Faction Duel</span><span class="j">金砂争奪戦・議事堂・陣営対決</span></button>
@@ -613,6 +620,7 @@ footer.src li { break-inside: avoid; }
       <button data-go="p-exp"><span class="k">세계 원정</span><span class="e">Global Expedition</span><span class="j">世界遠征</span></button>
       <button data-go="p-promo"><span class="k">영웅 승급</span><span class="e">Hero Promotion</span><span class="j">Hero Promotion</span></button>
       <span class="grp k">보상·기타</span><span class="grp e">Rewards &amp; more</span><span class="grp j">報酬・その他</span>
+      <button data-go="p-pass"><span class="k">무료 시즌 패스</span><span class="e">Free passes</span><span class="j">無料パス</span></button>
       <button data-go="p-shop"><span class="k">군공 상점</span><span class="e">War Merit Shop</span><span class="j">軍功交換所</span></button>
       <button data-go="p-summary"><span class="k">시즌 결산</span><span class="e">Season Summary</span><span class="j">シーズン総括</span></button>
       <button data-go="p-ds"><span class="k">사막폭풍 전장</span><span class="e">Desert Storm</span><span class="j">砂漠の戦場</span></button>
@@ -653,6 +661,43 @@ footer.src li { break-inside: avoid; }
     </ul>
   </article>
 
+  <!-- S7 vs S3 -->
+  <article class="part" id="p-diff">
+    <header><h3><span class="k">S3과 달라진 점</span><span class="e">What's different from Season 3</span><span class="j">シーズン3との違い</span></h3><span class="alt"><span class="k">S3을 해본 연맹원용 빠른 정리</span><span class="e">Quick list for players who played S3</span><span class="j">S3経験者向けの早見表</span></span></header>
+    <ul class="k">
+      <li><b>새로 생긴 것:</b> 전투 계획(전투 연구소), 신전과 연맹 스킬, 시즌 중간 결산, 진영 전쟁 계급(Faction War Rank).</li>
+      <li><b>이름만 바뀐 것:</b> 향신료 → <b>금가루</b>(아이콘·역할 동일).</li>
+      <li><b>없어진 것:</b> 모래벌레의 비늘과 사막 상점 → <b>군공</b>과 <b>군공 상점</b>으로 대체.</li>
+      <li><b>지도:</b> 게임기와 신전이 추가되고, 무역센터는 20 → 10개.</li>
+      <li><b>유물:</b> S3은 서버마다 같은 자리였지만, S7은 <b>무작위 위치</b>라 공유 지도가 없습니다.</li>
+      <li><b>시즌 패스:</b> 시즌 배틀 패스와 주간 패스를 <b>바우처로 무료</b>로 받을 수 있습니다.</li>
+      <li><b>전술 카드:</b> S3에는 없었고 S4부터 생긴 시스템이 S7에도 있습니다.</li>
+      <li><b>직업:</b> 레벨 상한 Lv100, 외교관(Diplomat) 직업 없음. 시즌 스킬 19개는 S3과 같고, Double Conversion만 Field Combat Guard로 바뀜. 시즌 목표에서 직업 스킬 포인트를 더 주지 않습니다.</li>
+      <li><b>기타:</b> 요새 보스 난이도, 연맹센터 부속 건물 생산량, 수호자 고급 스킬이 조금씩 다르고, 미스릴 팩 판매가 줄었습니다.</li>
+    </ul>
+    <ul class="e">
+      <li><b>New:</b> Combat Plans (Combat Lab), Temples with Alliance Skills, Mid-Season Settlement, Faction War Rank.</li>
+      <li><b>Renamed only:</b> Spice → <b>Gold Dust</b> (same icon, same purpose).</li>
+      <li><b>Gone:</b> Sandworm Scales and the Desert Bazaar → replaced by <b>War Merit</b> and the <b>War Merit Shop</b>.</li>
+      <li><b>Map:</b> Consoles and Temples added; Trade Posts 20 → 10.</li>
+      <li><b>Artifacts:</b> fixed spots in S3, <b>random</b> in S7, so there is no shared map.</li>
+      <li><b>Passes:</b> the Season Battle Pass and Weekly Pass are <b>free through vouchers</b>.</li>
+      <li><b>Tactics Cards:</b> not in S3; introduced in S4 and still here in S7.</li>
+      <li><b>Professions:</b> level cap Lv100, no Diplomat. Same 19 seasonal skills as S3 except Double Conversion → Field Combat Guard. Season Goals no longer give extra skill points.</li>
+      <li><b>Other:</b> stronghold protectors, Alliance Center building output and Protector advanced skills differ slightly; fewer Mithril Packs.</li>
+    </ul>
+    <ul class="j">
+      <li><b>新要素：</b>作戦計画（作戦実験室）、神殿と連盟スキル、中間集計、陣営戦の階級（Faction War Rank）。</li>
+      <li><b>名前だけ変更：</b>スパイス → <b>金砂</b>（アイコン・役割は同じ）。</li>
+      <li><b>廃止：</b>砂虫のウロコと砂漠商店 → <b>軍功</b>と<b>軍功交換所</b>に置き換え。</li>
+      <li><b>マップ：</b>ゲーム機と神殿が追加、交易地は20 → 10か所。</li>
+      <li><b>遺物：</b>S3は全サーバー同じ位置でしたが、S7は<b>ランダム</b>で共有マップはありません。</li>
+      <li><b>パス：</b>シーズンバトルパスと週間パスは<b>引換券で無料</b>。</li>
+      <li><b>戦術カード：</b>S3にはなく、S4から登場したシステムがS7にもあります。</li>
+      <li><b>職業：</b>レベル上限Lv100、外交官（Diplomat）はなし。シーズンスキル19個はS3と同じで、Double ConversionのみField Combat Guardに変更。シーズン目標で職業スキルポイントは増えません。</li>
+      <li><b>その他：</b>拠点の守護者の難易度、連盟センター付属施設の生産量、守護者の上級スキルが少しずつ違い、ミスリルパックの販売が減りました。</li>
+    </ul>
+  </article>
   <!-- Map -->
   <article class="part" id="p-map">
     <header><h3><span class="k">지도</span><span class="e">Map</span><span class="j">マップ</span></h3></header>
@@ -835,6 +880,79 @@ footer.src li { break-inside: avoid; }
     </ul>
   </article>
 
+  <!-- Daily routine & resources -->
+  <article class="part" id="p-daily">
+    <header><h3><span class="k">매일 할 일 · 시즌 자원 얻는 법</span><span class="e">Daily routine &amp; season resources</span><span class="j">毎日やること・シーズン資源の集め方</span></h3></header>
+    <h4><span class="k">매일 체크</span><span class="e">Every day</span><span class="j">毎日チェック</span></h4>
+    <ul class="k">
+      <li><b>종말의 방랑자(Doom Walker) 하루 1마리:</b> 그날 첫 처치 보상이 <b>미스릴 30만</b>입니다. 레벨과 상관없이 같습니다. 시즌이 서버 리셋 뒤에 시작되는 날은 시즌이 열린 다음에 잡아야 30만을 받습니다.</li>
+      <li><b>전투 계획:</b> 연산력 하루 사용 한도를 다 쓰기.</li>
+      <li><b>레이더 「사막유적」:</b> 단계가 오를수록 보상이 크고 실패 확률도 커집니다. 7단계까지 가면 상자 선택과 연맹나침반. 7단계까지 갈 확률은 약 2%이지만 시즌 동안 49번 기회가 있습니다.</li>
+      <li><b>유물:</b> 하루 최대 5개 수령, 같은 유물은 1인 1회.</li>
+      <li><b>방문자:</b> 기지 앞 방문자가 미스릴을 주고, 2주차 2일부터는 발굴망치도 줍니다.</li>
+      <li><b>Meow-lody 고양이 기지 스킨에 「좋아요」:</b> 누를 때마다 바로 보상(하루 한도 있음).</li>
+      <li><b>모래벌레 전리품:</b> 하루 30개까지 주울 수 있습니다.</li>
+    </ul>
+    <ul class="e">
+      <li><b>One Doom Walker a day:</b> the first kill of the day gives <b>300k Mithril</b>, whatever its level. On the day the season starts after server reset, wait for the season to open before the kill.</li>
+      <li><b>Combat Plans:</b> use up the daily Compute Power cap.</li>
+      <li><b>Radar "Desert Ruins":</b> deeper stages pay more but can fail. Stage 7 gives a chest choice and an Alliance Compass. About 2% to reach stage 7, but you get 49 tries in the season.</li>
+      <li><b>Artifacts:</b> up to 5 claims a day, each once per person.</li>
+      <li><b>Visitors:</b> give Mithril; from week 2 day 2 they also bring hammers.</li>
+      <li><b>Like Meow-lody cat base skins:</b> instant reward per like (daily limit).</li>
+      <li><b>Sandworm loot:</b> up to 30 pickups a day.</li>
+    </ul>
+    <ul class="j">
+      <li><b>Doom Walkerを1日1体：</b>その日の初撃破報酬は<b>ミスリル30万</b>（レベル関係なし）。サーバーリセット後にシーズンが始まる日は、開始を待ってから倒しましょう。</li>
+      <li><b>作戦計画：</b>Compute Powerの1日上限を使い切る。</li>
+      <li><b>レーダー「砂漠の遺跡」：</b>段階が進むほど報酬は大きく失敗もしやすい。7段階で宝箱選択と連盟コンパス。7段階到達は約2%ですが、シーズン中49回挑戦できます。</li>
+      <li><b>遺物：</b>1日最大5個まで受取、同じ遺物は1人1回。</li>
+      <li><b>訪問者：</b>ミスリルをくれ、第2週2日目からはハンマーも。</li>
+      <li><b>Meow-lody（猫）基地スキンに「いいね」：</b>押すたびに即報酬（1日上限あり）。</li>
+      <li><b>砂虫の戦利品：</b>1日30個まで。</li>
+    </ul>
+    <h4><span class="k">자원별 주요 획득처</span><span class="e">Where each resource comes from</span><span class="j">資源ごとの主な入手先</span></h4>
+    <div class="tbl"><table>
+      <thead><tr><th><span class="k">자원</span><span class="e">Resource</span><span class="j">資源</span></th><th><span class="k">쓰는 곳</span><span class="e">Used for</span><span class="j">用途</span></th><th><span class="k">얻는 곳</span><span class="e">Sources</span><span class="j">入手先</span></th></tr></thead>
+      <tbody>
+        <tr><td><span class="k">성수</span><span class="e">Sacred Water</span><span class="j">聖水</span></td><td><span class="k">저주 연구소 등 시즌 건물</span><span class="e">Curse Research Lab, season buildings</span><span class="j">Curse Research Labなど</span></td><td><span class="k">축복의 샘, 좀비 첫 처치, 시즌 퀘스트·목표, Legend Returns 모집권, 도시 첫 점령, 연맹센터 성수 오두막</span><span class="e">Blessing Fountains, first zombie kills, Season Quests and Goals, Legend Returns tickets, city first capture, Alliance Center Sacred Water Hut</span><span class="j">祝福の泉、ゾンビ初撃破、シーズンクエスト・目標、Legend Returns募集券、都市の初占領、連盟センターのSacred Water Hut</span></td></tr>
+        <tr><td><span class="k">미스릴</span><span class="e">Mithril</span><span class="j">ミスリル</span></td><td><span class="k">축복의 샘 등 시즌 시설</span><span class="e">Blessing Fountains, season structures</span><span class="j">祝福の泉など</span></td><td><span class="k">종말의 방랑자 첫 처치(30만), 시즌·주간 패스(가장 큼), 방문자, 사막유적, 요새 보유·첫 점령, 연맹센터 미스릴 공장, 사막보물, 퀘스트·목표</span><span class="e">Doom Walker first kill (300k), Season and Weekly Pass (biggest), visitors, Desert Ruins, owned strongholds and first captures, Alliance Center Mithril Plant, Desert Treasure, quests and goals</span><span class="j">Doom Walker初撃破（30万）、シーズン・週間パス（最大）、訪問者、砂漠の遺跡、拠点の保有・初占領、連盟センターのMithril Plant、Desert Treasure、クエスト・目標</span></td></tr>
+        <tr><td><span class="k">군공</span><span class="e">War Merit</span><span class="j">軍功</span></td><td><span class="k">군공 상점, 계급</span><span class="e">War Merit Shop, rank</span><span class="j">軍功交換所、階級</span></td><td><span class="k">좀비·종말의 정예병 첫 처치, 토벌 작전, 망자의 귀환, 모래벌레, 도시 첫 점령</span><span class="e">first zombie and Doom Elite kills, Purge Action, Return of the Dead, sandworms, city first capture</span><span class="j">ゾンビ・終末精鋭の初撃破、殲滅作戦、亡者の逆襲、砂虫、都市の初占領</span></td></tr>
+      </tbody>
+    </table></div>
+    <p class="small-note k">영웅 배너: <b>S7: Legend Returns</b>는 1일차부터, 귀환 모집권을 바로 쓰면 미스릴·성수를 추가로 받습니다. <b>S7: Weapons of Legends</b>는 1주차 4일부터(무료 모집 쿨 약 2일 1시간).</p>
+    <p class="small-note e">Hero banners: <b>S7: Legend Returns</b> from day 1 (use Hero's Return tickets right away for extra Mithril and Sacred Water). <b>S7: Weapons of Legends</b> from week 1 day 4 (free pull every ~2 days 1 hour).</p>
+    <p class="small-note j">英雄バナー：<b>S7: Legend Returns</b>は1日目から（帰還募集券をすぐ使うとミスリルと聖水も追加）。<b>S7: Weapons of Legends</b>は第1週4日目から（無料募集は約2日1時間ごと）。</p>
+  </article>
+
+  <!-- Desert Protectors -->
+  <article class="part" id="p-prot">
+    <header><h3><span class="k">수호자 · 수호자 연병장</span><span class="e">Desert Protectors &amp; Protector's Field</span><span class="j">守護者・Protector's Field</span></h3></header>
+    <ul class="k">
+      <li><b>만드는 법:</b> 다음 경우에 잃은 병력의 10%가 전환 대기열로 갑니다. VS 대결 중 전투 사망, 병원이 가득 차 못 들어간 중상병, 훈련장 돌파 사망. 대기열은 무제한이고, <b>연맹원이 정찰기를 보내 전환</b>을 도와줍니다.</li>
+      <li><b>쓰는 법:</b> 영웅마다 병력 수의 1/10까지 데려갈 수 있고, 같은 레벨 병사보다 강합니다. 전투에 참여하면 돌아오지 않고, 전투 없이 돌아오면 그대로 남습니다.</li>
+      <li><b>팁:</b> 시즌 초반 수호자 연병장은 <b>Lv10까지만</b> 올리세요. Lv11부터 미스릴이 들고, Lv10이면 수호자 기능을 다 쓸 수 있습니다.</li>
+    </ul>
+    <ul class="e">
+      <li><b>How you get them:</b> 10% of units lost in these cases go to a conversion pool: VS Duel battle deaths, severely wounded that don't fit in a full hospital, Drill Ground breach deaths. The pool is unlimited; <b>allies send Recon Planes to convert</b> them.</li>
+      <li><b>How they fight:</b> each hero carries up to 1/10 of its unit count; stronger than same-level soldiers. Those that fight don't return; those that don't fight come back.</li>
+      <li><b>Tip:</b> early in the season keep Protector's Field at <b>Lv10</b>. From Lv11 it costs Mithril, and Lv10 already unlocks every Protector feature.</li>
+    </ul>
+    <ul class="j">
+      <li><b>作り方：</b>次の場合に失った兵士の10%が変換待ちになります。VS対決中の戦死、満員の病院に入れない重傷兵、訓練場突破での戦死。待機数は無制限で、<b>盟友が偵察機を送って変換</b>を手伝います。</li>
+      <li><b>使い方：</b>英雄ごとに兵数の1/10まで連れて行け、同レベルの兵士より強い。戦闘に参加すると戻らず、戦闘しなければ戻ります。</li>
+      <li><b>コツ：</b>序盤のProtector's Fieldは<b>Lv10まで</b>。Lv11からミスリルが必要で、Lv10で全機能が使えます。</li>
+    </ul>
+    <div class="tbl"><table>
+      <thead><tr><th><span class="k">연병장 배치 수</span><span class="e">Stationed</span><span class="j">配置数</span></th><th><span class="k">스킬</span><span class="e">Skill</span><span class="j">スキル</span></th><th><span class="k">효과</span><span class="e">Effect</span><span class="j">効果</span></th></tr></thead>
+      <tbody>
+        <tr><td>500+</td><td>Power of Adaptation</td><td><span class="k">수호자 저주 내성 +250, 공격·방어·체력 +25%</span><span class="e">Protectors +250 Curse Resistance, +25% ATK/DEF/HP</span><span class="j">守護者の耐性+250、攻撃・防御・HP+25%</span></td></tr>
+        <tr><td>750+</td><td>Death Shockwave</td><td><span class="k">수호자 공격력 +25%</span><span class="e">Protector Attack +25%</span><span class="j">守護者の攻撃力+25%</span></td></tr>
+        <tr><td>1,000+</td><td>Blue Flame Spell</td><td><span class="k">수호자를 데려간 부대가 기지 공격에 이기면 상대 기지를 1시간 동안 꺼지지 않는 푸른 불꽃으로 태움</span><span class="e">A squad with Protectors that wins a base attack sets it ablaze with blue flames for 1 hour</span><span class="j">守護者を連れた部隊が基地攻撃に勝つと、相手基地を1時間消えない青い炎で燃やす</span></td></tr>
+        <tr><td>1,250+</td><td>Protector Rally</td><td><span class="k">수호자 집결 가능(준비 1분, 참가자도 수호자 필요, 참가 행군 속도 3배)</span><span class="e">Protector Rally unlocked (1-min prep, joiners must carry Protectors, 3× march speed to join)</span><span class="j">守護者集結が可能（準備1分、参加者も守護者が必要、参加の行軍速度3倍）</span></td></tr>
+      </tbody>
+    </table></div>
+  </article>
   <!-- Purge -->
   <article class="part" id="p-purge">
     <header><h3><span class="k">토벌 작전</span><span class="e">Purge Action</span><span class="j">殲滅作戦</span></h3></header>
@@ -922,6 +1040,7 @@ footer.src li { break-inside: avoid; }
       <li>첫 점령 보상(Lv3 예: 군공 2,000 등), Lv3 연맹 전리품 상자 20개는 R5/R4가 분배.</li>
       <li>점령 후 보호 기간이 있고, 도시를 포기해도 보호 카운트다운은 초기화되지 않습니다.</li>
       <li>첫 도시를 점령하면 주변 검은 땅이 녹지대가 되고 녹지화가 시작됩니다. 도시·요새는 일일 점령 한도가 따로 있습니다.</li>
+      <li><b>하루 한도:</b> 도시 선전포고 2회, 요새 점령 2회. 최대 보유는 도시 8, 요새 8. Lv6 도시 4개는 국회 주변 네 방향(북서·북동·남서·남동)에 있습니다.</li>
     </ul>
     <ul class="e">
       <li>R5/R4 can declare only on cities connected to your territory (diagonals count), one target at a time.</li>
@@ -929,6 +1048,7 @@ footer.src li { break-inside: avoid; }
       <li>First-capture rewards (Lv3 example: 2,000 War Merit etc.); 20 alliance Loot chests from Lv3, split by R5/R4.</li>
       <li>Protection period after capture; abandoning a city does not reset the countdown.</li>
       <li>Your first city turns nearby Contaminated Land green and unlocks greening. Cities and strongholds have separate daily capture limits.</li>
+      <li><b>Daily limits:</b> 2 city war declarations and 2 stronghold captures; hold up to 8 of each. The 4 Lv6 cities sit NW, NE, SW and SE around the Capitol.</li>
     </ul>
     <ul class="j">
       <li>自連盟の領土に隣接する（斜めも可）都市にだけR5/R4が宣戦布告でき、同時に狙えるのは1か所です。</li>
@@ -936,6 +1056,7 @@ footer.src li { break-inside: avoid; }
       <li>初占領報酬（Lv3例：軍功2,000など）。Lv3の連盟戦利品の箱20個はR5/R4が分配。</li>
       <li>占領後は保護期間があり、都市を放棄しても保護のカウントダウンはリセットされません。</li>
       <li>最初の都市を占領すると周辺の黒土が緑地になり、緑化が始まります。都市と拠点は1日の占領上限が別々にあります。</li>
+      <li><b>1日の上限：</b>都市への宣戦布告2回、拠点の占領2回。保有上限は都市8・拠点8。Lv6都市4つは議事堂の北西・北東・南西・南東にあります。</li>
     </ul>
   </article>
 
@@ -990,6 +1111,38 @@ footer.src li { break-inside: avoid; }
     </ul>
   </article>
 
+  <!-- Alliance Center -->
+  <article class="part" id="p-ac">
+    <header><h3><span class="k">연맹센터</span><span class="e">Alliance Center</span><span class="j">連盟センター</span></h3></header>
+    <span class="when"><span class="k">2일차에 건설</span><span class="e">Build on day 2</span><span class="j">2日目に建設</span></span>
+    <ul class="k">
+      <li>금가루를 만들고, 범위 안 연맹원에게 버프를 줍니다. <b>범위 안 기지는 큰·거대 모래벌레에 날아가지 않습니다.</b></li>
+      <li>최대 내구도 200,000. 많은 부대가 들어갈수록 빨리 수리·건설됩니다. 레벨은 쌓인 금가루에 따라 자동으로 오릅니다.</li>
+      <li><b>이전:</b> 이전 자리를 먼저 지어야 합니다. 한 번 놓은 자리는 못 옮기고, 100% 완성되면 보호가 풀려 공격받을 수 있습니다. 내구도가 다 차 있어야 옮길 수 있으니, 완성되면 바로 옮기세요.</li>
+    </ul>
+    <ul class="e">
+      <li>Produces Gold Dust and buffs members in range. <b>Bases in range are not knocked away by Large and Giant Sandworms.</b></li>
+      <li>Max durability 200,000; more squads inside build and repair it faster. Its level rises automatically with accumulated Gold Dust.</li>
+      <li><b>Relocation:</b> build a relocation spot first. Once placed it can't move; at 100% its protection ends and it can be attacked. You can only move when it is fully repaired, so move right after it completes.</li>
+    </ul>
+    <ul class="j">
+      <li>金砂を生産し、範囲内の連盟員にバフ。<b>範囲内の基地は大型・巨大砂虫に飛ばされません。</b></li>
+      <li>最大耐久値200,000。多くの部隊が入るほど建設・修理が速い。レベルは貯まった金砂に応じて自動で上がります。</li>
+      <li><b>移設：</b>先に移設先を建てます。一度置くと動かせず、100%完成すると保護が切れて攻撃されます。耐久値が満タンでないと移れないので、完成したらすぐ移りましょう。</li>
+    </ul>
+    <div class="tbl"><table>
+      <thead><tr><th><span class="k">센터 레벨</span><span class="e">Center Lv</span><span class="j">センターLv</span></th><th><span class="k">부속 건물</span><span class="e">Building</span><span class="j">付属施設</span></th><th><span class="k">생산</span><span class="e">Produces</span><span class="j">生産</span></th></tr></thead>
+      <tbody>
+        <tr><td>Lv5</td><td>Mithril Plant</td><td><span class="k">미스릴 시간당 27,000</span><span class="e">27,000 Mithril/h</span><span class="j">ミスリル毎時27,000</span></td></tr>
+        <tr><td>Lv10</td><td>Exploratory Well</td><td><span class="k">석유 (수치 미확인)</span><span class="e">Oil (rate unconfirmed)</span><span class="j">石油（数値未確認）</span></td></tr>
+        <tr><td>Lv15</td><td>Sacred Water Hut</td><td><span class="k">성수 (수치 미확인)</span><span class="e">Sacred Water (rate unconfirmed)</span><span class="j">聖水（数値未確認）</span></td></tr>
+        <tr><td>Lv20</td><td>Obelisk</td><td><span class="k">수호자의 나팔 (수치 미확인)</span><span class="e">Protector Horns (rate unconfirmed)</span><span class="j">守護者の角笛（数値未確認）</span></td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout warn k"><b>주의:</b> 부속 건물이 피해를 입으면 생산이 멈추고, 파괴되면 연맹 금가루가 일정 비율 줄어듭니다.</div>
+    <div class="callout warn e"><b>Careful:</b> a damaged building stops producing, and a destroyed one costs the alliance a share of its Gold Dust.</div>
+    <div class="callout warn j"><b>注意：</b>付属施設が損傷すると生産が止まり、破壊されると連盟の金砂が一定割合減ります。</div>
+  </article>
   <!-- Oasis -->
   <article class="part" id="p-oasis">
     <header><h3><span class="k">녹지화</span><span class="e">Build an Oasis</span><span class="j">緑化</span></h3><span class="alt"><span class="k">Build an Oasis · 이벤트 공식 한글명 미확인</span><span class="j">Build an Oasis・イベントの公式日本語名未確認</span></span></header>
@@ -1211,6 +1364,25 @@ footer.src li { break-inside: avoid; }
     </ul>
   </article>
 
+  <!-- Season passes -->
+  <article class="part" id="p-pass">
+    <header><h3><span class="k">시즌 패스 · 주간 패스 (무료 바우처)</span><span class="e">Season &amp; Weekly Pass (free vouchers)</span><span class="j">シーズンパス・週間パス（無料引換券）</span></h3></header>
+    <div class="callout official k"><b>S7 최대 변화:</b> 시즌 시작 때 우편으로 <b>S7 배틀 패스 바우처 2장</b>이 옵니다. 고급(Advanced)과 럭셔리(Luxury)는 <b>따로따로</b>라서, 둘 다 받으려면 바우처 2장을 모두 쓰세요.</div>
+    <div class="callout official e"><b>Biggest S7 change:</b> at season start you get <b>2 S7 Battle Pass Vouchers</b> by mail. Advanced and Luxury are <b>separate</b>, so use both vouchers to get both columns.</div>
+    <div class="callout official j"><b>S7最大の変化：</b>シーズン開始時に<b>S7バトルパス引換券2枚</b>がメールで届きます。アドバンスとラグジュアリーは<b>別々</b>なので、両方使いましょう。</div>
+    <ul class="k">
+      <li><b>시즌 배틀 패스(49일):</b> 미스릴이 가장 많이 나오는 곳입니다. 패스를 켜면 일일 임무 보상(전투 준비 점수)을 두 번 받으니 <b>첫날 바로 사용</b>하세요.</li>
+      <li><b>주간 패스(다이아 1,000, 7일):</b> 전용 축복의 샘 추가, 저주 내성 +250, 행군 속도 증가, 미스릴 2만. 매일 수호자의 나팔 50, 체력 50, 미스릴 2만, 5분 가속 60, 전술 카드 팩 1. 8주차에는 살 수 없습니다.</li>
+    </ul>
+    <ul class="e">
+      <li><b>Season Battle Pass (49 days):</b> the biggest Mithril source. It doubles daily task rewards (Combat Readiness Points), so <b>redeem on day 1</b>.</li>
+      <li><b>Weekly Pass (1,000 Diamonds, 7 days):</b> extra Blessing Fountain, +250 Curse Resistance, March Speed, 20k Mithril. Daily: 50 Protector Horns, 50 stamina, 20k Mithril, 60× 5m speedups, 1 Tactics Card Pack. Not available in week 8.</li>
+    </ul>
+    <ul class="j">
+      <li><b>シーズンバトルパス（49日）：</b>ミスリルの最大の入手先。デイリー報酬（戦闘準備ポイント）が2倍になるので<b>初日にすぐ使用</b>。</li>
+      <li><b>週間パス（ダイヤ1,000・7日）：</b>専用の祝福の泉、耐性+250、行軍速度アップ、ミスリル2万。毎日：守護者の角笛50、体力50、ミスリル2万、5分加速60、戦術カードパック1。第8週は購入不可。</li>
+    </ul>
+  </article>
   <!-- Shop -->
   <article class="part" id="p-shop">
     <header><h3><span class="k">군공 상점</span><span class="e">War Merit Shop</span><span class="j">軍功交換所</span></h3></header>
@@ -1355,6 +1527,7 @@ footer.src li { break-inside: avoid; }
       <li><a href="https://wiki.lastwar.com/ko/show/624" target="_blank" rel="noopener"><span class="k">공식 위키 · 사막폭풍 전장</span><span class="e">Official wiki · Desert Storm</span><span class="j">公式Wiki・砂漠の戦場</span></a></li>
       <li><a href="https://wiki.lastwar.com/ko/show/620" target="_blank" rel="noopener"><span class="k">공식 위키 · S7 미리보기</span><span class="e">Official wiki · S7 preview</span><span class="j">公式Wiki・シーズン7プレビュー</span></a></li>
       <li><a href="https://cpt-hedge.com/guides/season-7-ultimate-guide" target="_blank" rel="noopener">Cpt Hedge · Season 7 Ultimate Guide</a></li>
+      <li><a href="https://www.lastwartutorial.com/season-7-return-to-the-golden-realm/" target="_blank" rel="noopener">LastWarTutorial · Season 7 Overview</a></li>
       <li><a href="https://cpt-hedge.com/guides" target="_blank" rel="noopener">Cpt Hedge · <span class="k">가이드 목록 (Season 7 필터)</span><span class="e">Guides (Season 7 filter)</span><span class="j">ガイド一覧（Season 7）</span></a></li>
     </ul>
   </footer>
@@ -1427,9 +1600,9 @@ footer.src li { break-inside: avoid; }
     <p class="k">연맹원을 위해 만든 비공식 팬 가이드입니다. 틀린 내용이나 제안은 게임 안에서 #1017 서버 윈디에게 알려 주세요.</p>
     <p class="e">An unofficial fan guide made for alliance members. Spotted a mistake or have an idea? Message Windy on server #1017 in game.</p>
     <p class="j">連盟メンバーのために作った非公式ファンガイドです。誤りやご意見は、ゲーム内で#1017サーバーのWindyまでお知らせください。</p>
-    <p class="fine k">정보 출처: Last War 공식 위키 · Cpt Hedgehog's Battle HQ · 마지막 업데이트 2026-12-04<br>Last War: Survival 및 FunFly Pte. Ltd.와 관련이 없습니다. 게임 이미지와 상표의 권리는 각 소유자에게 있습니다.</p>
-    <p class="fine e">Sources: official Last War wiki · Cpt Hedgehog's Battle HQ · Last updated 2026-12-04<br>Not affiliated with Last War: Survival or FunFly Pte. Ltd. Game images and trademarks belong to their owners.</p>
-    <p class="fine j">情報元：Last War 公式Wiki・Cpt Hedgehog's Battle HQ・最終更新 2026-12-04<br>Last War: Survival および FunFly Pte. Ltd. とは関係ありません。ゲーム画像と商標の権利は各権利者に帰属します。</p>
+    <p class="fine k">정보 출처: Last War 공식 위키 · Cpt Hedgehog's Battle HQ · LastWarTutorial · 마지막 업데이트 2026-12-04<br>Last War: Survival 및 FunFly Pte. Ltd.와 관련이 없습니다. 게임 이미지와 상표의 권리는 각 소유자에게 있습니다.</p>
+    <p class="fine e">Sources: official Last War wiki · Cpt Hedgehog's Battle HQ · LastWarTutorial · Last updated 2026-12-04<br>Not affiliated with Last War: Survival or FunFly Pte. Ltd. Game images and trademarks belong to their owners.</p>
+    <p class="fine j">情報元：Last War 公式Wiki・Cpt Hedgehog's Battle HQ・LastWarTutorial・最終更新 2026-12-04<br>Last War: Survival および FunFly Pte. Ltd. とは関係ありません。ゲーム画像と商標の権利は各権利者に帰属します。</p>
   </div>
 </footer>
 
@@ -1560,7 +1733,7 @@ footer.src li { break-inside: avoid; }
       var inSeason = sd >= 1 && sd <= 56;
       var dw = date.getDay();
       var cls = 'cal-cell' + (inMonth ? '' : ' other') + (inSeason ? ' season' : '') + (same(date, today) ? ' today' : '');
-      var cell = '<div class="' + cls + '"' + (inSeason ? ' data-k="' + sd + '"' : '') + '><div class="cal-top"><span class="cal-date' + (dw === 0 ? ' sun' : dw === 6 ? ' sat' : '') + '">' + esc(fmtD.format(date)) + '</span>' + (inSeason ? '<span class="cal-day">D' + sd + '</span>' : '') + '</div>';
+      var cell = '<div class="' + cls + '"' + (inSeason ? ' data-k="' + sd + '"' : '') + '><div class="cal-top"><span class="cal-date' + (dw === 0 ? ' sun' : dw === 6 ? ' sat' : '') + '">' + date.getDate() + '</span>' + (inSeason ? '<span class="cal-day">D' + sd + '</span>' : '') + '</div>';
       if (inSeason) {
         var evs = EV.filter(function (e) { return e.d === sd; });
         if ((sd - 1) % 7 === 0) cell += '<span class="cal-week-tag">' + esc(WEEK[L](Math.ceil(sd / 7))) + '</span>';
