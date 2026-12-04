@@ -167,7 +167,7 @@ figure.map a:hover { background: none; }
 @media (prefers-reduced-motion: reduce) { .ticker-track { animation: none; } }
 
 /* header: hairline grid — brand | language, headline | key-art panel, meta strip */
-.top { background: var(--bg); color: var(--fg); }
+.top { background: var(--bg); color: var(--fg); overflow-x: clip; }
 .top .wrap {
   display: grid;
   grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
@@ -185,10 +185,11 @@ figure.map a:hover { background: none; }
   content: "";
   grid-area: img;
   align-self: stretch;
-  aspect-ratio: 1 / 1;
-  background: var(--surface-2) url('og-image.jpg') no-repeat;
-  background-size: auto 100%;
-  background-position: 96% 50%;
+  min-width: 0;
+  min-height: 280px;
+  background: var(--surface-2) url('hero-art.jpg') no-repeat;
+  background-size: cover;
+  background-position: 50% 42%;
 }
 .top .eyebrow { grid-area: brand; align-self: stretch; display: flex; align-items: center; padding: 14px var(--pad); border-bottom: 1px solid var(--line); font: 500 11.5px/1.4 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; }
 .top h1 {
@@ -227,7 +228,7 @@ html:not([data-lang="en"]):not([data-lang="ja"]) :is(.top .sub, .thesis, .term p
   }
   /* phones: drop the art panel so the tabs stay near the first screen */
   .top .wrap::before, .top .wrap::after { display: none; }
-  .top .eyebrow { border-right: 1px solid var(--line); font-size: 10.5px; padding-block: 10px; }
+  .top .eyebrow { border-right: 1px solid var(--line); font-size: 11px; padding-block: 10px; }
   .top h1 { padding: 28px var(--pad) 14px; font-size: clamp(34px, 10.4vw, 56px); }
   .top .sub { padding-right: var(--pad); padding-bottom: 18px; font-size: 15px; }
   .meta span { padding-block: 9px; }
