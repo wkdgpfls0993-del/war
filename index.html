@@ -236,7 +236,7 @@ html:not([data-lang="en"]):not([data-lang="ja"]) :is(.top .sub, .thesis, .term p
 .bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .tabs {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 0;
   padding: 0;
 }
@@ -600,6 +600,67 @@ tbody tr.cur .dr { color: inherit; }
 tbody tr.tgt td { background: var(--surface-2); }
 tbody tr.tgt td:first-child { box-shadow: inset 4px 0 0 var(--fg); }
 
+/* train conductor schedule */
+.tr-set { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.3fr); gap: 16px; align-items: start; }
+.tr-col { display: grid; gap: 16px; min-width: 0; }
+.tr-box { min-inline-size: 0; border: 1px solid var(--line); border-radius: 0; padding: 10px 14px 14px; margin: 0; display: grid; gap: 10px; }
+.tr-box legend, .tr-sub { font: 500 11px/1.4 var(--font-mono); letter-spacing: var(--track); text-transform: uppercase; padding: 0 6px; }
+.tr-run { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
+.tr-check { display: flex; align-items: center; gap: 10px; font-weight: 600; cursor: pointer; }
+.tr-check input { width: 20px; height: 20px; margin: 0; accent-color: var(--fg); }
+.tr-from { display: flex; align-items: center; gap: 10px; font-size: 14px; }
+.tr-from input { width: auto; }
+.tr-box input[type="text"], .tr-box input[type="date"], .tr-box textarea, .tr-pick select {
+  width: 100%; min-width: 0; min-height: 42px; font: inherit; font-size: 16px; color: var(--fg); background: var(--surface);
+  border: 1px solid var(--line); border-radius: 0; padding: 8px 10px; -webkit-appearance: none; appearance: none;
+}
+.tr-box input[type="date"] { width: auto; font-family: var(--font-mono); font-size: 15px; }
+.tr-box textarea { resize: vertical; line-height: 1.55; min-height: 12em; }
+.tr-box input::placeholder { color: var(--muted); opacity: .8; }
+.tr-fixed { display: grid; gap: 0; border-top: 1px solid var(--rule); }
+.tr-row { display: grid; grid-template-columns: 52px repeat(4, minmax(0, 1fr)); gap: 8px; align-items: end; padding: 10px 0; border-bottom: 1px solid var(--rule); }
+.tr-one .tr-row { grid-template-columns: 52px repeat(2, minmax(0, 1fr)); }
+.tr-one .t2, .tr-f .t1l, .tr-one .tr-f .t2l { display: none; }
+.tr-one .tr-f .t1l { display: inline; }
+.tr-dw { align-self: center; font: 600 13px/1.2 var(--font-mono); text-transform: uppercase; }
+.tr-dw.sun { color: var(--warn); }
+.tr-dw.sat { color: var(--ev-trade); }
+.tr-f { display: grid; gap: 4px; min-width: 0; }
+.tr-f small, .tr-pick label { font: 500 10.5px/1.3 var(--font-mono); letter-spacing: var(--track); text-transform: uppercase; color: var(--muted); }
+.tr-btns { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.tr-btn { border: 1px solid var(--line); border-radius: 0; background: transparent; color: var(--fg); font: 500 11.5px/1.3 var(--font-mono); letter-spacing: var(--track); text-transform: uppercase; padding: 10px 14px; min-height: 42px; cursor: pointer; }
+.tr-btn:hover { background: var(--sel-bg); color: var(--sel-fg); }
+.tr-done { font-size: 13px; color: var(--ok); }
+.tr-month { user-select: text; }
+.tr-pick { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+.tr-pick label { color: var(--fg); }
+.tr-pick select { width: auto; min-width: 14em; max-width: 100%; font-size: 15px; background-image: none; }
+.tr-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 1px; background: var(--line); }
+.tr-cell { background: var(--surface); padding: 8px; min-height: 108px; display: grid; align-content: start; gap: 4px; min-width: 0; font-size: 12.5px; line-height: 1.3; }
+.tr-cell.other { background: var(--bg-off); }
+.tr-cell.today .cal-date { background: var(--lime); color: var(--on-lime); font-weight: 700; }
+.tr-cell .cal-date { justify-self: start; }
+.tr-c { display: flex; gap: 5px; align-items: baseline; font-weight: 600; overflow-wrap: anywhere; min-width: 0; }
+.tr-c i { flex: none; font: 500 9.5px/1 var(--font-mono); font-style: normal; border: 1px solid var(--line); padding: 2px 3px; }
+.tr-v { color: var(--muted); font-size: 11.5px; overflow-wrap: anywhere; border-top: 1px solid var(--rule); padding-top: 4px; margin-top: 2px; }
+.tr-v b { display: block; font: 500 9.5px/1.4 var(--font-mono); letter-spacing: var(--track); text-transform: uppercase; }
+.tr-agenda { display: none; }
+.tr-al { display: flex; flex-wrap: wrap; gap: 2px 10px; align-items: baseline; font-size: 15px; line-height: 1.45; }
+.tr-al small { flex: none; width: 100%; font: 500 10.5px/1.4 var(--font-mono); letter-spacing: var(--track); text-transform: uppercase; color: var(--muted); }
+.tr-al b { font-weight: 600; }
+.tr-al.v { font-size: 13.5px; color: var(--muted); }
+.tr-al i { font: 500 10px/1 var(--font-mono); font-style: normal; border: 1px solid var(--line); padding: 2px 4px; margin-right: 4px; color: var(--fg); }
+@media (max-width: 900px) { .tr-set { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 700px) {
+  .tr-dows, .tr-grid { display: none; }
+  .tr-agenda { display: grid; }
+}
+@media (max-width: 600px) {
+  .tr-row, .tr-one .tr-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tr-dw { grid-column: 1 / -1; }
+  .tr-pick select { min-width: 0; width: 100%; }
+}
+
 /* search */
 .search { grid-area: search; position: relative; width: auto; max-width: 560px; margin: 0 var(--pad) 36px; }
 .search input { width: 100%; min-height: 48px; font: inherit; font-size: 15px; color: var(--fg); background: var(--surface); border: 1px solid var(--line); border-radius: 0; padding: 10px 14px 10px 40px; -webkit-appearance: none; appearance: none; }
@@ -692,6 +753,7 @@ footer.src li { break-inside: avoid; }
       <button id="tab-details" role="tab" aria-selected="false" data-view="details"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h12M9 12h12M9 18h12M3 6h1M3 12h1M3 18h1"/></svg><span class="k"><span class="full">파트별 세부</span><span class="short">세부</span></span><span class="e"><span class="full">Details by part</span><span class="short">Details</span></span><span class="j"><span class="full">パート別詳細</span><span class="short">詳細</span></span></button>
       <button id="tab-lab" role="tab" aria-selected="false" data-view="lab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6m-5 0v7l-5.5 8.5A1.6 1.6 0 0 0 6 21h12a1.6 1.6 0 0 0 1.5-2.5L14 10V3M7 15h10"/></svg><span class="k"><span class="full">연구소 계산기</span><span class="short">연구소</span></span><span class="e"><span class="full">Lab calc</span><span class="short">Lab</span></span><span class="j"><span class="full">研究所計算</span><span class="short">研究所</span></span></button>
       <button id="tab-calc" role="tab" aria-selected="false" data-view="calc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v5c0 5-3 8-8 10-5-2-8-5-8-10V6l8-3zM9 11h6m-6 4h6"/></svg><span class="k"><span class="full">내성 계산기</span><span class="short">계산기</span></span><span class="e"><span class="full">Resistance calc</span><span class="short">Calc</span></span><span class="j"><span class="full">耐性計算</span><span class="short">計算</span></span></button>
+      <button id="tab-train" role="tab" aria-selected="false" data-view="train"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="14" rx="2"/><path d="M5 11h14M9 14h.01M15 14h.01M9 17l-3 4m9-4 3 4"/></svg><span class="k"><span class="full">기차 차장</span><span class="short">기차</span></span><span class="e"><span class="full">Train</span><span class="short">Train</span></span><span class="j"><span class="full">列車の車掌</span><span class="short">列車</span></span></button>
     </div>
 
   </div>
@@ -1920,6 +1982,69 @@ footer.src li { break-inside: avoid; }
     <p class="small-note j">出典：<a href="https://cpt-hedge.com/calculators/virus-resistance" target="_blank" rel="noopener">Cpt Hedge・Virus Resistance Calculator</a>（シーズン7）。ゲーム内の数値と異なる場合はゲームを優先してください。</p>
   </section>
 </div>
+<!-- ============ TRAIN CONDUCTOR SCHEDULE ============ -->
+<div id="view-train" class="wrap" hidden>
+  <section class="block">
+    <h2><span class="k">기차 차장 편성</span><span class="e">Train conductor setup</span><span class="j">列車の車掌設定</span></h2>
+    <p class="small-note k">요일마다 고정 차장과 수호천사를 넣고, 차장 칸을 비워 둔 날은 R4 순번대로 차례차례 채웁니다. 입력한 내용은 이 기기에 저장되고, 다음 달은 지난달 마지막 순번 다음 사람부터 이어집니다.</p>
+    <p class="small-note e">Set a fixed conductor and VIP for each weekday. Days with an empty conductor box are filled from the R4 rotation in order. Your entries are saved on this device, and next month continues with the person after last month's final turn.</p>
+    <p class="small-note j">曜日ごとに固定の車掌とVIPを入れ、車掌欄が空の日はR4の順番どおりに埋めます。入力内容はこの端末に保存され、翌月は前月の最後の人の次から続きます。</p>
+    <div class="tr-set">
+      <div class="tr-col">
+        <fieldset class="tr-box">
+          <legend><span class="k">운행</span><span class="e">Trains</span><span class="j">運行</span></legend>
+          <div class="tr-run">
+            <label class="tr-check"><input type="checkbox" id="tr-two"> <span class="k">하루 2대 운행</span><span class="e">2 trains a day</span><span class="j">1日2本運行</span></label>
+            <label class="tr-from" id="tr-from-wrap"><span class="k">시작일</span><span class="e">From</span><span class="j">開始日</span> <input type="date" id="tr-from"></label>
+          </div>
+          <p class="calc-hint k">2대 운행은 연맹 안내에 맞춰 12월 7일(월)부터로 넣었습니다. 공식 공지문은 찾지 못했으니, 게임 안 공지와 날짜가 다르면 시작일을 바꿔 주세요.</p>
+          <p class="calc-hint e">Two trains a day is set from Mon, Dec 7 per the alliance notice. We couldn't find an official announcement yet, so change the date if the in-game notice says otherwise.</p>
+          <p class="calc-hint j">2本運行は連盟の案内に合わせて12月7日（月）からにしています。公式告知は確認できていないため、ゲーム内の告知と違えば開始日を変えてください。</p>
+        </fieldset>
+        <fieldset class="tr-box">
+          <legend><span class="k">R4 순번</span><span class="e">R4 rotation</span><span class="j">R4の順番</span></legend>
+          <textarea id="tr-list" rows="9" spellcheck="false" aria-label="R4 rotation"></textarea>
+          <p class="calc-hint k">한 줄에 한 명씩, 위에서부터 순서대로 적어 주세요.</p>
+          <p class="calc-hint e">One name per line, in turn order from the top.</p>
+          <p class="calc-hint j">1行に1人ずつ、上から順番に入力してください。</p>
+        </fieldset>
+      </div>
+      <fieldset class="tr-box" id="tr-fixed-box">
+        <legend><span class="k">요일별 고정</span><span class="e">Fixed by weekday</span><span class="j">曜日ごとの固定</span></legend>
+        <div class="tr-fixed" id="tr-fixed"></div>
+        <p class="calc-hint k">차장 칸을 비우면 그날은 R4 순번이 들어갑니다. 수호천사 칸을 비우면 표시하지 않습니다.</p>
+        <p class="calc-hint e">Leave a conductor box empty to use the R4 rotation that day. An empty VIP box is simply not shown.</p>
+        <p class="calc-hint j">車掌欄を空にするとその日はR4の順番が入ります。VIP欄が空なら表示しません。</p>
+        <div class="tr-btns"><button type="button" class="tr-btn" id="tr-reset"><span class="k">처음 값으로 되돌리기</span><span class="e">Reset to defaults</span><span class="j">初期値に戻す</span></button></div>
+      </fieldset>
+    </div>
+  </section>
+  <section class="block">
+    <h2><span class="k">월별 차장 편성표</span><span class="e">Monthly conductor schedule</span><span class="j">月別の車掌スケジュール</span></h2>
+    <div class="cal-month tr-month">
+      <div class="cal-head">
+        <button type="button" class="cal-nav" id="tr-prev" aria-label="Previous month"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+        <h3 id="tr-title"></h3>
+        <button type="button" class="cal-nav" id="tr-next" aria-label="Next month"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+      </div>
+      <div class="tr-pick">
+        <label for="tr-first"><span class="k">이 달 첫 R4 순번</span><span class="e">First R4 turn this month</span><span class="j">今月最初のR4</span></label>
+        <select id="tr-first"></select>
+      </div>
+      <div class="cal-dows tr-dows" id="tr-dows"></div>
+      <div class="tr-grid" id="tr-grid"></div>
+    </div>
+    <div class="li-days tr-agenda" id="tr-agenda"></div>
+    <div class="lab-beat" id="tr-count"></div>
+    <div class="tr-btns">
+      <button type="button" class="lab-go" id="tr-copy"><span class="k">이 달 편성표 복사</span><span class="e">Copy this month</span><span class="j">今月の表をコピー</span></button>
+      <span class="tr-done" id="tr-copied" aria-live="polite"></span>
+    </div>
+    <p class="small-note k">복사한 글은 연맹 채팅이나 공지에 그대로 붙여 넣을 수 있습니다. 요일 구성은 Cpt Hedge 「Train Conductor」 편성표를 참고했습니다.</p>
+    <p class="small-note e">Paste the copied text straight into alliance chat or a notice. Layout follows the Cpt Hedge "Train Conductor" planner.</p>
+    <p class="small-note j">コピーした文章は連盟チャットや告知にそのまま貼り付けられます。構成はCpt Hedge「Train Conductor」を参考にしました。</p>
+  </section>
+</div>
 </main>
 
 <footer class="site-foot">
@@ -2244,7 +2369,7 @@ footer.src li { break-inside: avoid; }
   var input = document.getElementById('site-search');
   var box = document.getElementById('search-res');
   var PH = { ko: '검색 (예: 모래벌레, 군공, 연구소)', en: 'Search (e.g. sandworm, War Merit, lab)', ja: '検索（例：砂虫、軍功、研究所）' };
-  var WHERE = { overview: { ko: '전체 요약', en: 'Overview', ja: '全体まとめ' }, cal: { ko: '시즌 캘린더', en: 'Calendar', ja: 'カレンダー' }, details: { ko: '파트별 세부', en: 'Details', ja: 'パート別詳細' }, lab: { ko: '연구소 계산기', en: 'Lab calc', ja: '研究所計算' }, calc: { ko: '내성 계산기', en: 'Resistance calc', ja: '耐性計算' } };
+  var WHERE = { overview: { ko: '전체 요약', en: 'Overview', ja: '全体まとめ' }, cal: { ko: '시즌 캘린더', en: 'Calendar', ja: 'カレンダー' }, details: { ko: '파트별 세부', en: 'Details', ja: 'パート別詳細' }, lab: { ko: '연구소 계산기', en: 'Lab calc', ja: '研究所計算' }, calc: { ko: '내성 계산기', en: 'Resistance calc', ja: '耐性計算' }, train: { ko: '기차 차장', en: 'Train', ja: '列車' } };
   var EMPTY = { ko: '검색 결과가 없습니다.', en: 'No results.', ja: '検索結果がありません。' };
   var cls = { ko: 'k', en: 'e', ja: 'j' };
   function lang() { var l = document.documentElement.getAttribute('data-lang'); return l === 'en' || l === 'ja' ? l : 'ko'; }
@@ -2256,7 +2381,7 @@ footer.src li { break-inside: avoid; }
   }
   function targets() {
     var list = [];
-    document.querySelectorAll('#view-overview section.block, #view-cal section.block, #view-details article.part, #view-lab section.block, #view-calc section.block').forEach(function (el) { list.push(el); });
+    document.querySelectorAll('#view-overview section.block, #view-cal section.block, #view-details article.part, #view-lab section.block, #view-calc section.block, #view-train section.block').forEach(function (el) { list.push(el); });
     return list;
   }
   function titleOf(el, L) { var h = el.querySelector('h2, h3'); return h ? visibleText(h, L) : ''; }
@@ -2503,6 +2628,7 @@ footer.src li { break-inside: avoid; }
     document.getElementById('view-calc').hidden = view !== 'calc';
     document.getElementById('view-cal').hidden = view !== 'cal';
     document.getElementById('view-lab').hidden = view !== 'lab';
+    document.getElementById('view-train').hidden = view !== 'train';
     document.querySelectorAll('[data-view]').forEach(function (b) {
       b.setAttribute('aria-selected', String(b.getAttribute('data-view') === view));
     });
@@ -2512,7 +2638,7 @@ footer.src li { break-inside: avoid; }
   var savedLang = load('s7-lang');
   setLang(LANGS.indexOf(savedLang) >= 0 ? savedLang : 'ko');
   var savedView = load('s7-view');
-  setView(['details', 'calc', 'cal', 'lab'].indexOf(savedView) >= 0 ? savedView : 'overview');
+  setView(['details', 'calc', 'cal', 'lab', 'train'].indexOf(savedView) >= 0 ? savedView : 'overview');
 
   document.querySelectorAll('button[data-lang]').forEach(function (b) {
     b.addEventListener('click', function () { setLang(b.getAttribute('data-lang')); });
@@ -2580,6 +2706,239 @@ footer.src li { break-inside: avoid; }
       if (el) el.scrollIntoView({ block: 'start' });
     });
   });
+})();
+</script>
+
+<script>
+/* Train conductor schedule: fixed conductors per weekday, empty slots filled from the R4 rotation */
+(function () {
+  var KEY = 's7-train';
+  var BASE = 2026 * 12 + 11; /* Dec 2026: the rotation starts at the top of the list */
+  var DEF = {
+    two: true, from: '2026-12-07',
+    list: ['Valdi 발디', 'Silence 사일러스', 'Mary 마리', 'Bbabba 빠빠', 'Windy 윈디', 'Ki 키성용', 'Wani 완식이', 'Dill 딜', 'Bon 입니다'],
+    fix: [
+      { c: ['Reknock 레녹', ''], v: ['연대1등/기부1등', ''] },
+      { c: ['Pom 뽐룡이', ''], v: ['기부1등/기부추첨', ''] },
+      { c: ['', ''], v: ['Pom 뽐룡이', ''] },
+      { c: ['', ''], v: ['Zar 황제', ''] },
+      { c: ['', ''], v: ['초대박한남', ''] },
+      { c: ['', ''], v: ['NBM 그 개구리', ''] },
+      { c: ['', ''], v: ['Reknock 레녹', ''] }
+    ],
+    first: {}
+  };
+  var DOW = { ko: ['월', '화', '수', '목', '금', '토', '일'], en: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], ja: ['月', '火', '水', '木', '金', '土', '日'] };
+  var T = {
+    c1: { ko: '1호 차장', en: 'Train 1 conductor', ja: '1号 車掌' }, c2: { ko: '2호 차장', en: 'Train 2 conductor', ja: '2号 車掌' },
+    v1: { ko: '1호 수호천사', en: 'Train 1 VIP', ja: '1号 VIP' }, v2: { ko: '2호 수호천사', en: 'Train 2 VIP', ja: '2号 VIP' },
+    c1only: { ko: '차장', en: 'Conductor', ja: '車掌' }, v1only: { ko: '수호천사', en: 'VIP', ja: 'VIP' },
+    phC: { ko: 'R4 순번', en: 'R4 rotation', ja: 'R4の順番' }, phV: { ko: '없음', en: 'none', ja: 'なし' },
+    auto: { ko: '자동 · 지난달에서 이어서', en: 'Auto · continue from last month', ja: '自動・前月から続ける' },
+    count: { ko: '이 달 차장 횟수', en: 'Conductor turns this month', ja: '今月の車掌回数' },
+    times: { ko: '회', en: '×', ja: '回' },
+    copied: { ko: '복사했습니다.', en: 'Copied.', ja: 'コピーしました。' },
+    copyFail: { ko: '복사하지 못했습니다. 길게 눌러 직접 복사해 주세요.', en: 'Could not copy. Select the text manually.', ja: 'コピーできませんでした。' },
+    title: { ko: '{m}월 기차 차장 편성표', en: '{M} train conductor schedule', ja: '{m}月 列車の車掌スケジュール' },
+    noList: { ko: 'R4 순번을 입력해 주세요', en: 'Add R4 names', ja: 'R4を入力してください' }
+  };
+  var MON_EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  function L() { var l = document.documentElement.getAttribute('data-lang'); return l === 'en' || l === 'ja' ? l : 'ko'; }
+  function tri(o) { return '<span class="k">' + o.ko + '</span><span class="e">' + o.en + '</span><span class="j">' + o.ja + '</span>'; }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function clone(o) { return JSON.parse(JSON.stringify(o)); }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function iso(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function ymKey(k) { return Math.floor(k / 12) + '-' + pad(k % 12 + 1); }
+
+  var st;
+  try { st = JSON.parse(localStorage.getItem(KEY)); } catch (e) { st = null; }
+  if (!st || !Array.isArray(st.list) || !Array.isArray(st.fix) || st.fix.length !== 7) st = clone(DEF);
+  if (!st.first || typeof st.first !== 'object') st.first = {};
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
+
+  var now = new Date();
+  var cur = now.getFullYear() * 12 + now.getMonth();
+  var todayIso = iso(now);
+
+  var $ = function (id) { return document.getElementById(id); };
+  var two = $('tr-two'), from = $('tr-from'), list = $('tr-list'), fixed = $('tr-fixed'), box = $('tr-fixed-box');
+
+  /* ---------- inputs ---------- */
+  function buildFixed() {
+    var h = '';
+    for (var d = 0; d < 7; d++) {
+      var cls = d === 6 ? ' sun' : d === 5 ? ' sat' : '';
+      h += '<div class="tr-row"><span class="tr-dw' + cls + '">' + tri({ ko: DOW.ko[d], en: DOW.en[d], ja: DOW.ja[d] }) + '</span>' +
+        field(d, 'c', 0, 'c1') + field(d, 'c', 1, 'c2') + field(d, 'v', 0, 'v1') + field(d, 'v', 1, 'v2') + '</div>';
+    }
+    fixed.innerHTML = h;
+  }
+  function field(d, kind, t, lab) {
+    var label = t === 0 ? '<span class="t2l">' + tri(T[lab]) + '</span><span class="t1l">' + tri(T[kind === 'c' ? 'c1only' : 'v1only']) + '</span>' : tri(T[lab]);
+    return '<label class="tr-f' + (t ? ' t2' : '') + '"><small>' + label + '</small><input type="text" autocomplete="off" data-d="' + d + '" data-kind="' + kind + '" data-t="' + t + '" value="' + esc(st.fix[d][kind][t] || '') + '"></label>';
+  }
+  function placeholders() {
+    var l = L();
+    fixed.querySelectorAll('input').forEach(function (i) { i.placeholder = T[i.getAttribute('data-kind') === 'c' ? 'phC' : 'phV'][l]; });
+  }
+  function syncInputs() {
+    two.checked = !!st.two;
+    from.value = st.from || DEF.from;
+    list.value = st.list.join('\n');
+    buildFixed(); placeholders(); syncTwo();
+  }
+  function syncTwo() {
+    box.classList.toggle('tr-one', !st.two);
+    $('tr-from-wrap').style.visibility = st.two ? '' : 'hidden';
+  }
+
+  /* ---------- schedule ---------- */
+  function buildMonth(y, m, idx) {
+    var n = st.list.length, days = [], last = new Date(y, m + 1, 0).getDate();
+    for (var dd = 1; dd <= last; dd++) {
+      var date = new Date(y, m, dd), dow = (date.getDay() + 6) % 7, key = iso(date);
+      var trains = st.two && st.from && key >= st.from ? 2 : 1;
+      var conds = [], vips = [];
+      for (var t = 0; t < trains; t++) {
+        var f = (st.fix[dow].c[t] || '').trim();
+        if (f) conds.push({ name: f, rot: false });
+        else if (n) { conds.push({ name: st.list[idx % n], rot: true }); idx++; }
+        else conds.push({ name: '—', rot: true });
+        vips.push((st.fix[dow].v[t] || '').trim());
+      }
+      days.push({ date: date, dd: dd, dow: dow, iso: key, conds: conds, vips: vips });
+    }
+    return { days: days, next: n ? idx % n : 0 };
+  }
+  function plan(k) {
+    var idx = 0;
+    for (var x = Math.min(BASE, k); ; x++) {
+      var ov = st.first[ymKey(x)], oi = ov ? st.list.indexOf(ov) : -1;
+      if (oi >= 0) idx = oi;
+      var r = buildMonth(Math.floor(x / 12), x % 12, idx);
+      r.start = idx;
+      if (x === k) return r;
+      idx = r.next;
+    }
+  }
+
+  /* ---------- output ---------- */
+  function monthTitle(k) {
+    var y = Math.floor(k / 12), m = k % 12;
+    return '<span class="k">' + y + '년 ' + (m + 1) + '월</span><span class="e">' + MON_EN[m] + ' ' + y + '</span><span class="j">' + y + '年' + (m + 1) + '月</span>';
+  }
+  function vipLine(vs) {
+    var shown = vs.filter(Boolean);
+    if (!shown.length) return '';
+    if (vs.length === 2 && vs[0] && vs[1]) return vs.map(function (v, i) { return '<i>' + (i + 1) + '</i>' + esc(v); }).join(' ');
+    return esc(shown[0]);
+  }
+  function render() {
+    var r = plan(cur), y = Math.floor(cur / 12), m = cur % 12;
+    $('tr-title').innerHTML = monthTitle(cur);
+
+    /* first-turn picker */
+    var sel = $('tr-first'), ov = st.first[ymKey(cur)];
+    var autoName = st.list.length ? st.list[r.start] : '';
+    var opts = '<option value="">' + esc(T.auto[L()]) + (autoName && !(ov && st.list.indexOf(ov) >= 0) ? ' (' + esc(autoName) + ')' : '') + '</option>';
+    st.list.forEach(function (nm) { opts += '<option' + (nm === ov ? ' selected' : '') + '>' + esc(nm) + '</option>'; });
+    sel.innerHTML = opts;
+
+    /* weekday header (Monday first) */
+    $('tr-dows').innerHTML = DOW.ko.map(function (_, d) {
+      return '<div class="cal-dow' + (d === 6 ? ' sun' : d === 5 ? ' sat' : '') + '">' + tri({ ko: DOW.ko[d], en: DOW.en[d], ja: DOW.ja[d] }) + '</div>';
+    }).join('');
+
+    /* month grid */
+    var lead = r.days[0].dow, cells = '';
+    for (var i = 0; i < lead; i++) cells += '<div class="tr-cell other"></div>';
+    r.days.forEach(function (d) {
+      var two = d.conds.length === 2;
+      cells += '<div class="tr-cell' + (d.iso === todayIso ? ' today' : '') + '"><span class="cal-date' + (d.dow === 6 ? ' sun' : d.dow === 5 ? ' sat' : '') + '">' + d.dd + '</span>' +
+        d.conds.map(function (c, t) { return '<div class="tr-c">' + (two ? '<i>' + (t + 1) + '</i>' : '') + '<span>' + esc(c.name) + '</span></div>'; }).join('') +
+        (vipLine(d.vips) ? '<div class="tr-v"><b>' + tri(T.v1only) + '</b>' + vipLine(d.vips) + '</div>' : '') + '</div>';
+    });
+    var tail = (7 - (lead + r.days.length) % 7) % 7;
+    for (i = 0; i < tail; i++) cells += '<div class="tr-cell other"></div>';
+    $('tr-grid').innerHTML = cells;
+
+    /* phone agenda */
+    $('tr-agenda').innerHTML = r.days.map(function (d) {
+      var two = d.conds.length === 2, cls = d.dow === 6 ? ' sun' : d.dow === 5 ? ' sat' : '';
+      return '<div class="li-day' + (d.iso === todayIso ? ' today' : '') + '" data-iso="' + d.iso + '"><div class="li-badge' + cls + '"><b>' + d.dd + '</b>' + tri({ ko: DOW.ko[d.dow], en: DOW.en[d.dow], ja: DOW.ja[d.dow] }) + '</div><div class="li-body">' +
+        '<div class="tr-al"><small>' + tri(T.c1only) + '</small>' + d.conds.map(function (c, t) { return '<b>' + (two ? '<i>' + (t + 1) + '</i>' : '') + esc(c.name) + '</b>'; }).join('') + '</div>' +
+        (vipLine(d.vips) ? '<div class="tr-al v"><small>' + tri(T.v1only) + '</small><span>' + vipLine(d.vips) + '</span></div>' : '') +
+        '</div></div>';
+    }).join('');
+
+    /* turn counts */
+    var cnt = {}, order = [];
+    r.days.forEach(function (d) { d.conds.forEach(function (c) { if (c.name === '—') return; if (!cnt[c.name]) { cnt[c.name] = 0; order.push(c.name); } cnt[c.name]++; }); });
+    order.sort(function (a, b) {
+      var ia = st.list.indexOf(a), ib = st.list.indexOf(b);
+      return (ia < 0 ? -1 : ia) - (ib < 0 ? -1 : ib);
+    });
+    var lc = L();
+    $('tr-count').innerHTML = '<span class="lab-beat-t">' + tri(T.count) + '</span>' + (st.list.length ? '' : '<span class="chip">' + esc(T.noList[lc]) + '</span>') +
+      order.map(function (nm) { return '<span class="chip">' + esc(nm) + ' <b>' + cnt[nm] + '</b><small>' + tri(T.times) + '</small></span>'; }).join('');
+    $('tr-copied').textContent = '';
+  }
+
+  /* ---------- copy as text ---------- */
+  function asText() {
+    var r = plan(cur), l = L(), m = cur % 12;
+    var out = [T.title[l].replace('{m}', m + 1).replace('{M}', MON_EN[m])];
+    r.days.forEach(function (d) {
+      var head = l === 'en' ? (m + 1) + '/' + d.dd + ' ' + DOW.en[d.dow] : (m + 1) + '/' + d.dd + '(' + DOW[l][d.dow] + ')';
+      var two = d.conds.length === 2;
+      var cs = d.conds.map(function (c, t) { return (two ? (t ? '② ' : '① ') : '') + c.name; }).join(' ');
+      var vs = d.vips.filter(Boolean).length ? d.vips.map(function (v, t) { return v ? ((two && d.vips[0] && d.vips[1]) ? (t ? '② ' : '① ') : '') + v : ''; }).filter(Boolean).join(' ') : '';
+      out.push(head + ' ' + T.c1only[l] + ' ' + cs + (vs ? ' · ' + T.v1only[l] + ' ' + vs : ''));
+    });
+    return out.join('\n');
+  }
+  function copy(text) {
+    var done = function (ok) { $('tr-copied').textContent = (ok ? T.copied : T.copyFail)[L()]; };
+    if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(fallback(text)); }); }
+    else done(fallback(text));
+  }
+  function fallback(text) {
+    var ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select(); var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    ta.remove(); return ok;
+  }
+
+  /* ---------- events ---------- */
+  two.addEventListener('change', function () { st.two = two.checked; save(); syncTwo(); render(); });
+  from.addEventListener('change', function () { if (from.value) { st.from = from.value; save(); render(); } });
+  list.addEventListener('input', function () {
+    st.list = list.value.split('\n').map(function (s) { return s.trim(); }).filter(Boolean);
+    save(); render();
+  });
+  fixed.addEventListener('input', function (e) {
+    var i = e.target; if (!i.matches('input[data-d]')) return;
+    st.fix[+i.getAttribute('data-d')][i.getAttribute('data-kind')][+i.getAttribute('data-t')] = i.value;
+    save(); render();
+  });
+  $('tr-first').addEventListener('change', function () {
+    var v = this.value, k = ymKey(cur);
+    if (v) st.first[k] = v; else delete st.first[k];
+    save(); render();
+  });
+  $('tr-prev').addEventListener('click', function () { cur--; render(); });
+  $('tr-next').addEventListener('click', function () { cur++; render(); });
+  $('tr-copy').addEventListener('click', function () { copy(asText()); });
+  $('tr-reset').addEventListener('click', function () {
+    var msg = { ko: 'R4 순번과 요일별 고정을 처음 값으로 되돌릴까요?', en: 'Reset the R4 rotation and weekday settings to the defaults?', ja: 'R4の順番と曜日設定を初期値に戻しますか？' }[L()];
+    if (!window.confirm(msg)) return;
+    st = clone(DEF); save(); syncInputs(); render();
+  });
+  new MutationObserver(function () { placeholders(); render(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-lang'] });
+
+  syncInputs();
+  render();
 })();
 </script>
 
