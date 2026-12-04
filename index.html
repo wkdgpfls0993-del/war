@@ -346,6 +346,36 @@ tbody tr.cur td { background: var(--lapis-soft); box-shadow: inset 3px 0 0 var(-
   .stepper input { font-size: 22px; }
 }
 
+/* lab calculator */
+.lab-in { gap: 12px; }
+.lab-row { display: grid; gap: 6px; }
+.lab-row label { font-weight: 600; }
+.lab-boosts { border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px 10px; margin: 0; display: grid; gap: 6px; }
+.lab-boosts legend { font-weight: 600; padding: 0 4px; }
+.lab-boosts label { display: flex; align-items: center; gap: 8px; font-size: 14px; cursor: pointer; }
+.lab-boosts input { width: 18px; height: 18px; accent-color: var(--lapis); }
+.lab-beat { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 12px; font-size: 13px; }
+.lab-beat-t { width: 100%; font-weight: 600; color: var(--muted); }
+.lab-beat .chip b { color: var(--lapis); }
+.lab-go { justify-self: start; border: 1px solid var(--lapis); background: var(--lapis-soft); color: var(--lapis); font: inherit; font-weight: 600; border-radius: 8px; padding: 8px 14px; cursor: pointer; }
+.lab-go:hover { background: var(--surface); }
+tbody tr.tgt td { background: var(--gold-soft); box-shadow: inset 3px 0 0 var(--lapis); }
+
+/* search */
+.search { position: relative; max-width: 520px; }
+.search input { width: 100%; font: inherit; font-size: 15px; color: var(--fg); background: var(--surface-2); border: 1px solid var(--line); border-radius: 999px; padding: 9px 14px 9px 38px; }
+.search input:focus { outline: none; border-color: var(--lapis); background: var(--surface); box-shadow: 0 0 0 3px var(--lapis-soft); }
+.search .mag { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
+.search-res { position: absolute; z-index: 30; left: 0; right: 0; top: calc(100% + 6px); background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 10px 30px rgb(0 0 0 / .18); max-height: min(60vh, 460px); overflow-y: auto; padding: 6px; }
+.search-res[hidden] { display: none; }
+.search-res button { display: grid; gap: 2px; width: 100%; text-align: left; border: 0; background: transparent; color: var(--fg); font: inherit; padding: 8px 10px; border-radius: 8px; cursor: pointer; }
+.search-res button:hover, .search-res button.on { background: var(--lapis-soft); }
+.search-res .sr-t { font-weight: 700; font-size: 14px; }
+.search-res .sr-where { font-size: 11.5px; color: var(--gold); font-weight: 600; }
+.search-res .sr-s { font-size: 12.5px; color: var(--muted); line-height: 1.45; overflow-wrap: anywhere; }
+.search-res mark, .part mark.hit, .block mark.hit { background: var(--gold-soft); color: inherit; border-radius: 3px; padding: 0 1px; box-shadow: 0 0 0 1px var(--gold); }
+.search-empty { padding: 10px; font-size: 13px; color: var(--muted); }
+
 /* site footer: maker credit + disclaimer */
 .site-foot { border-top: 1px solid var(--line); background: var(--surface); }
 .site-foot .wrap { padding-block: 26px 88px; display: grid; gap: 8px; text-align: center; justify-items: center; color: var(--muted); font-size: 13.5px; }
@@ -398,6 +428,11 @@ footer.src li { break-inside: avoid; }
     <p class="sub k">연맹원 공유용 시즌 가이드. 일정과 수치는 공식 위키를 우선했고, 세부 내용은 Cpt Hedge 가이드를 참고했습니다. 한국어 명칭은 공식 위키 표기를 따릅니다.</p>
     <p class="sub e">Season guide for alliance members. Dates and numbers follow the official wiki first; details are based on the Cpt Hedge guides. Terms use the in-game English names.</p>
     <p class="sub j">連盟メンバー共有用のシーズンガイドです。日程と数値は公式Wikiを優先し、詳細はCpt Hedgeのガイドを参考にしています。日本語の名称は公式Wiki日本語版の表記に合わせています。</p>
+    <div class="search" role="search">
+      <svg class="mag" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M20 20l-3.6-3.6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      <input id="site-search" type="search" autocomplete="off" aria-label="Search / 검색 / 検索" placeholder="검색 · Search · 検索 (예: 모래벌레, 군공, 연구소)">
+      <div class="search-res" id="search-res" hidden></div>
+    </div>
     <div class="meta">
       <span class="k">기준일 2026-12-04</span><span class="e">Updated 2026-12-04</span><span class="j">更新日 2026-12-04</span>
       <span class="k">첫 서버 그룹(3–164) 기준</span><span class="e">Based on first server batch (3–164)</span><span class="j">第1陣サーバー（3–164）基準</span>
@@ -412,6 +447,7 @@ footer.src li { break-inside: avoid; }
       <button id="tab-overview" role="tab" aria-selected="true" data-view="overview"><span class="k"><span class="full">전체 요약</span><span class="short">요약</span></span><span class="e"><span class="full">Overview</span><span class="short">Overview</span></span><span class="j"><span class="full">全体まとめ</span><span class="short">概要</span></span></button>
       <button id="tab-cal" role="tab" aria-selected="false" data-view="cal"><span class="k"><span class="full">시즌 캘린더</span><span class="short">캘린더</span></span><span class="e"><span class="full">Calendar</span><span class="short">Calendar</span></span><span class="j"><span class="full">カレンダー</span><span class="short">日程</span></span></button>
       <button id="tab-details" role="tab" aria-selected="false" data-view="details"><span class="k"><span class="full">파트별 세부</span><span class="short">세부</span></span><span class="e"><span class="full">Details by part</span><span class="short">Details</span></span><span class="j"><span class="full">パート別詳細</span><span class="short">詳細</span></span></button>
+      <button id="tab-lab" role="tab" aria-selected="false" data-view="lab"><span class="k"><span class="full">연구소 계산기</span><span class="short">연구소</span></span><span class="e"><span class="full">Lab calc</span><span class="short">Lab</span></span><span class="j"><span class="full">研究所計算</span><span class="short">研究所</span></span></button>
       <button id="tab-calc" role="tab" aria-selected="false" data-view="calc"><span class="k"><span class="full">내성 계산기</span><span class="short">계산기</span></span><span class="e"><span class="full">Resistance calc</span><span class="short">Calc</span></span><span class="j"><span class="full">耐性計算</span><span class="short">計算</span></span></button>
     </div>
 
@@ -861,18 +897,21 @@ footer.src li { break-inside: avoid; }
       </tbody>
     </table></div>
     <ul class="k">
+      <li><b>저주 연구소 레벨별 내성:</b> Lv1–4는 레벨당 +250, Lv5–26은 +500, Lv27–30은 +750씩 올라 <b>Lv10 = 4,000 · Lv20 = 9,000 · Lv30 = 15,000</b>입니다. 레벨별 표와 필요한 성수는 「연구소 계산기」 탭에 있습니다.</li>
       <li><b>저주 내성:</b> 주간패스 +250(주간패스 전용 축복의 샘 추가). 축복의 샘은 레벨을 올린 뒤 수확할수록 많이 나옵니다(S3 팁).</li>
       <li><b>수호자:</b> 전사한 유닛 일부가 수호자로 바뀌고, 수호자의 나팔로도 얻습니다. 출정하면 돌아오지 않으니(다른 사람 집결 참여 포함) 중요한 전투에 쓰세요.</li>
       <li><b>모래벌레:</b> 연맹 전투로 충격파 게이지가 차면 마지막 충격파를 낸 사람 기지로 옵니다. 작은 모래벌레는 기지를 감싸 출정을 막고, 큰 모래벌레는 연맹센터 범위 밖 기지를 날려버립니다. 거대 모래벌레는 포획 지뢰로 찾습니다.</li>
       <li>시즌이 끝나면 성수·미스릴·파워셀은 직업 경험치로 바뀌고, 시즌 건물과 수호자는 사라집니다.</li>
     </ul>
     <ul class="e">
+      <li><b>Resistance by lab level:</b> +250 per level up to Lv4, +500 from Lv5 to Lv26, +750 from Lv27 to Lv30, so <b>Lv10 = 4,000 · Lv20 = 9,000 · Lv30 = 15,000</b>. Full table and Sacred Water costs are in the "Lab calc" tab.</li>
       <li><b>Curse Resistance:</b> Weekly Pass +250 (plus an extra Blessing Fountain). Level the fountain before harvesting for more output (S3 tip).</li>
       <li><b>Desert Protectors:</b> some fallen units become Protectors; Protector Horns give more. They never return after marching (rallies included), so save them for fights that matter.</li>
       <li><b>Sandworms:</b> alliance fights fill a Shock Wave bar; the worm goes to whoever caused the last wave. Small ones entangle your base, Large ones blast bases outside the Alliance Center range. Giant ones are found with the Trap Landmine.</li>
       <li>At season end Sacred Water, Mithril and Power Cells become Profession EXP; season buildings and Protectors disappear.</li>
     </ul>
     <ul class="j">
+      <li><b>研究所レベル別の耐性：</b>Lv4までは1レベル+250、Lv5–26は+500、Lv27–30は+750で、<b>Lv10＝4,000・Lv20＝9,000・Lv30＝15,000</b>。レベル別の表と必要な聖水は「研究所計算」タブにあります。</li>
       <li><b>耐性：</b>週間パスで+250（専用の泉も追加）。聖水は施設レベルを上げてから収穫するほど多く取れます（S3のコツ）。</li>
       <li><b>守護者：</b>戦死した兵士の一部が守護者になり、守護者の角笛でも入手できます。出撃すると戻らない（他人の集結参加も含む）ので、大事な戦闘に使いましょう。</li>
       <li><b>砂虫：</b>連盟の戦闘で衝撃波ゲージが溜まると、最後の衝撃波を出した人の基地に現れます。小型砂虫は基地を巻き込んで出撃を封じ、大型砂虫は連盟センター範囲外の基地を吹き飛ばします。巨大砂虫はTrap Landmineで見つけます。</li>
@@ -1533,6 +1572,52 @@ footer.src li { break-inside: avoid; }
   </footer>
 </div>
 
+<!-- ============ CURSE RESEARCH LAB CALCULATOR ============ -->
+<div id="view-lab" class="wrap" hidden>
+  <section class="block">
+    <h2><span class="k">저주 연구소 내성 계산기</span><span class="e">Curse Research Lab calculator</span><span class="j">Curse Research Lab 計算機</span> <small>Season 7</small></h2>
+    <p class="small-note k">연구소 레벨을 고르면 내 저주 내성과 잡을 수 있는 적 레벨, 목표 레벨까지 필요한 성수와 시간을 계산합니다. 데이터: Cpt Hedge 「Curse Research Lab (Season 7)」 기본값(감소 버프 미적용).</p>
+    <p class="small-note e">Pick your lab level to see your Curse Resistance, what you can beat, and the Sacred Water and time to reach a target level. Data: Cpt Hedge "Curse Research Lab (Season 7)" base values, no reduction buffs.</p>
+    <p class="small-note j">研究所のレベルを選ぶと、耐性・倒せる敵レベル・目標レベルまでに必要な聖水と時間を計算します。データ：Cpt Hedge「Curse Research Lab（Season 7）」の基本値（短縮バフなし）。</p>
+    <div class="calc-in lab-in">
+      <div class="lab-row">
+        <label for="lab-cur"><span class="k">현재 연구소 레벨</span><span class="e">Current lab level</span><span class="j">現在の研究所レベル</span></label>
+        <div class="stepper"><button type="button" data-step="lab-cur:-1">−1</button><input id="lab-cur" type="number" inputmode="numeric" min="0" max="30" value="10"><button type="button" data-step="lab-cur:1">+1</button></div>
+      </div>
+      <div class="lab-row">
+        <label for="lab-tgt"><span class="k">목표 레벨</span><span class="e">Target level</span><span class="j">目標レベル</span></label>
+        <div class="stepper"><button type="button" data-step="lab-tgt:-1">−1</button><input id="lab-tgt" type="number" inputmode="numeric" min="0" max="30" value="30"><button type="button" data-step="lab-tgt:1">+1</button></div>
+      </div>
+      <fieldset class="lab-boosts">
+        <legend><span class="k">추가 내성</span><span class="e">Extra resistance</span><span class="j">追加の耐性</span></legend>
+        <label><input type="checkbox" id="lab-weekly" checked> <span class="k">주간 패스 +250</span><span class="e">Weekly Pass +250</span><span class="j">週間パス +250</span></label>
+        <label><input type="checkbox" id="lab-temp"> <span class="k">「내성 일시 증가」 계획 +250 (60분)</span><span class="e">Temporary Resistance Boost plan +250 (60 min)</span><span class="j">「一時耐性強化」+250（60分）</span></label>
+        <label><input type="checkbox" id="lab-prot"> <span class="k">수호자 Power of Adaptation +250 (수호자 부대만)</span><span class="e">Protector Power of Adaptation +250 (Protector squads only)</span><span class="j">守護者 Power of Adaptation +250（守護者部隊のみ）</span></label>
+      </fieldset>
+    </div>
+    <div class="calc-out lab-out">
+      <div class="res-card"><span class="rc-name"><span class="k">현재 내 내성</span><span class="e">Your resistance now</span><span class="j">現在の耐性</span></span><b id="lab-now">–</b><span class="rc-sub" id="lab-now-sub"></span></div>
+      <div class="res-card"><span class="rc-name"><span class="k">목표 레벨 도달 시</span><span class="e">At target level</span><span class="j">目標レベル到達時</span></span><b id="lab-then">–</b><span class="rc-sub" id="lab-then-sub"></span></div>
+      <div class="res-card"><span class="rc-name"><span class="k">목표까지 필요한 성수</span><span class="e">Sacred Water needed</span><span class="j">必要な聖水</span></span><b id="lab-water">–</b><span class="rc-sub" id="lab-time"></span></div>
+      <div class="res-card"><span class="rc-name"><span class="k">최대 도달 가능 내성</span><span class="e">Max reachable</span><span class="j">最大到達耐性</span></span><b id="lab-max">–</b><span class="rc-sub" id="lab-max-sub"></span></div>
+    </div>
+    <div class="lab-beat" id="lab-beat"></div>
+    <button type="button" class="lab-go" id="lab-to-calc"><span class="k">이 내성으로 적별 피해 감소 보기 →</span><span class="e">See damage reduction per enemy with this resistance →</span><span class="j">この耐性で敵ごとのダメージ減少を見る →</span></button>
+  </section>
+  <section class="block">
+    <h2><span class="k">연구소 레벨별 내성</span><span class="e">Resistance by lab level</span><span class="j">研究所レベル別の耐性</span></h2>
+    <p class="small-note k">「누적 내성」은 그 레벨까지 올렸을 때 연구소가 주는 내성 합계, 「증가」는 바로 전 레벨보다 늘어나는 양입니다. Lv4까지는 250씩, Lv5–26은 500씩, Lv27–30은 750씩 오릅니다.</p>
+    <p class="small-note e">"Total" is the lab's resistance at that level; "Gain" is the increase from the level before. +250 per level to Lv4, +500 per level from Lv5 to Lv26, +750 per level from Lv27 to Lv30.</p>
+    <p class="small-note j">「累計」はそのレベルでの研究所の耐性、「増加」は前のレベルからの増加分です。Lv4までは+250、Lv5–26は+500、Lv27–30は+750ずつ。</p>
+    <div class="tbl tall"><table id="lab-table">
+      <thead><tr><th>Lv</th><th class="n"><span class="k">누적 내성</span><span class="e">Total</span><span class="j">累計</span></th><th class="n"><span class="k">증가</span><span class="e">Gain</span><span class="j">増加</span></th><th class="n"><span class="k">성수</span><span class="e">Sacred Water</span><span class="j">聖水</span></th><th class="n"><span class="k">시간</span><span class="e">Time</span><span class="j">時間</span></th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+    <p class="small-note k">출처: <a href="https://cpt-hedge.com/buildings/curse-research-lab-s7" target="_blank" rel="noopener">Cpt Hedge · Curse Research Lab (Season 7)</a>. 건설 속도·자원 감소 버프가 있으면 실제 성수와 시간은 더 적습니다.</p>
+    <p class="small-note e">Source: <a href="https://cpt-hedge.com/buildings/curse-research-lab-s7" target="_blank" rel="noopener">Cpt Hedge · Curse Research Lab (Season 7)</a>. Speed and cost-reduction buffs lower the real cost and time.</p>
+    <p class="small-note j">出典：<a href="https://cpt-hedge.com/buildings/curse-research-lab-s7" target="_blank" rel="noopener">Cpt Hedge・Curse Research Lab（Season 7）</a>。建設速度・資源短縮バフがあれば実際の聖水と時間は少なくなります。</p>
+  </section>
+</div>
 <!-- ============ RESISTANCE CALCULATOR ============ -->
 <div id="view-calc" class="wrap" hidden>
   <section class="block">
@@ -1839,6 +1924,7 @@ footer.src li { break-inside: avoid; }
   }
   var fmt = function (n) { return n.toLocaleString('en-US'); };
   var sets = { boss: BOSS, de: DE, zb: ZB };
+  window.S7RES = { BOSS: BOSS, DE: DE, ZB: ZB, reduction: reduction };
 
   // gap curve table
   var curve = document.querySelector('#curve-table tbody');
@@ -1902,6 +1988,170 @@ footer.src li { break-inside: avoid; }
   document.getElementById('res-plus').addEventListener('click', function () { input.value = Math.min(30000, (parseInt(input.value, 10) || 0) + 250); update(); });
   new MutationObserver(update).observe(document.documentElement, { attributes: true, attributeFilter: ['data-lang'] });
   update();
+})();
+</script>
+
+<script>
+/* Site search: finds text in the chosen language across every tab and jumps to it */
+(function () {
+  var input = document.getElementById('site-search');
+  var box = document.getElementById('search-res');
+  var PH = { ko: '검색 (예: 모래벌레, 군공, 연구소)', en: 'Search (e.g. sandworm, War Merit, lab)', ja: '検索（例：砂虫、軍功、研究所）' };
+  var WHERE = { overview: { ko: '전체 요약', en: 'Overview', ja: '全体まとめ' }, cal: { ko: '시즌 캘린더', en: 'Calendar', ja: 'カレンダー' }, details: { ko: '파트별 세부', en: 'Details', ja: 'パート別詳細' }, lab: { ko: '연구소 계산기', en: 'Lab calc', ja: '研究所計算' }, calc: { ko: '내성 계산기', en: 'Resistance calc', ja: '耐性計算' } };
+  var EMPTY = { ko: '검색 결과가 없습니다.', en: 'No results.', ja: '検索結果がありません。' };
+  var cls = { ko: 'k', en: 'e', ja: 'j' };
+  function lang() { var l = document.documentElement.getAttribute('data-lang'); return l === 'en' || l === 'ja' ? l : 'ko'; }
+  function visibleText(el, L) {
+    var c = el.cloneNode(true);
+    ['k', 'e', 'j'].forEach(function (x) { if (x !== cls[L]) c.querySelectorAll('.' + x).forEach(function (n) { n.remove(); }); });
+    c.querySelectorAll('script, style, .index').forEach(function (n) { n.remove(); });
+    return c.textContent.replace(/\s+/g, ' ').trim();
+  }
+  function targets() {
+    var list = [];
+    document.querySelectorAll('#view-overview section.block, #view-cal section.block, #view-details article.part, #view-lab section.block, #view-calc section.block').forEach(function (el) { list.push(el); });
+    return list;
+  }
+  function titleOf(el, L) { var h = el.querySelector('h2, h3'); return h ? visibleText(h, L) : ''; }
+  function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  var results = [], on = -1;
+  function run() {
+    var q = input.value.trim().toLowerCase(), L = lang();
+    if (q.length < 1) { box.hidden = true; return; }
+    var words = q.split(/\s+/).filter(Boolean);
+    results = [];
+    targets().forEach(function (el) {
+      var txt = visibleText(el, L), low = txt.toLowerCase();
+      if (!words.every(function (w) { return low.indexOf(w) >= 0; })) return;
+      var i = low.indexOf(words[0]);
+      var a = Math.max(0, i - 36), b = Math.min(txt.length, i + words[0].length + 60);
+      var snip = (a ? '…' : '') + txt.slice(a, b) + (b < txt.length ? '…' : '');
+      var hit = esc(snip);
+      words.forEach(function (w) { hit = hit.replace(new RegExp(w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi'), function (m) { return '<mark>' + m + '</mark>'; }); });
+      var view = el.closest('[id^="view-"]').id.replace('view-', '');
+      results.push({ el: el, view: view, title: titleOf(el, L), snip: hit, score: (titleOf(el, L).toLowerCase().indexOf(words[0]) >= 0 ? 0 : 1) });
+    });
+    results.sort(function (x, y) { return x.score - y.score; });
+    results = results.slice(0, 14); on = -1;
+    box.innerHTML = results.length ? results.map(function (r, i) {
+      return '<button type="button" data-i="' + i + '"><span class="sr-where">' + esc(WHERE[r.view][L]) + '</span><span class="sr-t">' + esc(r.title) + '</span><span class="sr-s">' + r.snip + '</span></button>';
+    }).join('') : '<div class="search-empty">' + EMPTY[L] + '</div>';
+    box.hidden = false;
+  }
+  function clearMarks() { document.querySelectorAll('mark.hit').forEach(function (m) { m.replaceWith(document.createTextNode(m.textContent)); }); }
+  function markIn(el, words) {
+    var L = lang(), walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), nodes = [], n;
+    while ((n = walker.nextNode())) { var p = n.parentElement; if (p && !p.closest('.' + ['k', 'e', 'j'].filter(function (x) { return x !== cls[L]; }).join(', .'))) nodes.push(n); }
+    var re = new RegExp('(' + words.map(function (w) { return w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }).join('|') + ')', 'gi');
+    nodes.forEach(function (tn) {
+      if (!re.test(tn.nodeValue)) return; re.lastIndex = 0;
+      var frag = document.createDocumentFragment(), s = tn.nodeValue, last = 0, m;
+      while ((m = re.exec(s))) { frag.appendChild(document.createTextNode(s.slice(last, m.index))); var mk = document.createElement('mark'); mk.className = 'hit'; mk.textContent = m[0]; frag.appendChild(mk); last = m.index + m[0].length; }
+      frag.appendChild(document.createTextNode(s.slice(last))); tn.replaceWith(frag);
+    });
+  }
+  function go(i) {
+    var r = results[i]; if (!r) return;
+    box.hidden = true;
+    document.getElementById('tab-' + r.view).click();
+    clearMarks();
+    markIn(r.el, input.value.trim().toLowerCase().split(/\s+/).filter(Boolean));
+    setTimeout(function () {
+      var first = r.el.querySelector('mark.hit') || r.el;
+      first.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, 30);
+  }
+  input.addEventListener('input', run);
+  input.addEventListener('focus', function () { if (input.value.trim()) run(); });
+  input.addEventListener('keydown', function (e) {
+    var btns = box.querySelectorAll('button');
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault(); if (!btns.length) return;
+      on = (on + (e.key === 'ArrowDown' ? 1 : -1) + btns.length) % btns.length;
+      btns.forEach(function (b, k) { b.classList.toggle('on', k === on); }); btns[on].scrollIntoView({ block: 'nearest' });
+    } else if (e.key === 'Enter') { e.preventDefault(); go(on >= 0 ? on : 0); }
+    else if (e.key === 'Escape') { box.hidden = true; }
+  });
+  box.addEventListener('click', function (e) { var b = e.target.closest('button[data-i]'); if (b) go(+b.getAttribute('data-i')); });
+  document.addEventListener('click', function (e) { if (!e.target.closest('.search')) box.hidden = true; });
+  function ph() { input.placeholder = PH[lang()]; if (!box.hidden) run(); }
+  new MutationObserver(ph).observe(document.documentElement, { attributes: true, attributeFilter: ['data-lang'] });
+  ph();
+})();
+</script>
+
+<script>
+/* Curse Research Lab calculator — Season 7 data from Cpt Hedge (buildings/curse-research-lab-s7) */
+(function () {
+  // [level, sacred water, build seconds, total curse resistance]
+  var LAB = [[1,700,4,250],[2,11200,750,500],[3,22400,1125,750],[4,44800,1688,1000],[5,89600,2532,1500],[6,125400,3797,2000],[7,163100,5696,2500],[8,195700,8543,3000],[9,234800,12815,3500],[10,281800,19222,4000],[11,338100,21144,4500],[12,405800,23259,5000],[13,486900,25585,5500],[14,584300,28143,6000],[15,701200,30957,6500],[16,771300,34053,7000],[17,848400,37458,7500],[18,933300,41204,8000],[19,1030000,45324,8500],[20,1130000,49857,9000],[21,1240000,54842,9500],[22,1370000,60326,10000],[23,1500000,66359,10500],[24,1650000,72995,11000],[25,1820000,80294,11500],[26,2000000,88324,12000],[27,2200000,97156,12750],[28,2310000,106871,13500],[29,2430000,117559,14250],[30,2550000,129314,15000]];
+  var fmt = function (n) { return Math.round(n).toLocaleString('en-US'); };
+  function lang() { var l = document.documentElement.getAttribute('data-lang'); return l === 'en' || l === 'ja' ? l : 'ko'; }
+  function dur(s, L) {
+    var d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60);
+    var u = { ko: ['일', '시간', '분'], en: ['d', 'h', 'm'], ja: ['日', '時間', '分'] }[L];
+    var out = []; if (d) out.push(d + u[0]); if (h) out.push(h + u[1]); if (m || !out.length) out.push(m + u[2]);
+    return out.join(' ');
+  }
+  function shortWater(n) { return n >= 1e6 ? (n / 1e6).toFixed(2).replace(/\.?0+$/, '') + 'M' : n >= 1e3 ? (n / 1e3).toFixed(1).replace(/\.0$/, '') + 'k' : String(n); }
+  function resAt(lv) { return lv <= 0 ? 0 : LAB[Math.min(30, lv) - 1][3]; }
+
+  // level table
+  var tb = document.querySelector('#lab-table tbody');
+  function drawTable() {
+    var L = lang();
+    tb.innerHTML = LAB.map(function (r, i) {
+      var gain = r[3] - (i ? LAB[i - 1][3] : 0);
+      return '<tr data-lv="' + r[0] + '"><td>' + r[0] + '</td><td class="n">' + fmt(r[3]) + '</td><td class="n">+' + fmt(gain) + '</td><td class="n">' + shortWater(r[1]) + '</td><td class="n">' + dur(r[2], L) + '</td></tr>';
+    }).join('');
+  }
+
+  var cur = document.getElementById('lab-cur'), tgt = document.getElementById('lab-tgt');
+  var wk = document.getElementById('lab-weekly'), tmp = document.getElementById('lab-temp'), prot = document.getElementById('lab-prot');
+  var T = {
+    ko: { lab: '연구소', extra: '추가', none: '추가 없음', need: '레벨을 이미 넘었습니다', beat: '이 내성으로 손실 없이 잡을 수 있는 최고 레벨', boss: '요새 보스', de: '종말의 정예병', zb: '좀비', nothing: '아직 없음', all: 'Lv30 + 주간 패스 + 일시 증가', allp: '수호자 부대는 +250 더' },
+    en: { lab: 'Lab', extra: 'extra', none: 'no extras', need: 'already reached', beat: 'Highest level you can beat with no losses at this resistance', boss: 'Stronghold Boss', de: 'Doom Elite', zb: 'Zombie', nothing: 'None yet', all: 'Lv30 + Weekly Pass + Temp Boost', allp: 'Protector squads +250 more' },
+    ja: { lab: '研究所', extra: '追加', none: '追加なし', need: 'すでに到達', beat: 'この耐性で損失なしで倒せる最高レベル', boss: '拠点のボス', de: '終末精鋭', zb: 'ゾンビ', nothing: 'まだなし', all: 'Lv30＋週間パス＋一時強化', allp: '守護者部隊はさらに+250' }
+  };
+  function clamp(el) { var v = Math.max(0, Math.min(30, parseInt(el.value, 10) || 0)); el.value = v; return v; }
+  function update() {
+    var L = lang(), t = T[L];
+    var c = clamp(cur), g = clamp(tgt);
+    var extra = (wk.checked ? 250 : 0) + (tmp.checked ? 250 : 0) + (prot.checked ? 250 : 0);
+    var now = resAt(c) + extra, then = resAt(Math.max(c, g)) + extra;
+    document.getElementById('lab-now').textContent = fmt(now);
+    document.getElementById('lab-now-sub').textContent = t.lab + ' Lv' + c + ' ' + fmt(resAt(c)) + (extra ? ' + ' + t.extra + ' ' + fmt(extra) : ' · ' + t.none);
+    document.getElementById('lab-then').textContent = fmt(then);
+    document.getElementById('lab-then-sub').textContent = 'Lv' + Math.max(c, g) + (then > now ? ' (+' + fmt(then - now) + ')' : '');
+    var water = 0, secs = 0;
+    for (var i = c + 1; i <= g; i++) { water += LAB[i - 1][1]; secs += LAB[i - 1][2]; }
+    document.getElementById('lab-water').textContent = g > c ? fmt(water) : '0';
+    document.getElementById('lab-time').textContent = g > c ? dur(secs, L) : t.need;
+    document.getElementById('lab-max').textContent = fmt(15500);
+    document.getElementById('lab-max-sub').textContent = t.all + ' · ' + t.allp;
+    // what can be beaten
+    var R = window.S7RES, box = document.getElementById('lab-beat');
+    if (R) {
+      var best = function (list) { var b = null; list.forEach(function (r) { if (r[1] <= now) b = r; }); return b ? 'Lv ' + b[0] : t.nothing; };
+      box.innerHTML = '<span class="lab-beat-t">' + t.beat + '</span><span class="chip">' + t.boss + ' <b>' + best(R.BOSS) + '</b></span><span class="chip">' + t.de + ' <b>' + best(R.DE) + '</b></span><span class="chip">' + t.zb + ' <b>' + best(R.ZB) + '</b></span>';
+    }
+    tb.querySelectorAll('tr').forEach(function (tr) { var lv = +tr.getAttribute('data-lv'); tr.classList.toggle('cur', lv === c); tr.classList.toggle('tgt', lv === g && g > c); });
+    try { localStorage.setItem('s7-lab', JSON.stringify([c, g, wk.checked, tmp.checked, prot.checked])); } catch (e) {}
+  }
+  try { var s = JSON.parse(localStorage.getItem('s7-lab') || 'null'); if (s) { cur.value = s[0]; tgt.value = s[1]; wk.checked = s[2]; tmp.checked = s[3]; prot.checked = s[4]; } } catch (e) {}
+  document.querySelectorAll('[data-step]').forEach(function (b) {
+    b.addEventListener('click', function () { var p = b.getAttribute('data-step').split(':'); var el = document.getElementById(p[0]); el.value = (parseInt(el.value, 10) || 0) + (+p[1]); update(); });
+  });
+  [cur, tgt].forEach(function (el) { el.addEventListener('input', update); });
+  [wk, tmp, prot].forEach(function (el) { el.addEventListener('change', update); });
+  document.getElementById('lab-to-calc').addEventListener('click', function () {
+    var ri = document.getElementById('res-input');
+    ri.value = document.getElementById('lab-now').textContent.replace(/,/g, '');
+    ri.dispatchEvent(new Event('input'));
+    document.getElementById('tab-calc').click();
+  });
+  new MutationObserver(function () { drawTable(); update(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-lang'] });
+  drawTable(); update();
 })();
 </script>
 
@@ -2005,6 +2255,7 @@ footer.src li { break-inside: avoid; }
     document.getElementById('view-details').hidden = view !== 'details';
     document.getElementById('view-calc').hidden = view !== 'calc';
     document.getElementById('view-cal').hidden = view !== 'cal';
+    document.getElementById('view-lab').hidden = view !== 'lab';
     document.querySelectorAll('[data-view]').forEach(function (b) {
       b.setAttribute('aria-selected', String(b.getAttribute('data-view') === view));
     });
@@ -2014,7 +2265,7 @@ footer.src li { break-inside: avoid; }
   var savedLang = load('s7-lang');
   setLang(LANGS.indexOf(savedLang) >= 0 ? savedLang : 'ko');
   var savedView = load('s7-view');
-  setView(['details', 'calc', 'cal'].indexOf(savedView) >= 0 ? savedView : 'overview');
+  setView(['details', 'calc', 'cal', 'lab'].indexOf(savedView) >= 0 ? savedView : 'overview');
 
   document.querySelectorAll('button[data-lang]').forEach(function (b) {
     b.addEventListener('click', function () { setLang(b.getAttribute('data-lang')); });
