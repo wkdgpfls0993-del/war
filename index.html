@@ -331,6 +331,9 @@ tbody tr.cur td { background: var(--lapis-soft); box-shadow: inset 3px 0 0 var(-
   table.stack tr td, table.stack tbody tr:nth-child(even) td, table.stack tbody tr:hover td { background: transparent; }
   table.stack td { display: grid; grid-template-columns: 6.2em 1fr; gap: 10px; border: 0; padding: 3px 0; text-align: left !important; white-space: normal !important; font-weight: 400; }
   table.stack td::before { color: var(--muted); font-size: 12px; font-weight: 600; line-height: 1.75; }
+  /* long text: label on top, content full width */
+  table.stack td.long { grid-template-columns: 1fr; gap: 1px; }
+  table.stack td.long::before { line-height: 1.4; }
   html:not([data-lang="en"]):not([data-lang="ja"]) table.stack td[data-lk]::before { content: attr(data-lk); }
   html[data-lang="en"] table.stack td[data-le]::before { content: attr(data-le); }
   html[data-lang="ja"] table.stack td[data-lj]::before { content: attr(data-lj); }
@@ -2215,6 +2218,9 @@ footer.src li { break-inside: avoid; }
         if (r.children.length !== heads.length) return;
         Array.prototype.forEach.call(r.children, function (td, i) {
           td.setAttribute('data-lk', labels[i].k); td.setAttribute('data-le', labels[i].e); td.setAttribute('data-lj', labels[i].j);
+          var lens = ['k', 'e', 'j'].map(function (c) { var s = td.querySelector('.' + c); return s ? s.textContent.length : 0; });
+          var len = Math.max.apply(null, lens) || td.textContent.length;
+          if (i > 0 && len > 30) td.classList.add('long');
         });
       });
     }
