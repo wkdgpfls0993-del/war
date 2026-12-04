@@ -603,6 +603,48 @@ tbody tr.tgt td:first-child { box-shadow: inset 4px 0 0 var(--fg); }
 /* train conductor schedule */
 .tr-set { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.3fr); gap: 16px; align-items: start; }
 .tr-col { display: grid; gap: 16px; min-width: 0; }
+/* collapsible editor */
+.tr-setup-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; }
+.tr-setup-head h2 { margin: 0; }
+.tr-setup-body { display: grid; gap: 16px; }
+.tr-setup-body[hidden] { display: none; }
+.tr-toggle[aria-expanded="true"] .when-closed, .tr-toggle[aria-expanded="false"] .when-open { display: none; }
+.tr-toggle[aria-expanded="false"] { background: var(--sel-bg); color: var(--sel-fg); border-color: var(--sel-bg); }
+/* train 2: fixed vs weekly */
+.tr-mode { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; border-top: 1px solid var(--rule); padding-top: 10px; }
+/* "기차 2번 …" reads like the "하루 2대 운행" label; the two choices sit one level below */
+.tr-mode .tr-sub { width: 100%; padding: 0; font: inherit; font-weight: 600; letter-spacing: normal; text-transform: none; color: var(--fg); }
+.tr-mode .tr-check { font-weight: 400; font-size: 14px; gap: 8px; padding-left: 2px; }
+.tr-mode .tr-check input[type="radio"] { width: 16px; height: 16px; }
+.tr-mode[hidden], #tr-week-box[hidden] { display: none; }
+.tr-check input[type="radio"] { width: 18px; height: 18px; }
+.tr-wkmode .t2 { display: none; }
+.tr-wkmode .tr-row { grid-template-columns: 52px repeat(2, minmax(0, 1fr)); }
+.tr-wk-head { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 8px; }
+.tr-wk-head b { text-align: center; font: 600 14px/1.3 var(--font-mono); }
+.tr-wk-nav { min-width: 44px; font-size: 16px; padding: 6px 12px; }
+.tr-wk .tr-row { grid-template-columns: 76px repeat(2, minmax(0, 1fr)); }
+.tr-wk .tr-dw small { font-weight: 500; }
+.tr-wk .tr-off { grid-column: 2 / -1; align-self: center; font-size: 13px; color: var(--muted); }
+@media (max-width: 600px) {
+  .tr-wkmode .tr-row, .tr-wk .tr-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tr-wk .tr-off { grid-column: 1 / -1; }
+}
+/* edit lock */
+.tr-lock { border: 1px solid var(--line); background: var(--surface); padding: 12px 14px; }
+.tr-lock-f { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; }
+.tr-lock-f[hidden] { display: none; }
+.tr-lock-t { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; margin-right: auto; }
+.tr-lock-t.on::before { content: ""; width: 10px; height: 10px; background: var(--lime); box-shadow: 0 0 0 1px var(--fg); }
+.tr-lock input { width: 12em; max-width: 100%; min-height: 42px; font: inherit; font-size: 16px; color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 0; padding: 8px 10px; }
+.tr-lock-msg { width: 100%; font-size: 13px; color: var(--warn); }
+.tr-lock-msg:empty { display: none; }
+.tr-lockable { min-inline-size: 0; border: 0; padding: 0; margin: 0; }
+.tr-lockable:disabled input, .tr-lockable:disabled textarea, .tr-pick select:disabled { opacity: 1; color: var(--fg); -webkit-text-fill-color: var(--fg); background: var(--bg-off); cursor: not-allowed; }
+.tr-lockable:disabled input::placeholder { -webkit-text-fill-color: var(--muted); }
+.tr-lockable:disabled .tr-check { cursor: not-allowed; }
+.tr-lockable:disabled #tr-reset { display: none; }
+@media (max-width: 600px) { .tr-lock input { flex: 1; width: auto; min-width: 0; } }
 .tr-box { min-inline-size: 0; border: 1px solid var(--line); border-radius: 0; padding: 10px 14px 14px; margin: 0; display: grid; gap: 10px; }
 .tr-box legend, .tr-sub { font: 500 11px/1.4 var(--font-mono); letter-spacing: var(--track); text-transform: uppercase; padding: 0 6px; }
 .tr-run { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
@@ -645,16 +687,26 @@ tbody tr.tgt td:first-child { box-shadow: inset 4px 0 0 var(--fg); }
 .tr-cell.other { background: var(--bg-off); }
 .tr-cell.today .cal-date { background: var(--lime); color: var(--on-lime); font-weight: 700; }
 .tr-cell .cal-date { justify-self: start; }
-.tr-c { display: flex; gap: 5px; align-items: baseline; font-weight: 600; overflow-wrap: anywhere; min-width: 0; }
-.tr-c i { flex: none; font: 500 9.5px/1 var(--font-mono); font-style: normal; border: 1px solid var(--line); padding: 2px 3px; }
-.tr-v { color: var(--muted); font-size: 11.5px; overflow-wrap: anywhere; border-top: 1px solid var(--rule); padding-top: 4px; margin-top: 2px; }
-.tr-v b { display: block; font: 500 9.5px/1.4 var(--font-mono); letter-spacing: var(--track); text-transform: uppercase; }
+/* each train = one box: conductor + VIP passenger */
+.tr-trains { display: grid; gap: 5px; min-width: 0; }
+.tr-tb { display: grid; gap: 3px; min-width: 0; }
+.tr-trains.two .tr-tb { border: 1px solid var(--line); padding: 5px 6px 6px; background: var(--bg); }
+.tr-trains.two .tr-tb + .tr-tb { border-style: dashed; }
+.tr-tn { justify-self: start; font: 600 9.5px/1.3 var(--font-mono); letter-spacing: var(--track); text-transform: uppercase; background: var(--sel-bg); color: var(--sel-fg); padding: 1px 5px; }
+.tr-trains.two .tr-tb + .tr-tb .tr-tn { background: transparent; color: var(--fg); box-shadow: inset 0 0 0 1px var(--fg); }
+.tr-c, .tr-v { display: grid; gap: 0; min-width: 0; overflow-wrap: anywhere; }
+.tr-c small, .tr-v small { font: 500 9.5px/1.4 var(--font-mono); letter-spacing: var(--track); text-transform: uppercase; color: var(--muted); }
+.tr-c span { font-weight: 600; }
+.tr-v span { color: var(--muted); font-size: 11.5px; }
 .tr-agenda { display: none; }
-.tr-al { display: flex; flex-wrap: wrap; gap: 2px 10px; align-items: baseline; font-size: 15px; line-height: 1.45; }
-.tr-al small { flex: none; width: 100%; font: 500 10.5px/1.4 var(--font-mono); letter-spacing: var(--track); text-transform: uppercase; color: var(--muted); }
-.tr-al b { font-weight: 600; }
-.tr-al.v { font-size: 13.5px; color: var(--muted); }
-.tr-al i { font: 500 10px/1 var(--font-mono); font-style: normal; border: 1px solid var(--line); padding: 2px 4px; margin-right: 4px; color: var(--fg); }
+.li-body .tr-trains { gap: 8px; }
+.li-body .tr-tb { gap: 4px; }
+.li-body .tr-trains.two .tr-tb { padding: 8px 10px 10px; }
+.li-body .tr-tn { font-size: 10.5px; }
+.li-body .tr-c, .li-body .tr-v { grid-template-columns: 5.5em minmax(0, 1fr); align-items: baseline; gap: 8px; }
+.li-body .tr-c small, .li-body .tr-v small { font-size: 10.5px; }
+.li-body .tr-c span { font-size: 15px; }
+.li-body .tr-v span { font-size: 13.5px; }
 @media (max-width: 900px) { .tr-set { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 700px) {
   .tr-dows, .tr-grid { display: none; }
@@ -1989,11 +2041,31 @@ footer.src li { break-inside: avoid; }
 </div>
 <!-- ============ TRAIN CONDUCTOR SCHEDULE ============ -->
 <div id="view-train" class="wrap" hidden>
-  <section class="block">
-    <h2><span class="k">기차 차장 편성</span><span class="e">Train conductor setup</span><span class="j">列車の車掌設定</span></h2>
+  <section class="block tr-setup">
+    <div class="tr-setup-head">
+      <h2><span class="k">기차 차장 편성</span><span class="e">Train conductor setup</span><span class="j">列車の車掌設定</span></h2>
+      <button type="button" class="tr-btn tr-toggle" id="tr-toggle" aria-expanded="false" aria-controls="tr-setup-body">
+        <span class="when-closed"><span class="k">편집 화면 열기 ▾</span><span class="e">Open editor ▾</span><span class="j">編集画面を開く ▾</span></span>
+        <span class="when-open"><span class="k">편집 화면 닫기 ▴</span><span class="e">Close editor ▴</span><span class="j">編集画面を閉じる ▴</span></span>
+      </button>
+    </div>
+    <div class="tr-setup-body" id="tr-setup-body" hidden>
     <p class="small-note k">요일마다 고정 차장과 수호천사를 넣고, 차장 칸을 비워 둔 날은 R4 순번대로 차례차례 채웁니다. 입력한 내용은 이 기기에 저장되고, 다음 달은 지난달 마지막 순번 다음 사람부터 이어집니다.</p>
     <p class="small-note e">Set a fixed conductor and VIP for each weekday. Days with an empty conductor box are filled from the R4 rotation in order. Your entries are saved on this device, and next month continues with the person after last month's final turn.</p>
     <p class="small-note j">曜日ごとに固定の車掌とVIPを入れ、車掌欄が空の日はR4の順番どおりに埋めます。入力内容はこの端末に保存され、翌月は前月の最後の人の次から続きます。</p>
+    <div class="tr-lock" id="tr-lock">
+      <form class="tr-lock-f" id="tr-unlock" autocomplete="off">
+        <span class="tr-lock-t"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="5" y="11" width="14" height="10" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span class="k">편집 잠김 · 비밀번호를 아는 사람만 수정할 수 있습니다</span><span class="e">Locked · editing needs the password</span><span class="j">ロック中・編集にはパスワードが必要です</span></span>
+        <input type="password" id="tr-pw" autocomplete="off" aria-label="Password / 비밀번호 / パスワード">
+        <button type="submit" class="tr-btn"><span class="k">잠금 해제</span><span class="e">Unlock</span><span class="j">ロック解除</span></button>
+        <span class="tr-lock-msg" id="tr-pw-msg" aria-live="polite"></span>
+      </form>
+      <div class="tr-lock-f" id="tr-unlocked" hidden>
+        <span class="tr-lock-t on"><span class="k">편집 중 · 바꾼 내용은 바로 저장됩니다</span><span class="e">Editing · changes save right away</span><span class="j">編集中・変更はすぐ保存されます</span></span>
+        <button type="button" class="tr-btn" id="tr-relock"><span class="k">다시 잠그기</span><span class="e">Lock again</span><span class="j">再ロック</span></button>
+      </div>
+    </div>
+    <fieldset class="tr-lockable" id="tr-edit" disabled>
     <div class="tr-set">
       <div class="tr-col">
         <fieldset class="tr-box">
@@ -2001,6 +2073,11 @@ footer.src li { break-inside: avoid; }
           <div class="tr-run">
             <label class="tr-check"><input type="checkbox" id="tr-two"> <span class="k">하루 2대 운행</span><span class="e">2 trains a day</span><span class="j">1日2本運行</span></label>
             <label class="tr-from" id="tr-from-wrap"><span class="k">시작일</span><span class="e">From</span><span class="j">開始日</span> <input type="date" id="tr-from"></label>
+          </div>
+          <div class="tr-mode" id="tr-mode" role="radiogroup">
+            <span class="tr-sub"><span class="k">기차 2번 차장·수호천사/우등승객</span><span class="e">Train 2 conductor &amp; VIP</span><span class="j">列車2の車掌・VIP</span></span>
+            <label class="tr-check"><input type="radio" name="tr-t2mode" value="fixed"> <span class="k">요일마다 고정</span><span class="e">Fixed by weekday</span><span class="j">曜日ごとに固定</span></label>
+            <label class="tr-check"><input type="radio" name="tr-t2mode" value="weekly"> <span class="k">매주 직접 입력</span><span class="e">Set each week</span><span class="j">毎週入力</span></label>
           </div>
           <p class="calc-hint k">2대 운행은 연맹 안내에 맞춰 12월 7일(월)부터로 넣었습니다. 공식 공지문은 찾지 못했으니, 게임 안 공지와 날짜가 다르면 시작일을 바꿔 주세요.</p>
           <p class="calc-hint e">Two trains a day is set from Mon, Dec 7 per the alliance notice. We couldn't find an official announcement yet, so change the date if the in-game notice says otherwise.</p>
@@ -2014,14 +2091,35 @@ footer.src li { break-inside: avoid; }
           <p class="calc-hint j">1行に1人ずつ、上から順番に入力してください。</p>
         </fieldset>
       </div>
+      <div class="tr-col">
       <fieldset class="tr-box" id="tr-fixed-box">
         <legend><span class="k">요일별 고정</span><span class="e">Fixed by weekday</span><span class="j">曜日ごとの固定</span></legend>
         <div class="tr-fixed" id="tr-fixed"></div>
-        <p class="calc-hint k">차장 칸을 비우면 그날은 R4 순번이 들어갑니다. 수호천사 칸을 비우면 표시하지 않습니다.</p>
+        <p class="calc-hint k">차장 칸을 비우면 그날은 R4 순번이 들어갑니다. 수호천사/우등승객 칸을 비우면 표시하지 않습니다.</p>
         <p class="calc-hint e">Leave a conductor box empty to use the R4 rotation that day. An empty VIP box is simply not shown.</p>
         <p class="calc-hint j">車掌欄を空にするとその日はR4の順番が入ります。VIP欄が空なら表示しません。</p>
         <div class="tr-btns"><button type="button" class="tr-btn" id="tr-reset"><span class="k">처음 값으로 되돌리기</span><span class="e">Reset to defaults</span><span class="j">初期値に戻す</span></button></div>
       </fieldset>
+      <fieldset class="tr-box" id="tr-week-box">
+        <legend><span class="k">기차 2번 · 주별 입력</span><span class="e">Train 2 · week by week</span><span class="j">列車2・週ごとの入力</span></legend>
+        <div class="tr-wk-head">
+          <button type="button" class="tr-btn tr-wk-nav" id="tr-wk-prev" aria-label="Previous week">‹</button>
+          <b id="tr-wk-title"></b>
+          <button type="button" class="tr-btn tr-wk-nav" id="tr-wk-next" aria-label="Next week">›</button>
+        </div>
+        <div class="tr-fixed tr-wk" id="tr-wk"></div>
+        <div class="tr-btns">
+          <button type="button" class="tr-btn" id="tr-wk-copy"><span class="k">지난주 내용 붙여넣기</span><span class="e">Paste last week</span><span class="j">先週の内容を貼り付け</span></button>
+          <span class="tr-done" id="tr-wk-msg" aria-live="polite"></span>
+        </div>
+        <p class="calc-hint k">이 주의 날짜별로 기차 2번 차장과 수호천사/우등승객을 넣습니다. 차장을 비우면 R4 순번이 들어가고, 수호천사/우등승객을 비우면 표시하지 않습니다. 「지난주 내용 붙여넣기」를 누르면 바로 전 주의 같은 요일 값이 이 주에 들어갑니다.</p>
+        <p class="calc-hint e">Enter train 2's conductor and VIP / passenger for each date of this week. An empty conductor uses the R4 rotation; an empty VIP is not shown. "Paste last week" fills this week with the previous week's entries, day by day.</p>
+        <p class="calc-hint j">この週の日付ごとに列車2の車掌とVIP/優等乗客を入れます。車掌が空ならR4の順番、VIPが空なら表示しません。「先週の内容を貼り付け」で前の週の同じ曜日の値がこの週に入ります。</p>
+      </fieldset>
+      </div>
+    </div>
+    </fieldset>
+    <div class="tr-btns"><button type="button" class="tr-btn" id="tr-close"><span class="k">편집 화면 닫기 ▴</span><span class="e">Close editor ▴</span><span class="j">編集画面を閉じる ▴</span></button></div>
     </div>
   </section>
   <section class="block">
@@ -2734,13 +2832,17 @@ footer.src li { break-inside: avoid; }
       { c: ['', ''], v: ['NBM 그 개구리', ''] },
       { c: ['', ''], v: ['Reknock 레녹', ''] }
     ],
-    first: {}
+    first: {},
+    t2mode: 'fixed', /* train 2: 'fixed' by weekday or 'weekly' per date */
+    wk: {}           /* weekly train 2 entries: { 'YYYY-MM-DD': { c: conductor, v: VIP } } */
   };
   var DOW = { ko: ['월', '화', '수', '목', '금', '토', '일'], en: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], ja: ['月', '火', '水', '木', '金', '土', '日'] };
   var T = {
-    c1: { ko: '1호 차장', en: 'Train 1 conductor', ja: '1号 車掌' }, c2: { ko: '2호 차장', en: 'Train 2 conductor', ja: '2号 車掌' },
-    v1: { ko: '1호 수호천사', en: 'Train 1 VIP', ja: '1号 VIP' }, v2: { ko: '2호 수호천사', en: 'Train 2 VIP', ja: '2号 VIP' },
+    c1: { ko: '기차 1번 차장', en: 'Train 1 conductor', ja: '列車1 車掌' }, c2: { ko: '기차 2번 차장', en: 'Train 2 conductor', ja: '列車2 車掌' },
+    v1: { ko: '기차 1번 수호천사/우등승객', en: 'Train 1 VIP / passenger', ja: '列車1 VIP/優等乗客' }, v2: { ko: '기차 2번 수호천사/우등승객', en: 'Train 2 VIP / passenger', ja: '列車2 VIP/優等乗客' },
     c1only: { ko: '차장', en: 'Conductor', ja: '車掌' }, v1only: { ko: '수호천사', en: 'VIP', ja: 'VIP' },
+    v1edit: { ko: '수호천사/우등승객', en: 'VIP / passenger', ja: 'VIP/優等乗客' },
+    tr1: { ko: '기차 1번', en: 'Train 1', ja: '列車1' }, tr2: { ko: '기차 2번', en: 'Train 2', ja: '列車2' },
     phC: { ko: 'R4 순번', en: 'R4 rotation', ja: 'R4の順番' }, phV: { ko: '없음', en: 'none', ja: 'なし' },
     auto: { ko: '자동 · 지난달에서 이어서', en: 'Auto · continue from last month', ja: '自動・前月から続ける' },
     count: { ko: '이 달 차장 횟수', en: 'Conductor turns this month', ja: '今月の車掌回数' },
@@ -2763,6 +2865,8 @@ footer.src li { break-inside: avoid; }
   try { st = JSON.parse(localStorage.getItem(KEY)); } catch (e) { st = null; }
   if (!st || !Array.isArray(st.list) || !Array.isArray(st.fix) || st.fix.length !== 7) st = clone(DEF);
   if (!st.first || typeof st.first !== 'object') st.first = {};
+  if (st.t2mode !== 'weekly') st.t2mode = 'fixed';
+  if (!st.wk || typeof st.wk !== 'object') st.wk = {};
   function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
 
   /* "today" follows server time (UTC-2), not the phone's clock */
@@ -2779,27 +2883,56 @@ footer.src li { break-inside: avoid; }
     for (var d = 0; d < 7; d++) {
       var cls = d === 6 ? ' sun' : d === 5 ? ' sat' : '';
       h += '<div class="tr-row"><span class="tr-dw' + cls + '">' + tri({ ko: DOW.ko[d], en: DOW.en[d], ja: DOW.ja[d] }) + '<small class="tr-dn">DAY' + (d + 1) + '</small></span>' +
-        field(d, 'c', 0, 'c1') + field(d, 'c', 1, 'c2') + field(d, 'v', 0, 'v1') + field(d, 'v', 1, 'v2') + '</div>';
+        field(d, 'c', 0, 'c1') + field(d, 'v', 0, 'v1') + field(d, 'c', 1, 'c2') + field(d, 'v', 1, 'v2') + '</div>';
     }
     fixed.innerHTML = h;
   }
   function field(d, kind, t, lab) {
-    var label = t === 0 ? '<span class="t2l">' + tri(T[lab]) + '</span><span class="t1l">' + tri(T[kind === 'c' ? 'c1only' : 'v1only']) + '</span>' : tri(T[lab]);
+    var label = t === 0 ? '<span class="t2l">' + tri(T[lab]) + '</span><span class="t1l">' + tri(T[kind === 'c' ? 'c1only' : 'v1edit']) + '</span>' : tri(T[lab]);
     return '<label class="tr-f' + (t ? ' t2' : '') + '"><small>' + label + '</small><input type="text" autocomplete="off" data-d="' + d + '" data-kind="' + kind + '" data-t="' + t + '" value="' + esc(st.fix[d][kind][t] || '') + '"></label>';
   }
   function placeholders() {
     var l = L();
-    fixed.querySelectorAll('input').forEach(function (i) { i.placeholder = T[i.getAttribute('data-kind') === 'c' ? 'phC' : 'phV'][l]; });
+    document.querySelectorAll('#tr-fixed input, #tr-wk input').forEach(function (i) { i.placeholder = T[i.getAttribute('data-kind') === 'c' ? 'phC' : 'phV'][l]; });
+  }
+
+  /* weekly train-2 editor: one Monday-to-Sunday week at a time */
+  function mondayOf(isoStr) { var p = isoStr.split('-'), d = new Date(+p[0], +p[1] - 1, +p[2]); d.setDate(d.getDate() - (d.getDay() + 6) % 7); return d; }
+  var wkStart = mondayOf(st.from && todayIso < st.from ? st.from : todayIso);
+  function dayLabel(d, l) {
+    var dow = (d.getDay() + 6) % 7;
+    return l === 'en' ? (d.getMonth() + 1) + '/' + d.getDate() + ' ' + DOW.en[dow] : (d.getMonth() + 1) + '/' + d.getDate() + '(' + DOW[l][dow] + ')';
+  }
+  function buildWeek() {
+    var l = L(), end = new Date(wkStart); end.setDate(end.getDate() + 6);
+    $('tr-wk-title').textContent = dayLabel(wkStart, l) + ' – ' + dayLabel(end, l);
+    var h = '';
+    for (var i = 0; i < 7; i++) {
+      var d = new Date(wkStart); d.setDate(d.getDate() + i);
+      var key = iso(d), o = st.wk[key] || {}, cls = i === 6 ? ' sun' : i === 5 ? ' sat' : '';
+      var on = st.from && key >= st.from;
+      h += '<div class="tr-row"><span class="tr-dw' + cls + '">' + esc(dayLabel(d, l)) + '<small class="tr-dn">DAY' + (i + 1) + '</small></span>' +
+        (on ? '<label class="tr-f"><small>' + tri(T.c2) + '</small><input type="text" autocomplete="off" data-iso="' + key + '" data-kind="c" value="' + esc(o.c || '') + '"></label>' +
+              '<label class="tr-f"><small>' + tri(T.v2) + '</small><input type="text" autocomplete="off" data-iso="' + key + '" data-kind="v" value="' + esc(o.v || '') + '"></label>'
+            : '<span class="tr-off">' + tri({ ko: '1대 운행일', en: 'One train this day', ja: '1本運行の日' }) + '</span>') + '</div>';
+    }
+    $('tr-wk').innerHTML = h;
+    placeholders();
   }
   function syncInputs() {
     two.checked = !!st.two;
     from.value = st.from || DEF.from;
     list.value = st.list.join('\n');
-    buildFixed(); placeholders(); syncTwo();
+    document.querySelectorAll('input[name="tr-t2mode"]').forEach(function (r) { r.checked = r.value === st.t2mode; });
+    buildFixed(); buildWeek(); placeholders(); syncTwo();
   }
   function syncTwo() {
+    var weekly = st.two && st.t2mode === 'weekly';
     box.classList.toggle('tr-one', !st.two);
+    box.classList.toggle('tr-wkmode', weekly);
     $('tr-from-wrap').style.visibility = st.two ? '' : 'hidden';
+    $('tr-mode').hidden = !st.two;
+    $('tr-week-box').hidden = !weekly;
   }
 
   /* ---------- schedule ---------- */
@@ -2810,11 +2943,13 @@ footer.src li { break-inside: avoid; }
       var trains = st.two && st.from && key >= st.from ? 2 : 1;
       var conds = [], vips = [];
       for (var t = 0; t < trains; t++) {
-        var f = (st.fix[dow].c[t] || '').trim();
+        /* train 2 in weekly mode reads the per-date entry instead of the weekday one */
+        var src = t === 1 && st.t2mode === 'weekly' ? (st.wk[key] || {}) : { c: st.fix[dow].c[t], v: st.fix[dow].v[t] };
+        var f = (src.c || '').trim();
         if (f) conds.push({ name: f, rot: false });
         else if (n) { conds.push({ name: st.list[idx % n], rot: true }); idx++; }
         else conds.push({ name: '—', rot: true });
-        vips.push((st.fix[dow].v[t] || '').trim());
+        vips.push((src.v || '').trim());
       }
       days.push({ date: date, dd: dd, dow: dow, iso: key, conds: conds, vips: vips });
     }
@@ -2837,11 +2972,15 @@ footer.src li { break-inside: avoid; }
     var y = Math.floor(k / 12), m = k % 12;
     return '<span class="k">' + y + '년 ' + (m + 1) + '월</span><span class="e">' + MON_EN[m] + ' ' + y + '</span><span class="j">' + y + '年' + (m + 1) + '月</span>';
   }
-  function vipLine(vs) {
-    var shown = vs.filter(Boolean);
-    if (!shown.length) return '';
-    if (vs.length === 2 && vs[0] && vs[1]) return vs.map(function (v, i) { return '<i>' + (i + 1) + '</i>' + esc(v); }).join(' ');
-    return esc(shown[0]);
+  /* one block per train: its conductor together with its VIP passenger */
+  function trains(d) {
+    var two = d.conds.length === 2;
+    return '<div class="tr-trains' + (two ? ' two' : '') + '">' + d.conds.map(function (c, t) {
+      var v = d.vips[t];
+      return '<div class="tr-tb">' + (two ? '<span class="tr-tn">' + tri(t ? T.tr2 : T.tr1) + '</span>' : '') +
+        '<div class="tr-c"><small>' + tri(T.c1only) + '</small><span>' + esc(c.name) + '</span></div>' +
+        (v ? '<div class="tr-v"><small>' + tri(T.v1only) + '</small><span>' + esc(v) + '</span></div>' : '') + '</div>';
+    }).join('') + '</div>';
   }
   function render() {
     var r = plan(cur), y = Math.floor(cur / 12), m = cur % 12;
@@ -2854,19 +2993,18 @@ footer.src li { break-inside: avoid; }
     st.list.forEach(function (nm) { opts += '<option' + (nm === ov ? ' selected' : '') + '>' + esc(nm) + '</option>'; });
     sel.innerHTML = opts;
 
-    /* weekday header (Monday first) */
-    $('tr-dows').innerHTML = DOW.ko.map(function (_, d) {
+    /* grid columns run Sunday → Saturday (DOW arrays are Monday-first) */
+    $('tr-dows').innerHTML = [6, 0, 1, 2, 3, 4, 5].map(function (d) {
       return '<div class="cal-dow' + (d === 6 ? ' sun' : d === 5 ? ' sat' : '') + '">' + tri({ ko: DOW.ko[d], en: DOW.en[d], ja: DOW.ja[d] }) + ' <span class="tr-dn">· DAY' + (d + 1) + '</span></div>';
     }).join('');
 
     /* month grid */
-    var lead = r.days[0].dow, cells = '';
+    var lead = (r.days[0].dow + 1) % 7, cells = '';
     for (var i = 0; i < lead; i++) cells += '<div class="tr-cell other"></div>';
     r.days.forEach(function (d) {
       var two = d.conds.length === 2;
       cells += '<div class="tr-cell' + (d.iso === todayIso ? ' today' : '') + '"><span class="tr-top"><span class="cal-date' + (d.dow === 6 ? ' sun' : d.dow === 5 ? ' sat' : '') + '">' + d.dd + '</span><span class="tr-dn">DAY' + (d.dow + 1) + '</span></span>' +
-        d.conds.map(function (c, t) { return '<div class="tr-c">' + (two ? '<i>' + (t + 1) + '</i>' : '') + '<span>' + esc(c.name) + '</span></div>'; }).join('') +
-        (vipLine(d.vips) ? '<div class="tr-v"><b>' + tri(T.v1only) + '</b>' + vipLine(d.vips) + '</div>' : '') + '</div>';
+        trains(d) + '</div>';
     });
     var tail = (7 - (lead + r.days.length) % 7) % 7;
     for (i = 0; i < tail; i++) cells += '<div class="tr-cell other"></div>';
@@ -2874,11 +3012,9 @@ footer.src li { break-inside: avoid; }
 
     /* phone agenda */
     $('tr-agenda').innerHTML = r.days.map(function (d) {
-      var two = d.conds.length === 2, cls = d.dow === 6 ? ' sun' : d.dow === 5 ? ' sat' : '';
+      var cls = d.dow === 6 ? ' sun' : d.dow === 5 ? ' sat' : '';
       return '<div class="li-day' + (d.iso === todayIso ? ' today' : '') + '" data-iso="' + d.iso + '"><div class="li-badge' + cls + '"><b>' + d.dd + '</b>' + tri({ ko: DOW.ko[d.dow], en: DOW.en[d.dow], ja: DOW.ja[d.dow] }) + '<span class="tr-dn">DAY' + (d.dow + 1) + '</span></div><div class="li-body">' +
-        '<div class="tr-al"><small>' + tri(T.c1only) + '</small>' + d.conds.map(function (c, t) { return '<b>' + (two ? '<i>' + (t + 1) + '</i>' : '') + esc(c.name) + '</b>'; }).join('') + '</div>' +
-        (vipLine(d.vips) ? '<div class="tr-al v"><small>' + tri(T.v1only) + '</small><span>' + vipLine(d.vips) + '</span></div>' : '') +
-        '</div></div>';
+        trains(d) + '</div></div>';
     }).join('');
 
     /* turn counts */
@@ -2901,9 +3037,10 @@ footer.src li { break-inside: avoid; }
     r.days.forEach(function (d) {
       var head = l === 'en' ? (m + 1) + '/' + d.dd + ' ' + DOW.en[d.dow] + ' (Day ' + (d.dow + 1) + ')' : (m + 1) + '/' + d.dd + '(' + DOW[l][d.dow] + '·DAY' + (d.dow + 1) + ')';
       var two = d.conds.length === 2;
-      var cs = d.conds.map(function (c, t) { return (two ? (t ? '② ' : '① ') : '') + c.name; }).join(' ');
-      var vs = d.vips.filter(Boolean).length ? d.vips.map(function (v, t) { return v ? ((two && d.vips[0] && d.vips[1]) ? (t ? '② ' : '① ') : '') + v : ''; }).filter(Boolean).join(' ') : '';
-      out.push(head + ' ' + T.c1only[l] + ' ' + cs + (vs ? ' · ' + T.v1only[l] + ' ' + vs : ''));
+      var parts = d.conds.map(function (c, t) {
+        return (two ? '[' + T[t ? 'tr2' : 'tr1'][l] + '] ' : '') + T.c1only[l] + ' ' + c.name + (d.vips[t] ? ' · ' + T.v1only[l] + ' ' + d.vips[t] : '');
+      });
+      out.push(head + ' ' + parts.join(' / '));
     });
     return out.join('\n');
   }
@@ -2921,7 +3058,54 @@ footer.src li { break-inside: avoid; }
 
   /* ---------- events ---------- */
   two.addEventListener('change', function () { st.two = two.checked; save(); syncTwo(); render(); });
-  from.addEventListener('change', function () { if (from.value) { st.from = from.value; save(); render(); } });
+  from.addEventListener('change', function () { if (from.value) { st.from = from.value; save(); buildWeek(); render(); } });
+  document.querySelectorAll('input[name="tr-t2mode"]').forEach(function (r) {
+    r.addEventListener('change', function () { if (r.checked) { st.t2mode = r.value; save(); syncTwo(); render(); } });
+  });
+  $('tr-wk').addEventListener('input', function (e) {
+    var i = e.target; if (!i.matches('input[data-iso]')) return;
+    var k = i.getAttribute('data-iso'), o = st.wk[k] || (st.wk[k] = { c: '', v: '' });
+    o[i.getAttribute('data-kind')] = i.value;
+    if (!o.c.trim() && !o.v.trim()) delete st.wk[k];
+    save(); render();
+  });
+  function wkMsg(t) { $('tr-wk-msg').textContent = t ? t[L()] : ''; }
+  $('tr-wk-prev').addEventListener('click', function () { wkStart.setDate(wkStart.getDate() - 7); wkMsg(); buildWeek(); });
+  $('tr-wk-next').addEventListener('click', function () { wkStart.setDate(wkStart.getDate() + 7); wkMsg(); buildWeek(); });
+  /* paste: copy the previous week's train-2 entries onto the same weekdays of this week */
+  $('tr-wk-copy').addEventListener('click', function () {
+    var pairs = [], has = false, filled = false;
+    for (var i = 0; i < 7; i++) {
+      var d = new Date(wkStart); d.setDate(d.getDate() + i);
+      var p = new Date(d); p.setDate(p.getDate() - 7);
+      var to = iso(d), src = st.wk[iso(p)];
+      if (!st.from || to < st.from) continue; /* one-train days have no train 2 */
+      if (src && ((src.c || '').trim() || (src.v || '').trim())) has = true;
+      if (st.wk[to]) filled = true;
+      pairs.push([to, src]);
+    }
+    if (!has) { wkMsg({ ko: '지난주에 입력한 내용이 없습니다.', en: 'Nothing entered last week.', ja: '先週の入力がありません。' }); return; }
+    if (filled && !window.confirm({ ko: '이 주에 이미 넣은 내용을 지난주 내용으로 바꿀까요?', en: 'Replace what is already entered this week with last week?', ja: 'この週の入力を先週の内容で置き換えますか？' }[L()])) return;
+    pairs.forEach(function (pr) {
+      if (pr[1] && ((pr[1].c || '').trim() || (pr[1].v || '').trim())) st.wk[pr[0]] = { c: pr[1].c || '', v: pr[1].v || '' };
+      else delete st.wk[pr[0]];
+    });
+    save(); buildWeek(); render();
+    wkMsg({ ko: '지난주 내용을 붙여 넣었습니다.', en: 'Pasted last week.', ja: '先週の内容を貼り付けました。' });
+  });
+
+  /* the editor panel opens and closes; members mostly only need the schedule */
+  var OPEN_KEY = 's7-trset-open';
+  function setOpen(open) {
+    $('tr-setup-body').hidden = !open;
+    $('tr-toggle').setAttribute('aria-expanded', String(open));
+    try { localStorage.setItem(OPEN_KEY, open ? '1' : '0'); } catch (e) {}
+  }
+  $('tr-toggle').addEventListener('click', function () { setOpen($('tr-setup-body').hidden); });
+  $('tr-close').addEventListener('click', function () { setOpen(false); $('tr-toggle').scrollIntoView({ block: 'center' }); });
+  var wasOpen = false;
+  try { wasOpen = localStorage.getItem(OPEN_KEY) === '1'; } catch (e) {}
+  setOpen(wasOpen);
   list.addEventListener('input', function () {
     st.list = list.value.split('\n').map(function (s) { return s.trim(); }).filter(Boolean);
     save(); render();
@@ -2944,10 +3128,43 @@ footer.src li { break-inside: avoid; }
     if (!window.confirm(msg)) return;
     st = clone(DEF); save(); syncInputs(); render();
   });
-  new MutationObserver(function () { placeholders(); render(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-lang'] });
+  new MutationObserver(function () { buildWeek(); render(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-lang'] });
+
+  /* ---------- edit lock: only people with the password can change the setup ---------- */
+  var PW_HASH = '13d63fd6fa94f8b46b5a3df64ba725ad1caf270436615168ed8f26310ba466a3'; /* SHA-256 of the password */
+  var UNLOCK_KEY = 's7-train-unlock';
+  var PW_MSG = {
+    bad: { ko: '비밀번호가 맞지 않습니다.', en: 'Wrong password.', ja: 'パスワードが違います。' },
+    na: { ko: '이 브라우저에서는 잠금 해제를 할 수 없습니다. https 주소로 열어 주세요.', en: 'Unlock is not available in this browser. Open the https address.', ja: 'このブラウザではロック解除できません。httpsのアドレスで開いてください。' }
+  };
+  function sha256(s) {
+    return crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)).then(function (buf) {
+      return Array.prototype.map.call(new Uint8Array(buf), function (b) { return (b < 16 ? '0' : '') + b.toString(16); }).join('');
+    });
+  }
+  function setLocked(locked) {
+    $('tr-edit').disabled = locked;
+    $('tr-first').disabled = locked;
+    $('tr-unlock').hidden = !locked;
+    $('tr-unlocked').hidden = locked;
+    try { if (locked) sessionStorage.removeItem(UNLOCK_KEY); else sessionStorage.setItem(UNLOCK_KEY, PW_HASH); } catch (e) {}
+  }
+  $('tr-unlock').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var pw = $('tr-pw'), msg = $('tr-pw-msg');
+    if (!(window.crypto && crypto.subtle)) { msg.textContent = PW_MSG.na[L()]; return; }
+    sha256(pw.value).then(function (h) {
+      if (h === PW_HASH) { pw.value = ''; msg.textContent = ''; setLocked(false); }
+      else { msg.textContent = PW_MSG.bad[L()]; pw.select(); }
+    });
+  });
+  $('tr-relock').addEventListener('click', function () { setLocked(true); });
 
   syncInputs();
   render();
+  var wasUnlocked = false;
+  try { wasUnlocked = sessionStorage.getItem(UNLOCK_KEY) === PW_HASH; } catch (e) {}
+  setLocked(!wasUnlocked);
 })();
 </script>
 
