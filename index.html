@@ -649,6 +649,13 @@ tbody tr.tgt td:first-child { box-shadow: inset 4px 0 0 var(--fg); }
 .tr-lock input { width: 12em; max-width: 100%; min-height: 42px; font: inherit; font-size: 16px; color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 0; padding: 8px 10px; }
 .tr-lock-msg { width: 100%; font-size: 13px; color: var(--warn); }
 .tr-lock-msg:empty { display: none; }
+.tr-sync { width: 100%; margin: 0; font: 500 12px/1.5 var(--font-mono); letter-spacing: .02em; color: var(--muted); display: flex; align-items: center; gap: 8px; }
+.tr-sync:empty { display: none; }
+.tr-sync::before { content: ""; flex: none; width: 8px; height: 8px; background: var(--muted); }
+.tr-sync[data-s="shared"]::before, .tr-sync[data-s="saved"]::before { background: var(--ok); }
+.tr-sync[data-s="saving"]::before, .tr-sync[data-s="loading"]::before { background: var(--gold); }
+.tr-sync[data-s="fail"], .tr-sync[data-s="denied"] { color: var(--warn); }
+.tr-sync[data-s="fail"]::before, .tr-sync[data-s="denied"]::before, .tr-sync[data-s="local"]::before { background: var(--warn); }
 .tr-lockable { min-inline-size: 0; border: 0; padding: 0; margin: 0; }
 .tr-lockable:disabled input, .tr-lockable:disabled textarea, .tr-pick select:disabled { opacity: 1; color: var(--fg); -webkit-text-fill-color: var(--fg); background: var(--bg-off); cursor: not-allowed; }
 .tr-lockable:disabled input::placeholder { -webkit-text-fill-color: var(--muted); }
@@ -2075,7 +2082,7 @@ footer.src li { break-inside: avoid; }
           <li><b>확인하고 공유하기</b>: 아래 달력에서 날짜별 차장을 확인하고 <b>이 달 편성표 복사</b>를 눌러 연맹 채팅이나 공지에 붙여 넣습니다.</li>
           <li>다 했으면 <b>다시 잠그기</b>와 <b>편집 화면 닫기</b>를 누릅니다.</li>
         </ol>
-        <p class="tr-help-note"><b>꼭 알아 두세요.</b> 입력한 내용은 <b>지금 쓰는 기기(브라우저)에만 저장</b>됩니다. 다른 사람 화면에는 바뀐 내용이 보이지 않으니, 확정되면 꼭 <b>복사해서 공지</b>해 주세요. 날짜와 DAY 번호는 서버 시간 기준이고, 한국 시간 오전 11시에 다음 날로 넘어갑니다.</p>
+        <p class="tr-help-note"><b>꼭 알아 두세요.</b> 잠금 해제한 상태에서 고친 내용은 <b>자동으로 저장되어 모든 연맹원 화면에 바로 반영</b>됩니다(저장 상태는 「다시 잠그기」 옆에 표시). 두 사람이 동시에 고치면 나중에 저장한 쪽이 남으니, <b>편집은 한 번에 한 사람만</b> 해 주세요. 날짜와 DAY 번호는 서버 시간 기준이고, 한국 시간 오전 11시에 다음 날로 넘어갑니다.</p>
       </div>
       <div class="e">
         <p class="tr-help-lead">Set it up once; after that you only flip through the calendar, copy, and post.</p>
@@ -2089,7 +2096,7 @@ footer.src li { break-inside: avoid; }
           <li><b>Check and share</b>: check the calendar below, tap <b>Copy this month</b> and paste it into alliance chat or a notice.</li>
           <li>When you're done, tap <b>Lock again</b> and <b>Close editor</b>.</li>
         </ol>
-        <p class="tr-help-note"><b>Important:</b> your entries are <b>saved only on this device (browser)</b>. Other people won't see your changes, so <b>copy and post</b> the final schedule. Dates and DAY numbers follow server time; the day changes at 02:00 UTC.</p>
+        <p class="tr-help-note"><b>Important:</b> changes made while unlocked <b>save automatically and everyone sees them right away</b> (the save status shows next to "Lock again"). If two people edit at once the later save wins, so <b>only one person should edit at a time</b>. Dates and DAY numbers follow server time; the day changes at 02:00 UTC.</p>
       </div>
       <div class="j">
         <p class="tr-help-lead">最初に一度設定すれば、あとはカレンダーを見てコピーし、告知するだけです。</p>
@@ -2103,14 +2110,14 @@ footer.src li { break-inside: avoid; }
           <li><b>確認して共有</b>：下のカレンダーで確認し、<b>今月の表をコピー</b>を押して連盟チャットや告知に貼り付けます。</li>
           <li>終わったら<b>再ロック</b>と<b>編集画面を閉じる</b>を押します。</li>
         </ol>
-        <p class="tr-help-note"><b>注意：</b>入力内容は<b>今使っている端末（ブラウザ）にだけ保存</b>されます。他の人の画面には反映されないので、確定したら必ず<b>コピーして告知</b>してください。日付とDAY番号はサーバー時間基準で、日本・韓国時間の午前11時に翌日になります。</p>
+        <p class="tr-help-note"><b>注意：</b>ロック解除中に直した内容は<b>自動で保存され、全員の画面にすぐ反映</b>されます（保存状態は「再ロック」の横に表示）。2人が同時に編集すると後から保存した方が残るので、<b>編集は1人ずつ</b>行ってください。日付とDAY番号はサーバー時間基準で、日本・韓国時間の午前11時に翌日になります。</p>
       </div>
       <div class="tr-btns"><button type="button" class="tr-btn" id="tr-help-close"><span class="k">설정 방법 닫기 ▴</span><span class="e">Close guide ▴</span><span class="j">説明を閉じる ▴</span></button></div>
     </div>
     <div class="tr-setup-body" id="tr-setup-body" hidden>
-    <p class="small-note k">요일마다 고정 차장과 수호천사를 넣고, 차장 칸을 비워 둔 날은 R4 순번대로 차례차례 채웁니다. 입력한 내용은 이 기기에 저장되고, 다음 달은 지난달 마지막 순번 다음 사람부터 이어집니다.</p>
-    <p class="small-note e">Set a fixed conductor and VIP for each weekday. Days with an empty conductor box are filled from the R4 rotation in order. Your entries are saved on this device, and next month continues with the person after last month's final turn.</p>
-    <p class="small-note j">曜日ごとに固定の車掌とVIPを入れ、車掌欄が空の日はR4の順番どおりに埋めます。入力内容はこの端末に保存され、翌月は前月の最後の人の次から続きます。</p>
+    <p class="small-note k">요일마다 고정 차장과 수호천사를 넣고, 차장 칸을 비워 둔 날은 R4 순번대로 차례차례 채웁니다. 저장한 내용은 모든 연맹원에게 같이 보이고, 다음 달은 지난달 마지막 순번 다음 사람부터 이어집니다.</p>
+    <p class="small-note e">Set a fixed conductor and VIP for each weekday. Days with an empty conductor box are filled from the R4 rotation in order. Saved entries are shared with the whole alliance, and next month continues with the person after last month's final turn.</p>
+    <p class="small-note j">曜日ごとに固定の車掌とVIPを入れ、車掌欄が空の日はR4の順番どおりに埋めます。保存した内容は連盟全員に共有され、翌月は前月の最後の人の次から続きます。</p>
     <div class="tr-lock" id="tr-lock">
       <form class="tr-lock-f" id="tr-unlock" autocomplete="off">
         <span class="tr-lock-t"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="5" y="11" width="14" height="10" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span class="k">편집 잠김 · 비밀번호를 아는 사람만 수정할 수 있습니다</span><span class="e">Locked · editing needs the password</span><span class="j">ロック中・編集にはパスワードが必要です</span></span>
@@ -2121,6 +2128,7 @@ footer.src li { break-inside: avoid; }
       <div class="tr-lock-f" id="tr-unlocked" hidden>
         <span class="tr-lock-t on"><span class="k">편집 중 · 바꾼 내용은 바로 저장됩니다</span><span class="e">Editing · changes save right away</span><span class="j">編集中・変更はすぐ保存されます</span></span>
         <button type="button" class="tr-btn" id="tr-relock"><span class="k">다시 잠그기</span><span class="e">Lock again</span><span class="j">再ロック</span></button>
+        <span class="tr-sync" aria-live="polite"></span>
       </div>
     </div>
     <fieldset class="tr-lockable" id="tr-edit" disabled>
@@ -2182,6 +2190,7 @@ footer.src li { break-inside: avoid; }
   </section>
   <section class="block">
     <h2><span class="k">월별 차장 편성표</span><span class="e">Monthly conductor schedule</span><span class="j">月別の車掌スケジュール</span></h2>
+    <p class="tr-sync tr-sync-top"></p>
     <p class="small-note tr-tz k"><b>DAY1 = 월요일, DAY7 = 일요일</b>로, 연맹 대결(VS)의 요일 번호와 같습니다. 게임은 서버 시간(UTC−2) 기준이라 한국 시간으로는 <b>매일 오전 11시</b>에 날짜가 바뀝니다. 예를 들어 한국 시간 월요일 오전 10시는 아직 서버의 일요일(DAY7)입니다.</p>
     <p class="small-note tr-tz e"><b>DAY1 = Monday, DAY7 = Sunday</b>, the same day numbers as the Alliance Duel (VS). The game runs on server time (UTC−2), so the day changes at <b>02:00 UTC</b> (11:00 in Korea). For example, Monday 10:00 Korea time is still Sunday (DAY7) on the server.</p>
     <p class="small-note tr-tz j"><b>DAY1＝月曜日、DAY7＝日曜日</b>で、連盟対決（VS）の曜日番号と同じです。ゲームはサーバー時間（UTC−2）基準のため、日本・韓国時間では<b>毎日午前11時</b>に日付が変わります。例えば日本時間の月曜午前10時はまだサーバーの日曜日（DAY7）です。</p>
@@ -2919,13 +2928,72 @@ footer.src li { break-inside: avoid; }
   function iso(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
   function ymKey(k) { return Math.floor(k / 12) + '-' + pad(k % 12 + 1); }
 
+  function normalize(s) {
+    if (!s || !Array.isArray(s.list) || !Array.isArray(s.fix) || s.fix.length !== 7) return clone(DEF);
+    if (!s.first || typeof s.first !== 'object') s.first = {};
+    if (s.t2mode !== 'weekly') s.t2mode = 'fixed';
+    if (!s.wk || typeof s.wk !== 'object') s.wk = {};
+    return s;
+  }
   var st;
   try { st = JSON.parse(localStorage.getItem(KEY)); } catch (e) { st = null; }
-  if (!st || !Array.isArray(st.list) || !Array.isArray(st.fix) || st.fix.length !== 7) st = clone(DEF);
-  if (!st.first || typeof st.first !== 'object') st.first = {};
-  if (st.t2mode !== 'weekly') st.t2mode = 'fixed';
-  if (!st.wk || typeof st.wk !== 'object') st.wk = {};
-  function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
+  st = normalize(st);
+
+  /* ---------- shared storage (/api/train on Vercel); falls back to this device only ---------- */
+  var API = '/api/train';
+  var shared = false;      /* true once the server answered */
+  var editPw = '';         /* kept in memory only while unlocked */
+  var pushTimer = null;
+  var SYNC = {
+    loading: { ko: '공유 편성표를 불러오는 중…', en: 'Loading the shared schedule…', ja: '共有スケジュールを読み込み中…' },
+    shared: { ko: '공유 편성표 · 모든 연맹원이 같은 내용을 봅니다', en: 'Shared schedule · everyone sees the same', ja: '共有スケジュール・全員が同じ内容を見ます' },
+    local: { ko: '공유 서버에 연결되지 않아 이 기기에만 저장됩니다', en: 'Not connected to the shared server; saved on this device only', ja: '共有サーバーに接続できないため、この端末にのみ保存されます' },
+    saving: { ko: '저장 중…', en: 'Saving…', ja: '保存中…' },
+    saved: { ko: '저장됨 · 모든 연맹원에게 반영됐습니다', en: 'Saved · everyone sees it now', ja: '保存済み・全員に反映されました' },
+    fail: { ko: '저장하지 못했습니다. 인터넷 연결을 확인하고 다시 고쳐 보세요.', en: 'Could not save. Check the connection and edit again.', ja: '保存できませんでした。接続を確認してもう一度編集してください。' },
+    denied: { ko: '비밀번호가 바뀌었습니다. 다시 잠금 해제해 주세요.', en: 'The password changed. Unlock again.', ja: 'パスワードが変わりました。もう一度ロック解除してください。' }
+  };
+  var syncState = 'loading', updatedAt = null;
+  function stamp(t) {
+    if (!t) return '';
+    var d = new Date(new Date(t).getTime() - 2 * 3600 * 1000); /* server time */
+    return d.getUTCMonth() + 1 + '/' + d.getUTCDate() + ' ' + pad(d.getUTCHours()) + ':' + pad(d.getUTCMinutes());
+  }
+  function showSync(s) {
+    if (s) syncState = s;
+    var l = L(), t = SYNC[syncState][l];
+    if ((syncState === 'shared' || syncState === 'saved') && updatedAt) t += { ko: ' · 마지막 수정 ', en: ' · last edit ', ja: '・最終更新 ' }[l] + stamp(updatedAt) + { ko: ' (서버 시간)', en: ' (server time)', ja: '（サーバー時間）' }[l];
+    document.querySelectorAll('.tr-sync').forEach(function (el) { el.textContent = t; el.setAttribute('data-s', syncState); });
+  }
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {}
+    if (!shared || !editPw) return;
+    clearTimeout(pushTimer);
+    showSync('saving');
+    pushTimer = setTimeout(function () {
+      fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ password: editPw, data: st }) })
+        .then(function (r) {
+          if (r.status === 401) { showSync('denied'); return; }
+          if (!r.ok) throw new Error(r.status);
+          return r.json().then(function (j) { updatedAt = j.updatedAt; showSync('saved'); });
+        })
+        .catch(function () { showSync('fail'); });
+    }, 700);
+  }
+  function loadShared() {
+    return fetch(API, { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (j) {
+        shared = true;
+        if (j && j.data) {
+          st = normalize(j.data); updatedAt = j.updatedAt || null;
+          try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {}
+          syncInputs(); render();
+        }
+        showSync('shared');
+      })
+      .catch(function () { shared = false; showSync('local'); });
+  }
 
   /* "today" follows server time (UTC-2), not the phone's clock */
   var sv = new Date(Date.now() - 2 * 3600 * 1000);
@@ -3209,24 +3277,44 @@ footer.src li { break-inside: avoid; }
     $('tr-first').disabled = locked;
     $('tr-unlock').hidden = !locked;
     $('tr-unlocked').hidden = locked;
-    try { if (locked) sessionStorage.removeItem(UNLOCK_KEY); else sessionStorage.setItem(UNLOCK_KEY, PW_HASH); } catch (e) {}
+    if (locked) editPw = '';
+    try { sessionStorage.removeItem(UNLOCK_KEY); } catch (e) {}
+  }
+  function unlockWith(pw) {
+    var msg = $('tr-pw-msg');
+    $('tr-pw').value = ''; msg.textContent = '';
+    editPw = pw;
+    /* start editing from the latest shared copy so nobody overwrites a newer schedule */
+    (shared ? loadShared() : Promise.resolve()).then(function () { setLocked(false); editPw = pw; });
   }
   $('tr-unlock').addEventListener('submit', function (e) {
     e.preventDefault();
-    var pw = $('tr-pw'), msg = $('tr-pw-msg');
+    var pw = $('tr-pw'), msg = $('tr-pw-msg'), val = pw.value;
+    if (shared) {
+      /* the server checks the password; the page never knows it */
+      fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ password: val, check: true }) })
+        .then(function (r) {
+          if (r.ok) unlockWith(val);
+          else if (r.status === 429) msg.textContent = { ko: '틀린 시도가 너무 많습니다. 15분 뒤에 다시 해 주세요.', en: 'Too many wrong tries. Try again in 15 minutes.', ja: '誤りが多すぎます。15分後にもう一度お試しください。' }[L()];
+          else { msg.textContent = PW_MSG.bad[L()]; pw.select(); }
+        })
+        .catch(function () { msg.textContent = SYNC.fail[L()]; });
+      return;
+    }
     if (!(window.crypto && crypto.subtle)) { msg.textContent = PW_MSG.na[L()]; return; }
-    sha256(pw.value).then(function (h) {
-      if (h === PW_HASH) { pw.value = ''; msg.textContent = ''; setLocked(false); }
+    sha256(val).then(function (h) {
+      if (h === PW_HASH) unlockWith(val);
       else { msg.textContent = PW_MSG.bad[L()]; pw.select(); }
     });
   });
   $('tr-relock').addEventListener('click', function () { setLocked(true); });
+  new MutationObserver(function () { showSync(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-lang'] });
 
   syncInputs();
   render();
-  var wasUnlocked = false;
-  try { wasUnlocked = sessionStorage.getItem(UNLOCK_KEY) === PW_HASH; } catch (e) {}
-  setLocked(!wasUnlocked);
+  setLocked(true);
+  showSync('loading');
+  loadShared();
 })();
 </script>
 
