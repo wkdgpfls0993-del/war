@@ -622,7 +622,12 @@ tbody tr.tgt td:first-child { box-shadow: inset 4px 0 0 var(--fg); }
 .tr-one .tr-row { grid-template-columns: 52px repeat(2, minmax(0, 1fr)); }
 .tr-one .t2, .tr-f .t1l, .tr-one .tr-f .t2l { display: none; }
 .tr-one .tr-f .t1l { display: inline; }
-.tr-dw { align-self: center; font: 600 13px/1.2 var(--font-mono); text-transform: uppercase; }
+.tr-dw { align-self: center; display: grid; gap: 2px; font: 600 13px/1.2 var(--font-mono); text-transform: uppercase; }
+.tr-dn { font: 500 10px/1.2 var(--font-mono); letter-spacing: .04em; color: var(--muted); white-space: nowrap; }
+.tr-top { display: flex; align-items: center; justify-content: space-between; gap: 4px; }
+.li-badge .tr-dn { margin-top: 4px; font-size: 9.5px; letter-spacing: 0; }
+.tr-tz { border-left: 3px solid var(--lime); padding: 6px 0 6px 12px; }
+@media (max-width: 600px) { .tr-dw { display: flex; align-items: baseline; gap: 8px; } }
 .tr-dw.sun { color: var(--warn); }
 .tr-dw.sat { color: var(--ev-trade); }
 .tr-f { display: grid; gap: 4px; min-width: 0; }
@@ -2021,6 +2026,9 @@ footer.src li { break-inside: avoid; }
   </section>
   <section class="block">
     <h2><span class="k">월별 차장 편성표</span><span class="e">Monthly conductor schedule</span><span class="j">月別の車掌スケジュール</span></h2>
+    <p class="small-note tr-tz k"><b>DAY1 = 월요일, DAY7 = 일요일</b>로, 연맹 대결(VS)의 요일 번호와 같습니다. 게임은 서버 시간(UTC−2) 기준이라 한국 시간으로는 <b>매일 오전 11시</b>에 날짜가 바뀝니다. 예를 들어 한국 시간 월요일 오전 10시는 아직 서버의 일요일(DAY7)입니다.</p>
+    <p class="small-note tr-tz e"><b>DAY1 = Monday, DAY7 = Sunday</b>, the same day numbers as the Alliance Duel (VS). The game runs on server time (UTC−2), so the day changes at <b>02:00 UTC</b> (11:00 in Korea). For example, Monday 10:00 Korea time is still Sunday (DAY7) on the server.</p>
+    <p class="small-note tr-tz j"><b>DAY1＝月曜日、DAY7＝日曜日</b>で、連盟対決（VS）の曜日番号と同じです。ゲームはサーバー時間（UTC−2）基準のため、日本・韓国時間では<b>毎日午前11時</b>に日付が変わります。例えば日本時間の月曜午前10時はまだサーバーの日曜日（DAY7）です。</p>
     <div class="cal-month tr-month">
       <div class="cal-head">
         <button type="button" class="cal-nav" id="tr-prev" aria-label="Previous month"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
@@ -2757,9 +2765,10 @@ footer.src li { break-inside: avoid; }
   if (!st.first || typeof st.first !== 'object') st.first = {};
   function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
 
-  var now = new Date();
-  var cur = now.getFullYear() * 12 + now.getMonth();
-  var todayIso = iso(now);
+  /* "today" follows server time (UTC-2), not the phone's clock */
+  var sv = new Date(Date.now() - 2 * 3600 * 1000);
+  var cur = sv.getUTCFullYear() * 12 + sv.getUTCMonth();
+  var todayIso = sv.getUTCFullYear() + '-' + pad(sv.getUTCMonth() + 1) + '-' + pad(sv.getUTCDate());
 
   var $ = function (id) { return document.getElementById(id); };
   var two = $('tr-two'), from = $('tr-from'), list = $('tr-list'), fixed = $('tr-fixed'), box = $('tr-fixed-box');
@@ -2769,7 +2778,7 @@ footer.src li { break-inside: avoid; }
     var h = '';
     for (var d = 0; d < 7; d++) {
       var cls = d === 6 ? ' sun' : d === 5 ? ' sat' : '';
-      h += '<div class="tr-row"><span class="tr-dw' + cls + '">' + tri({ ko: DOW.ko[d], en: DOW.en[d], ja: DOW.ja[d] }) + '</span>' +
+      h += '<div class="tr-row"><span class="tr-dw' + cls + '">' + tri({ ko: DOW.ko[d], en: DOW.en[d], ja: DOW.ja[d] }) + '<small class="tr-dn">DAY' + (d + 1) + '</small></span>' +
         field(d, 'c', 0, 'c1') + field(d, 'c', 1, 'c2') + field(d, 'v', 0, 'v1') + field(d, 'v', 1, 'v2') + '</div>';
     }
     fixed.innerHTML = h;
@@ -2847,7 +2856,7 @@ footer.src li { break-inside: avoid; }
 
     /* weekday header (Monday first) */
     $('tr-dows').innerHTML = DOW.ko.map(function (_, d) {
-      return '<div class="cal-dow' + (d === 6 ? ' sun' : d === 5 ? ' sat' : '') + '">' + tri({ ko: DOW.ko[d], en: DOW.en[d], ja: DOW.ja[d] }) + '</div>';
+      return '<div class="cal-dow' + (d === 6 ? ' sun' : d === 5 ? ' sat' : '') + '">' + tri({ ko: DOW.ko[d], en: DOW.en[d], ja: DOW.ja[d] }) + ' <span class="tr-dn">· DAY' + (d + 1) + '</span></div>';
     }).join('');
 
     /* month grid */
@@ -2855,7 +2864,7 @@ footer.src li { break-inside: avoid; }
     for (var i = 0; i < lead; i++) cells += '<div class="tr-cell other"></div>';
     r.days.forEach(function (d) {
       var two = d.conds.length === 2;
-      cells += '<div class="tr-cell' + (d.iso === todayIso ? ' today' : '') + '"><span class="cal-date' + (d.dow === 6 ? ' sun' : d.dow === 5 ? ' sat' : '') + '">' + d.dd + '</span>' +
+      cells += '<div class="tr-cell' + (d.iso === todayIso ? ' today' : '') + '"><span class="tr-top"><span class="cal-date' + (d.dow === 6 ? ' sun' : d.dow === 5 ? ' sat' : '') + '">' + d.dd + '</span><span class="tr-dn">DAY' + (d.dow + 1) + '</span></span>' +
         d.conds.map(function (c, t) { return '<div class="tr-c">' + (two ? '<i>' + (t + 1) + '</i>' : '') + '<span>' + esc(c.name) + '</span></div>'; }).join('') +
         (vipLine(d.vips) ? '<div class="tr-v"><b>' + tri(T.v1only) + '</b>' + vipLine(d.vips) + '</div>' : '') + '</div>';
     });
@@ -2866,7 +2875,7 @@ footer.src li { break-inside: avoid; }
     /* phone agenda */
     $('tr-agenda').innerHTML = r.days.map(function (d) {
       var two = d.conds.length === 2, cls = d.dow === 6 ? ' sun' : d.dow === 5 ? ' sat' : '';
-      return '<div class="li-day' + (d.iso === todayIso ? ' today' : '') + '" data-iso="' + d.iso + '"><div class="li-badge' + cls + '"><b>' + d.dd + '</b>' + tri({ ko: DOW.ko[d.dow], en: DOW.en[d.dow], ja: DOW.ja[d.dow] }) + '</div><div class="li-body">' +
+      return '<div class="li-day' + (d.iso === todayIso ? ' today' : '') + '" data-iso="' + d.iso + '"><div class="li-badge' + cls + '"><b>' + d.dd + '</b>' + tri({ ko: DOW.ko[d.dow], en: DOW.en[d.dow], ja: DOW.ja[d.dow] }) + '<span class="tr-dn">DAY' + (d.dow + 1) + '</span></div><div class="li-body">' +
         '<div class="tr-al"><small>' + tri(T.c1only) + '</small>' + d.conds.map(function (c, t) { return '<b>' + (two ? '<i>' + (t + 1) + '</i>' : '') + esc(c.name) + '</b>'; }).join('') + '</div>' +
         (vipLine(d.vips) ? '<div class="tr-al v"><small>' + tri(T.v1only) + '</small><span>' + vipLine(d.vips) + '</span></div>' : '') +
         '</div></div>';
@@ -2890,7 +2899,7 @@ footer.src li { break-inside: avoid; }
     var r = plan(cur), l = L(), m = cur % 12;
     var out = [T.title[l].replace('{m}', m + 1).replace('{M}', MON_EN[m])];
     r.days.forEach(function (d) {
-      var head = l === 'en' ? (m + 1) + '/' + d.dd + ' ' + DOW.en[d.dow] : (m + 1) + '/' + d.dd + '(' + DOW[l][d.dow] + ')';
+      var head = l === 'en' ? (m + 1) + '/' + d.dd + ' ' + DOW.en[d.dow] + ' (Day ' + (d.dow + 1) + ')' : (m + 1) + '/' + d.dd + '(' + DOW[l][d.dow] + '·DAY' + (d.dow + 1) + ')';
       var two = d.conds.length === 2;
       var cs = d.conds.map(function (c, t) { return (two ? (t ? '② ' : '① ') : '') + c.name; }).join(' ');
       var vs = d.vips.filter(Boolean).length ? d.vips.map(function (v, t) { return v ? ((two && d.vips[0] && d.vips[1]) ? (t ? '② ' : '① ') : '') + v : ''; }).filter(Boolean).join(' ') : '';
