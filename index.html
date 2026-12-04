@@ -1629,9 +1629,9 @@ footer.src li { break-inside: avoid; }
 <div id="view-lab" class="wrap" hidden>
   <section class="block">
     <h2><span class="k">저주 연구소 내성 계산기</span><span class="e">Curse Research Lab calculator</span><span class="j">Curse Research Lab 計算機</span> <small>Season 7</small></h2>
-    <p class="small-note k">연구소 레벨을 고르면 내 저주 내성과 잡을 수 있는 적 레벨, 목표 레벨까지 필요한 성수와 시간을 계산합니다. 데이터: Cpt Hedge 「Curse Research Lab (Season 7)」 기본값(감소 버프 미적용).</p>
-    <p class="small-note e">Pick your lab level to see your Curse Resistance, what you can beat, and the Sacred Water and time to reach a target level. Data: Cpt Hedge "Curse Research Lab (Season 7)" base values, no reduction buffs.</p>
-    <p class="small-note j">研究所のレベルを選ぶと、耐性・倒せる敵レベル・目標レベルまでに必要な聖水と時間を計算します。データ：Cpt Hedge「Curse Research Lab（Season 7）」の基本値（短縮バフなし）。</p>
+    <p class="small-note k">연구소 레벨을 고르면 내 저주 내성과 잡을 수 있는 적 레벨, 목표 레벨에서의 내성을 계산합니다. 데이터: Cpt Hedge 「Curse Research Lab (Season 7)」 기본값(감소 버프 미적용).</p>
+    <p class="small-note e">Pick your lab level to see your Curse Resistance, what you can beat, and your resistance at a target level. Data: Cpt Hedge "Curse Research Lab (Season 7)" base values, no reduction buffs.</p>
+    <p class="small-note j">研究所のレベルを選ぶと、耐性・倒せる敵レベル・目標レベルでの耐性を計算します。データ：Cpt Hedge「Curse Research Lab（Season 7）」の基本値（短縮バフなし）。</p>
     <div class="calc-in lab-in">
       <div class="lab-row">
         <label for="lab-cur"><span class="k">현재 연구소 레벨</span><span class="e">Current lab level</span><span class="j">現在の研究所レベル</span></label>
@@ -1651,7 +1651,6 @@ footer.src li { break-inside: avoid; }
     <div class="calc-out lab-out">
       <div class="res-card"><span class="rc-name"><span class="k">현재 내 내성</span><span class="e">Your resistance now</span><span class="j">現在の耐性</span></span><b id="lab-now">–</b><span class="rc-sub" id="lab-now-sub"></span></div>
       <div class="res-card"><span class="rc-name"><span class="k">목표 레벨 도달 시</span><span class="e">At target level</span><span class="j">目標レベル到達時</span></span><b id="lab-then">–</b><span class="rc-sub" id="lab-then-sub"></span></div>
-      <div class="res-card"><span class="rc-name"><span class="k">목표까지 필요한 성수</span><span class="e">Sacred Water needed</span><span class="j">必要な聖水</span></span><b id="lab-water">–</b><span class="rc-sub" id="lab-time"></span></div>
       <div class="res-card"><span class="rc-name"><span class="k">최대 도달 가능 내성</span><span class="e">Max reachable</span><span class="j">最大到達耐性</span></span><b id="lab-max">–</b><span class="rc-sub" id="lab-max-sub"></span></div>
     </div>
     <div class="lab-beat" id="lab-beat"></div>
@@ -2176,10 +2175,6 @@ footer.src li { break-inside: avoid; }
     document.getElementById('lab-now-sub').textContent = t.lab + ' Lv' + c + ' ' + fmt(resAt(c)) + (extra ? ' + ' + t.extra + ' ' + fmt(extra) : ' · ' + t.none);
     document.getElementById('lab-then').textContent = fmt(then);
     document.getElementById('lab-then-sub').textContent = 'Lv' + Math.max(c, g) + (then > now ? ' (+' + fmt(then - now) + ')' : '');
-    var water = 0, secs = 0;
-    for (var i = c + 1; i <= g; i++) { water += LAB[i - 1][1]; secs += LAB[i - 1][2]; }
-    document.getElementById('lab-water').textContent = g > c ? fmt(water) : '0';
-    document.getElementById('lab-time').textContent = g > c ? dur(secs, L) : t.need;
     document.getElementById('lab-max').textContent = fmt(15500);
     document.getElementById('lab-max-sub').textContent = t.all + ' · ' + t.allp;
     // what can be beaten
