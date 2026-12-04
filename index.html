@@ -390,6 +390,25 @@ figure.map figcaption { font-size: 12.5px; color: var(--muted); }
 .index button:hover { background: var(--sel-bg); color: var(--sel-fg); }
 .index .grp { width: 100%; font: 500 11px/1.4 var(--font-mono); letter-spacing: var(--track); text-transform: uppercase; color: var(--muted); margin: 22px 0 10px; }
 .index .grp:first-child { margin-top: 0; }
+/* details: "one at a time" vs "show all" */
+.dmode { display: inline-grid; grid-template-columns: 1fr 1fr; justify-self: start; width: max-content; margin: 4px 0 14px; border: 1px solid var(--line); }
+@media (max-width: 600px) { .dmode { width: 100%; } }
+.dmode button { min-height: 44px; padding: 8px 16px; border: 0; border-radius: 0; background: var(--bg); color: var(--fg); font: 500 12.5px/1.25 var(--font-mono); letter-spacing: var(--track); text-transform: uppercase; cursor: pointer; }
+.dmode button + button { border-left: 1px solid var(--line); }
+.dmode button[aria-pressed="true"] { background: var(--sel-bg); color: var(--sel-fg); }
+.dmode-hint { margin: 0 0 14px; }
+#view-details[data-mode="all"] .dmode-hint { display: none; }
+#view-details[data-mode="one"] .part:not(.open) { display: none; }
+#view-details[data-mode="one"] .index button[aria-current="true"] { background: var(--sel-bg); color: var(--sel-fg); }
+.part-nav { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--line); margin-top: 18px; }
+.part-nav button { min-height: 52px; padding: 10px 14px; border: 0; border-radius: 0; background: var(--bg); color: var(--fg); font: inherit; font-size: 14px; font-weight: 500; text-align: left; cursor: pointer; min-width: 0; }
+.part-nav button small { display: block; font: 500 11px/1.4 var(--font-mono); letter-spacing: var(--track); text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+.part-nav .next { text-align: right; border-left: 1px solid var(--line); }
+.part-nav .list { grid-column: 1 / -1; border-top: 1px solid var(--line); text-align: center; min-height: 44px; font: 500 12px/1.3 var(--font-mono); letter-spacing: var(--track); text-transform: uppercase; }
+.part-nav button:hover { background: var(--sel-bg); color: var(--sel-fg); }
+.part-nav button:hover small { color: inherit; }
+.part-nav button:disabled { visibility: hidden; }
+#view-details[data-mode="all"] .part-nav { display: none; }
 .part { padding-block: clamp(36px, 4.5vw, 56px); display: grid; gap: 14px; min-width: 0; scroll-margin-top: calc(env(safe-area-inset-top, 0px) + 66px); }
 .part > header { display: grid; gap: 8px; }
 .part > header h3 { font-size: clamp(28px, 3.6vw, 42px); font-weight: 400; line-height: 1.08; letter-spacing: -.025em; color: var(--fg); }
@@ -853,6 +872,11 @@ footer.src li { break-inside: avoid; }
 <div id="view-details" class="wrap" hidden>
   <section class="block">
     <h2><span class="k">파트 바로가기</span><span class="e">Jump to a part</span><span class="j">パートへ移動</span></h2>
+    <div class="dmode" role="group" aria-label="View mode / 보기 방식 / 表示方法">
+      <button type="button" data-dmode="one"><span class="k">하나씩 보기</span><span class="e">One at a time</span><span class="j">1つずつ表示</span></button>
+      <button type="button" data-dmode="all"><span class="k">전체 보기</span><span class="e">Show all</span><span class="j">すべて表示</span></button>
+    </div>
+    <p class="small-note dmode-hint"><span class="k">파트를 누르면 그 내용만 아래에 펼쳐집니다.</span><span class="e">Tap a part to open just that part below.</span><span class="j">パートをタップすると、その内容だけが下に開きます。</span></p>
     <div class="index">
       <span class="grp k">시즌 시스템</span><span class="grp e">Season systems</span><span class="grp j">シーズンシステム</span>
       <button data-go="p-pre"><span class="k">프리시즌·부스트</span><span class="e">Pre-Season</span><span class="j">プレシーズン</span></button>
@@ -2277,6 +2301,7 @@ footer.src li { break-inside: avoid; }
     var r = results[i]; if (!r) return;
     box.hidden = true;
     document.getElementById('tab-' + r.view).click();
+    if (r.el.classList.contains('part') && window.S7openPart) window.S7openPart(r.el.id);
     clearMarks();
     markIn(r.el, input.value.trim().toLowerCase().split(/\s+/).filter(Boolean));
     setTimeout(function () {
@@ -2495,9 +2520,63 @@ footer.src li { break-inside: avoid; }
   document.querySelectorAll('button[data-view]').forEach(function (b) {
     b.addEventListener('click', function () { setView(b.getAttribute('data-view')); window.scrollTo(0, 0); });
   });
-  document.querySelectorAll('[data-go]').forEach(function (b) {
+  /* details: "one at a time" (default on phones) vs "show all" */
+  var det = document.getElementById('view-details');
+  var goBtns = Array.prototype.slice.call(det.querySelectorAll('.index [data-go]'));
+  var partIds = goBtns.map(function (b) { return b.getAttribute('data-go'); });
+  var nav = document.createElement('div');
+  nav.className = 'part-nav';
+  function navBtn(cls, k, e, j) {
+    var b = document.createElement('button'); b.type = 'button'; b.className = cls;
+    b.innerHTML = '<small><span class="k">' + k + '</span><span class="e">' + e + '</span><span class="j">' + j + '</span></small><span class="nm"></span>';
+    nav.appendChild(b); return b;
+  }
+  var prevB = navBtn('prev', '← 이전 파트', '← Previous', '← 前のパート');
+  var nextB = navBtn('next', '다음 파트 →', 'Next →', '次のパート →');
+  var listB = document.createElement('button'); listB.type = 'button'; listB.className = 'list';
+  listB.innerHTML = '<span class="k">↑ 파트 목록</span><span class="e">↑ All parts</span><span class="j">↑ パート一覧</span>';
+  nav.appendChild(listB);
+  var curPart = load('s7-part');
+  if (partIds.indexOf(curPart) < 0) curPart = partIds[0];
+  function openPart(id) {
+    if (partIds.indexOf(id) < 0) return;
+    curPart = id; store('s7-part', id);
+    det.querySelectorAll('.part').forEach(function (p) { p.classList.toggle('open', p.id === id); });
+    goBtns.forEach(function (b) { b.setAttribute('aria-current', String(b.getAttribute('data-go') === id)); });
+    var i = partIds.indexOf(id);
+    [[prevB, i - 1], [nextB, i + 1]].forEach(function (pair) {
+      var t = goBtns[pair[1]];
+      pair[0].disabled = !t;
+      pair[0].querySelector('.nm').innerHTML = t ? t.innerHTML : '';
+      pair[0].setAttribute('data-to', t ? partIds[pair[1]] : '');
+    });
+    document.getElementById(id).appendChild(nav);
+  }
+  function setMode(m) {
+    det.setAttribute('data-mode', m);
+    det.querySelectorAll('[data-dmode]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-dmode') === m)); });
+    store('s7-dmode', m);
+  }
+  det.querySelectorAll('[data-dmode]').forEach(function (b) {
+    b.addEventListener('click', function () { setMode(b.getAttribute('data-dmode')); });
+  });
+  [prevB, nextB].forEach(function (b) {
     b.addEventListener('click', function () {
-      var el = document.getElementById(b.getAttribute('data-go'));
+      var to = b.getAttribute('data-to'); if (!to) return;
+      openPart(to); document.getElementById(to).scrollIntoView({ block: 'start' });
+    });
+  });
+  listB.addEventListener('click', function () { det.querySelector('.index').scrollIntoView({ block: 'start' }); window.scrollBy(0, -70); });
+  var savedMode = load('s7-dmode');
+  setMode(savedMode === 'one' || savedMode === 'all' ? savedMode : (window.matchMedia('(max-width: 760px)').matches ? 'one' : 'all'));
+  openPart(curPart);
+  /* search and other code can open a part before scrolling to it */
+  window.S7openPart = function (id) { if (det.getAttribute('data-mode') === 'one') openPart(id); };
+  goBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var id = b.getAttribute('data-go');
+      openPart(id);
+      var el = document.getElementById(id);
       if (el) el.scrollIntoView({ block: 'start' });
     });
   });
