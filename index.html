@@ -684,7 +684,11 @@ tbody tr.tgt td:first-child { box-shadow: inset 4px 0 0 var(--fg); }
 .tr-dw { align-self: center; display: grid; gap: 2px; font: 600 13px/1.2 var(--font-mono); text-transform: uppercase; }
 .tr-dn { font: 500 10px/1.2 var(--font-mono); letter-spacing: .04em; color: var(--muted); white-space: nowrap; }
 .tr-top { display: flex; align-items: center; justify-content: space-between; gap: 4px; }
-.li-badge .tr-dn { margin-top: 4px; font-size: 9.5px; letter-spacing: 0; }
+/* DAY numbers sized like the dates next to them */
+.tr-cell .tr-dn { font-size: 14px; font-weight: 600; letter-spacing: 0; }
+.tr-agenda .li-day { grid-template-columns: 66px minmax(0, 1fr); }
+.li-badge .tr-dn { margin-top: 6px; font-size: 16px; font-weight: 600; letter-spacing: 0; color: var(--fg); }
+.tr-dw .tr-dn { font-size: 12px; }
 .tr-tz { border-left: 3px solid var(--lime); padding: 6px 0 6px 12px; }
 @media (max-width: 600px) { .tr-dw { display: flex; align-items: baseline; gap: 8px; } }
 .tr-dw.sun { color: var(--warn); }
