@@ -985,8 +985,8 @@ footer.src li { break-inside: avoid; }
     <h2><span class="k">시즌 캘린더</span><span class="e">Season calendar</span><span class="j">シーズンカレンダー</span></h2>
     <div class="cal-ctl">
       <label for="cal-start"><span class="k">우리 서버 시즌 시작일 (1일차)</span><span class="e">Your server's season start (day 1)</span><span class="j">自サーバーのシーズン開始日（1日目）</span></label>
-      <input id="cal-start" type="date" value="2027-01-04">
-      <button type="button" id="cal-reset"><span class="k">기본값(2027-01-04)</span><span class="e">Default (2027-01-04)</span><span class="j">初期値（2027-01-04）</span></button>
+      <input id="cal-start" type="date" value="2027-02-22">
+      <button type="button" id="cal-reset"><span class="k">기본값(2027-02-22)</span><span class="e">Default (2027-02-22)</span><span class="j">初期値（2027-02-22）</span></button>
       <span class="cal-note" id="cal-note"></span>
     </div>
     <div class="cal-month" id="cal-month">
@@ -1199,38 +1199,38 @@ footer.src li { break-inside: avoid; }
       <thead><tr><th>Lv</th><th><span class="k">계획</span><span class="e">Plan</span><span class="j">計画</span></th><th><span class="k">효과</span><span class="e">Effect</span><span class="j">効果</span></th></tr></thead>
       <tbody>
         <tr><td colspan="3"><span class="pill atk"><span class="k">공격</span><span class="e">Offense</span><span class="j">攻撃開始</span></span></td></tr>
-        <tr><td>11</td><td class="pn"><img class="pi" src="plan-06.png" width="36" height="36" alt=""><span class="k">선제 타격</span><span class="e">Preemptive Strike</span><span class="j">先制攻撃</span></td><td><span class="k">5분, 중립 건물·연맹센터 공격 3회: 상성 효과 +20% (40%), 상성 우위·전투력 차 30% 미만 부대와 우선 전투</span><span class="e">5 min, 3 attacks on neutral buildings / Alliance Centers: counter effect +20% (40%), targets squads you counter within 30% power</span><span class="j">5分間、中立施設・連盟センターへの最初の3回：相性ボーナス+20%（40%）、相性有利で戦力差30%未満の部隊を優先攻撃</span></td></tr>
-        <tr><td>12</td><td class="pn"><img class="pi" src="plan-13.png" width="36" height="36" alt=""><span class="k">표적 폭발</span><span class="e">Targeted Blast</span><span class="j">精密爆破</span></td><td><span class="k">5분, 기지·연맹센터 공격 한 번 출정에 5부대 연속 격파 시 내구도 +1,000 (2,000). 최대 3회, 집결 제외</span><span class="e">5 min, 5 squads beaten in one march vs a base / Alliance Center → +1,000 (2,000) durability damage. Max 3, not in rallies</span><span class="j">5分間、基地・連盟センター攻撃で5部隊連続撃破すると耐久値を追加で1,000（2,000）削る。最大3回、集結は対象外</span></td></tr>
-        <tr><td>13</td><td class="pn"><img class="pi" src="plan-07.png" width="36" height="36" alt=""><span class="k">정밀 타격</span><span class="e">Precision Strike</span><span class="j">精密攻撃</span></td><td><span class="k">10분, 다음 5회 공격에서 아군보다 약하고 차이 30% 이내 부대와 우선 전투</span><span class="e">10 min, next 5 attacks target squads up to 30% weaker first</span><span class="j">10分間、最初の5回の攻撃で戦力が自部隊より低く差が30%以内の部隊を優先攻撃</span></td></tr>
-        <tr><td>14</td><td class="pn"><img class="pi" src="plan-10.png" width="36" height="36" alt=""><span class="k">공성의 대가</span><span class="e">Siege Specialist</span><span class="j">攻城特化</span></td><td><span class="k">5분, 내구도 피해 +500 (1,000), 연소 중인 기지 첫 3회 공격 사기 +5% (10%), 남은 내구도 4,000 미만이면 강제 이동</span><span class="e">5 min, +500 (1,000) durability damage, +5% (10%) Morale on first 3 hits on burning bases, bases under 4,000 durability are blasted away</span><span class="j">5分間、削る耐久値+500（1,000）、炎上中の敵基地への最初の3回は士気+5%（10%）、残り耐久値4,000未満ならランダム移設</span></td></tr>
-        <tr><td>18</td><td class="pn"><img class="pi" src="plan-11.png" width="36" height="36" alt=""><span class="k">집결 나팔</span><span class="e">Bugle Call</span><span class="j">突撃の号令</span></td><td><span class="k">5분, 5부대 연속 격파 시 같은 건물 공격 중인 연맹원 사기 +1% (2%)</span><span class="e">5 min, 5 squads beaten in a row → +1% (2%) Morale for allies attacking that building</span><span class="j">5分間、5部隊連続撃破で同じ目標を攻撃中の盟友全員の士気+1%（2%）</span></td></tr>
-        <tr><td>20</td><td class="pn"><img class="pi" src="plan-23.png" width="36" height="36" alt=""><span class="k">수호자 군단</span><span class="e">Guardian Army</span><span class="j">守護者軍団</span></td><td><span class="k">5분, 건물 공격 중 전사한 부대가 수호자 군단(유닛 50%, 내구도 피해 10%, 최대 5부대)으로 모여 30초 뒤 자동 집결 공격</span><span class="e">5 min, fallen squads form a Guardian Army (50% units, 10% durability damage, up to 5 squads) that auto-rallies after 30 s</span><span class="j">5分間、施設攻撃で敗れた部隊が守護者軍団（兵士50%、耐久ダメージ10%、最大5部隊）になり、30秒後に集結攻撃</span></td></tr>
+        <tr><td>11</td><td class="pn"><img class="pi" src="img/plans/06.png" width="36" height="36" alt=""><span class="k">선제 타격</span><span class="e">Preemptive Strike</span><span class="j">先制攻撃</span></td><td><span class="k">5분, 중립 건물·연맹센터 공격 3회: 상성 효과 +20% (40%), 상성 우위·전투력 차 30% 미만 부대와 우선 전투</span><span class="e">5 min, 3 attacks on neutral buildings / Alliance Centers: counter effect +20% (40%), targets squads you counter within 30% power</span><span class="j">5分間、中立施設・連盟センターへの最初の3回：相性ボーナス+20%（40%）、相性有利で戦力差30%未満の部隊を優先攻撃</span></td></tr>
+        <tr><td>12</td><td class="pn"><img class="pi" src="img/plans/13.png" width="36" height="36" alt=""><span class="k">표적 폭발</span><span class="e">Targeted Blast</span><span class="j">精密爆破</span></td><td><span class="k">5분, 기지·연맹센터 공격 한 번 출정에 5부대 연속 격파 시 내구도 +1,000 (2,000). 최대 3회, 집결 제외</span><span class="e">5 min, 5 squads beaten in one march vs a base / Alliance Center → +1,000 (2,000) durability damage. Max 3, not in rallies</span><span class="j">5分間、基地・連盟センター攻撃で5部隊連続撃破すると耐久値を追加で1,000（2,000）削る。最大3回、集結は対象外</span></td></tr>
+        <tr><td>13</td><td class="pn"><img class="pi" src="img/plans/07.png" width="36" height="36" alt=""><span class="k">정밀 타격</span><span class="e">Precision Strike</span><span class="j">精密攻撃</span></td><td><span class="k">10분, 다음 5회 공격에서 아군보다 약하고 차이 30% 이내 부대와 우선 전투</span><span class="e">10 min, next 5 attacks target squads up to 30% weaker first</span><span class="j">10分間、最初の5回の攻撃で戦力が自部隊より低く差が30%以内の部隊を優先攻撃</span></td></tr>
+        <tr><td>14</td><td class="pn"><img class="pi" src="img/plans/10.png" width="36" height="36" alt=""><span class="k">공성의 대가</span><span class="e">Siege Specialist</span><span class="j">攻城特化</span></td><td><span class="k">5분, 내구도 피해 +500 (1,000), 연소 중인 기지 첫 3회 공격 사기 +5% (10%), 남은 내구도 4,000 미만이면 강제 이동</span><span class="e">5 min, +500 (1,000) durability damage, +5% (10%) Morale on first 3 hits on burning bases, bases under 4,000 durability are blasted away</span><span class="j">5分間、削る耐久値+500（1,000）、炎上中の敵基地への最初の3回は士気+5%（10%）、残り耐久値4,000未満ならランダム移設</span></td></tr>
+        <tr><td>18</td><td class="pn"><img class="pi" src="img/plans/11.png" width="36" height="36" alt=""><span class="k">집결 나팔</span><span class="e">Bugle Call</span><span class="j">突撃の号令</span></td><td><span class="k">5분, 5부대 연속 격파 시 같은 건물 공격 중인 연맹원 사기 +1% (2%)</span><span class="e">5 min, 5 squads beaten in a row → +1% (2%) Morale for allies attacking that building</span><span class="j">5分間、5部隊連続撃破で同じ目標を攻撃中の盟友全員の士気+1%（2%）</span></td></tr>
+        <tr><td>20</td><td class="pn"><img class="pi" src="img/plans/23.png" width="36" height="36" alt=""><span class="k">수호자 군단</span><span class="e">Guardian Army</span><span class="j">守護者軍団</span></td><td><span class="k">5분, 건물 공격 중 전사한 부대가 수호자 군단(유닛 50%, 내구도 피해 10%, 최대 5부대)으로 모여 30초 뒤 자동 집결 공격</span><span class="e">5 min, fallen squads form a Guardian Army (50% units, 10% durability damage, up to 5 squads) that auto-rallies after 30 s</span><span class="j">5分間、施設攻撃で敗れた部隊が守護者軍団（兵士50%、耐久ダメージ10%、最大5部隊）になり、30秒後に集結攻撃</span></td></tr>
         <tr><td colspan="3"><span class="pill sup"><span class="k">지원</span><span class="e">Support</span><span class="j">支援役</span></span></td></tr>
-        <tr><td>6</td><td class="pn"><img class="pi" src="plan-19.png" width="36" height="36" alt=""><span class="k">방어 반격</span><span class="e">Defense Counterstrike</span><span class="j">防御反撃</span></td><td><span class="k">3분, 본인 기지 방어 부대 사기 +15% (30%). 연맹원 지원 부대 제외</span><span class="e">3 min, +15% (30%) Morale for your own base defenders (not reinforcements)</span><span class="j">3分間、基地防衛部隊の士気+15%（30%）。盟友の駐留部隊は対象外</span></td></tr>
+        <tr><td>6</td><td class="pn"><img class="pi" src="img/plans/19.png" width="36" height="36" alt=""><span class="k">방어 반격</span><span class="e">Defense Counterstrike</span><span class="j">防御反撃</span></td><td><span class="k">3분, 본인 기지 방어 부대 사기 +15% (30%). 연맹원 지원 부대 제외</span><span class="e">3 min, +15% (30%) Morale for your own base defenders (not reinforcements)</span><span class="j">3分間、基地防衛部隊の士気+15%（30%）。盟友の駐留部隊は対象外</span></td></tr>
         <tr><td>6</td><td>Garrisoned Troops <span class="tag"><span class="k">공식 한글명 미확인</span><span class="e">not in official list</span><span class="j">公式日本語名未確認</span></span></td><td><span class="k">주둔 중 다음 3전투에서 5분간 사기 +20%</span><span class="e">While garrisoned, +20% Morale for the next 3 battles (5 min)</span><span class="j">駐留中、次の3戦闘で5分間士気+20%</span></td></tr>
-        <tr><td>11</td><td class="pn"><img class="pi" src="plan-08.png" width="36" height="36" alt=""><span class="k">전투 응급 처치</span><span class="e">Combat First Aid</span><span class="j">戦地救急</span></td><td><span class="k">10분, 처음 5회 플레이어 간 전투 전사율 -10% (20%)</span><span class="e">10 min, first 5 PvP battles: Death Rate -10% (20%)</span><span class="j">10分間、最初の5回のPVP戦闘で戦死率-10%（20%）</span></td></tr>
-        <tr><td>12</td><td class="pn"><img class="pi" src="plan-29.png" width="36" height="36" alt=""><span class="k">참호전</span><span class="e">Trench Warfare</span><span class="j">持久戦</span></td><td><span class="k">10분, 중립 건물·연맹센터 수비 3승 시 경상·중상·전사 유닛 30% (60%) 즉시 부활</span><span class="e">10 min, win 3 defenses → 30% (60%) of lost units revive instantly</span><span class="j">10分間、中立施設・連盟センターの防衛戦で最初の3勝時、軽傷・重傷・戦死兵士の30%（60%）が即時全快</span></td></tr>
-        <tr><td>13</td><td class="pn"><img class="pi" src="plan-18.png" width="36" height="36" alt=""><span class="k">철거의 달인</span><span class="e">Demolition Expert</span><span class="j">解体専門家</span></td><td><span class="k">10분, 폐허 철거 시 내구도 +1,000 (2,000), 성공 시 본인과 이동한 연맹원 영웅 공격력 +0.5% (2.5%)</span><span class="e">10 min, +1,000 (2,000) damage on Ruins; on success +0.5% (2.5%) Hero Attack for you and allies who teleported in</span><span class="j">10分間、廃墟解体ごとに耐久値を追加で1,000（2,000）削り、解体後5分間は自身と移設した盟友の英雄攻撃力+0.5%（2.5%）</span></td></tr>
-        <tr><td>14</td><td class="pn"><img class="pi" src="plan-05.png" width="36" height="36" alt=""><span class="k">포로 수용소</span><span class="e">Prisoner Camp</span><span class="j">捕虜勧誘</span></td><td><span class="k">5분, 다음 3회 공격에서 전사한 적 유닛 30% (60%)를 포로로 전환해 주변 아군 5명과 나눔. Lv9 이상·수호자만, 하루 최대 1,000 (2,000)</span><span class="e">5 min, next 3 attacks turn 30% (60%) of killed Lv9+ units and Guardians into prisoners shared with 5 nearby allies, max 1,000 (2,000)/day</span><span class="j">5分間、最初の3回の攻撃で撃破した敵兵士の30%（60%）を捕虜に変換し、周囲の味方5名にも提供。Lv9以上と守護者のみ、1日最大1,000（2,000）体</span></td></tr>
-        <tr><td>16</td><td class="pn"><img class="pi" src="plan-09.png" width="36" height="36" alt=""><span class="k">연합 방어</span><span class="e">United Bastion</span><span class="j">鉄壁の連携</span></td><td><span class="k">3분, 내 기지에 주둔한 연맹원 부대(최대 5)마다 초당 내구도 +10 (20)</span><span class="e">3 min, each allied squad garrisoned in your base (max 5) restores 10 (20) durability/s</span><span class="j">3分間、自分の基地に駐留する盟友部隊1つにつき毎秒耐久値+10（20）、最大5部隊</span></td></tr>
-        <tr><td>17</td><td class="pn"><img class="pi" src="plan-02.png" width="36" height="36" alt=""><span class="k">모래벌레 폭탄</span><span class="e">Sandworm Bomb</span><span class="j">砂虫ボム</span></td><td><span class="k">6칸 이내 아군 기지(자기 포함)에 설치, 3분 안에 제거 안 되면 반경 3칸 적 기지마다 내구도 1,000 (2,000). 기지 이동 시 제거, 10분 내 피격 기지 면역</span><span class="e">Plant on an ally base within 6 tiles (or your own); if not removed in 3 min, 1,000 (2,000) damage to each enemy base within 3 tiles. Removed on teleport; bases hit in the last 10 min are immune</span><span class="j">半径6マス以内の盟友の基地（自分を含む）に設置。3分以内に撤去されなければ爆発し、半径3マス以内の敵基地の耐久値をそれぞれ1,000（2,000）削る。移設で撤去、10分以内に被弾した基地は対象外</span></td></tr>
-        <tr><td>19</td><td class="pn"><img class="pi" src="plan-04.png" width="36" height="36" alt=""><span class="k">위치 변경</span><span class="e">Transposition</span><span class="j">位置交換</span></td><td><span class="k">연맹원과 기지 위치 교환 (120초 안에 수락)</span><span class="e">Swap base positions with a member (accept within 120 s)</span><span class="j">盟友1人と基地の位置を入れ替え（120秒以内に承認）</span></td></tr>
-        <tr><td>19</td><td class="pn"><img class="pi" src="plan-12.png" width="36" height="36" alt=""><span class="k">긴급 복구</span><span class="e">Emergency Recovery</span><span class="j">緊急回復</span></td><td><span class="k">병원 부상 유닛 3,000 (6,000)명 즉시 회복</span><span class="e">Heal 3,000 (6,000) wounded instantly</span><span class="j">入院中の重傷兵士3,000（6,000）体を即時全快</span></td></tr>
+        <tr><td>11</td><td class="pn"><img class="pi" src="img/plans/08.png" width="36" height="36" alt=""><span class="k">전투 응급 처치</span><span class="e">Combat First Aid</span><span class="j">戦地救急</span></td><td><span class="k">10분, 처음 5회 플레이어 간 전투 전사율 -10% (20%)</span><span class="e">10 min, first 5 PvP battles: Death Rate -10% (20%)</span><span class="j">10分間、最初の5回のPVP戦闘で戦死率-10%（20%）</span></td></tr>
+        <tr><td>12</td><td class="pn"><img class="pi" src="img/plans/29.png" width="36" height="36" alt=""><span class="k">참호전</span><span class="e">Trench Warfare</span><span class="j">持久戦</span></td><td><span class="k">10분, 중립 건물·연맹센터 수비 3승 시 경상·중상·전사 유닛 30% (60%) 즉시 부활</span><span class="e">10 min, win 3 defenses → 30% (60%) of lost units revive instantly</span><span class="j">10分間、中立施設・連盟センターの防衛戦で最初の3勝時、軽傷・重傷・戦死兵士の30%（60%）が即時全快</span></td></tr>
+        <tr><td>13</td><td class="pn"><img class="pi" src="img/plans/18.png" width="36" height="36" alt=""><span class="k">철거의 달인</span><span class="e">Demolition Expert</span><span class="j">解体専門家</span></td><td><span class="k">10분, 폐허 철거 시 내구도 +1,000 (2,000), 성공 시 본인과 이동한 연맹원 영웅 공격력 +0.5% (2.5%)</span><span class="e">10 min, +1,000 (2,000) damage on Ruins; on success +0.5% (2.5%) Hero Attack for you and allies who teleported in</span><span class="j">10分間、廃墟解体ごとに耐久値を追加で1,000（2,000）削り、解体後5分間は自身と移設した盟友の英雄攻撃力+0.5%（2.5%）</span></td></tr>
+        <tr><td>14</td><td class="pn"><img class="pi" src="img/plans/05.png" width="36" height="36" alt=""><span class="k">포로 수용소</span><span class="e">Prisoner Camp</span><span class="j">捕虜勧誘</span></td><td><span class="k">5분, 다음 3회 공격에서 전사한 적 유닛 30% (60%)를 포로로 전환해 주변 아군 5명과 나눔. Lv9 이상·수호자만, 하루 최대 1,000 (2,000)</span><span class="e">5 min, next 3 attacks turn 30% (60%) of killed Lv9+ units and Guardians into prisoners shared with 5 nearby allies, max 1,000 (2,000)/day</span><span class="j">5分間、最初の3回の攻撃で撃破した敵兵士の30%（60%）を捕虜に変換し、周囲の味方5名にも提供。Lv9以上と守護者のみ、1日最大1,000（2,000）体</span></td></tr>
+        <tr><td>16</td><td class="pn"><img class="pi" src="img/plans/09.png" width="36" height="36" alt=""><span class="k">연합 방어</span><span class="e">United Bastion</span><span class="j">鉄壁の連携</span></td><td><span class="k">3분, 내 기지에 주둔한 연맹원 부대(최대 5)마다 초당 내구도 +10 (20)</span><span class="e">3 min, each allied squad garrisoned in your base (max 5) restores 10 (20) durability/s</span><span class="j">3分間、自分の基地に駐留する盟友部隊1つにつき毎秒耐久値+10（20）、最大5部隊</span></td></tr>
+        <tr><td>17</td><td class="pn"><img class="pi" src="img/plans/02.png" width="36" height="36" alt=""><span class="k">모래벌레 폭탄</span><span class="e">Sandworm Bomb</span><span class="j">砂虫ボム</span></td><td><span class="k">6칸 이내 아군 기지(자기 포함)에 설치, 3분 안에 제거 안 되면 반경 3칸 적 기지마다 내구도 1,000 (2,000). 기지 이동 시 제거, 10분 내 피격 기지 면역</span><span class="e">Plant on an ally base within 6 tiles (or your own); if not removed in 3 min, 1,000 (2,000) damage to each enemy base within 3 tiles. Removed on teleport; bases hit in the last 10 min are immune</span><span class="j">半径6マス以内の盟友の基地（自分を含む）に設置。3分以内に撤去されなければ爆発し、半径3マス以内の敵基地の耐久値をそれぞれ1,000（2,000）削る。移設で撤去、10分以内に被弾した基地は対象外</span></td></tr>
+        <tr><td>19</td><td class="pn"><img class="pi" src="img/plans/04.png" width="36" height="36" alt=""><span class="k">위치 변경</span><span class="e">Transposition</span><span class="j">位置交換</span></td><td><span class="k">연맹원과 기지 위치 교환 (120초 안에 수락)</span><span class="e">Swap base positions with a member (accept within 120 s)</span><span class="j">盟友1人と基地の位置を入れ替え（120秒以内に承認）</span></td></tr>
+        <tr><td>19</td><td class="pn"><img class="pi" src="img/plans/12.png" width="36" height="36" alt=""><span class="k">긴급 복구</span><span class="e">Emergency Recovery</span><span class="j">緊急回復</span></td><td><span class="k">병원 부상 유닛 3,000 (6,000)명 즉시 회복</span><span class="e">Heal 3,000 (6,000) wounded instantly</span><span class="j">入院中の重傷兵士3,000（6,000）体を即時全快</span></td></tr>
         <tr><td>—</td><td><span class="k">긴급 요청</span><span class="e">Call for Help</span><span class="j">Call for Help <span class="tag">公式日本語名未確認</span></span></td><td><span class="k">다른 플레이어가 내 기지에 주둔하면 내구도 지속 회복 <span class="tag">해금 Lv 미확인</span></span><span class="e">Allies garrisoning your base restore its durability <span class="tag">unlock Lv unconfirmed</span></span><span class="j">他の指揮官が自分の基地に駐留すると耐久値が継続回復 <span class="tag">解放Lv未確認</span></span></td></tr>
         <tr><td colspan="3"><span class="pill dev"><span class="k">발전</span><span class="e">Development</span><span class="j">開発</span></span></td></tr>
-        <tr><td>1</td><td class="pn"><img class="pi" src="plan-03.png" width="36" height="36" alt=""><span class="k">시즌 자원 공급</span><span class="e">Season Resource Supply</span><span class="j">シーズン資源補給</span></td><td><span class="k">미스릴 30,000 (60,000)</span><span class="e">Mithril 30,000 (60,000)</span><span class="j">ミスリル×30,000（60,000）</span></td></tr>
-        <tr><td>1</td><td class="pn"><img class="pi" src="plan-20.png" width="36" height="36" alt=""><span class="k">성수 보급</span><span class="e">Sacred Water Supply</span><span class="j">聖水補給</span></td><td><span class="k">60분, 사막 미라 전투 승리마다 성수 +6,000 (12,000), 5회</span><span class="e">60 min, +6,000 (12,000) Sacred Water per Mummy win, 5 wins</span><span class="j">60分間、砂漠のミイラに勝利するたび聖水+6,000（12,000）、最初の5回</span></td></tr>
-        <tr><td>1</td><td class="pn"><img class="pi" src="plan-21.png" width="36" height="36" alt=""><span class="k">내성 일시 증가</span><span class="e">Temporary Resistance Boost</span><span class="j">一時耐性強化</span></td><td><span class="k">60분, 모든 편대 임시 저항력 +250</span><span class="e">60 min, +250 temporary Resistance for all squads</span><span class="j">60分間、すべての自部隊の耐性+250</span></td></tr>
-        <tr><td>1</td><td class="pn"><img class="pi" src="plan-27.png" width="36" height="36" alt=""><span class="k">수호자 보급</span><span class="e">Protector Supplies</span><span class="j">守護者補給</span></td><td><span class="k">수호자 나팔 50 (100)</span><span class="e">Protector Horns 50 (100)</span><span class="j">守護者の角笛×50（100）</span></td></tr>
-        <tr><td>3</td><td class="pn"><img class="pi" src="plan-01.png" width="36" height="36" alt=""><span class="k">현상금 부대</span><span class="e">Bounty Squad</span><span class="j">賞金稼ぎ隊</span></td><td><span class="k">60분, 직접 연 종말의 정예병 집결 승리 시 참여자 전원 다이아 +200 (400), 1인 하루 5회</span><span class="e">60 min, win your Doom Elite rally → +200 (400) Diamonds per participant, 5/day each</span><span class="j">60分間、終末精鋭への集結に勝利すると参加者全員にダイヤ+200（400）、1人1日5回まで</span></td></tr>
-        <tr><td>7</td><td class="pn"><img class="pi" src="plan-14.png" width="36" height="36" alt=""><span class="k">도시 무역 보급</span><span class="e">Intercity Trade Supplies</span><span class="j">基地間貿易補給</span></td><td><span class="k">화물차 횟수 +1 (2), 무역 계약서 5 (10)</span><span class="e">+1 (2) truck, 5 (10) Trade Contracts</span><span class="j">輸送車の発車回数+1（2）、貿易契約5（10）枚</span></td></tr>
-        <tr><td>7</td><td class="pn"><img class="pi" src="plan-24.png" width="36" height="36" alt=""><span class="k">훈련 가속 보급</span><span class="e">Training Speed-up Supplies</span><span class="j">訓練加速補給</span></td><td><span class="k">훈련 가속 1시간 20 (40)</span><span class="e">20 (40) × 1h Training speedups</span><span class="j">1時間訓練加速×20（40）</span></td></tr>
-        <tr><td>8</td><td class="pn"><img class="pi" src="plan-15.png" width="36" height="36" alt=""><span class="k">레이더 보급</span><span class="e">Radar Supplies</span><span class="j">レーダー補給</span></td><td><span class="k">레이더 임무 +10 (20)</span><span class="e">+10 (20) Radar Tasks</span><span class="j">レーダークエスト+10（20）件</span></td></tr>
-        <tr><td>9</td><td class="pn"><img class="pi" src="plan-25.png" width="36" height="36" alt=""><span class="k">건설 / 테크 가속 보급</span><span class="e">Building / Research Speed-up Supplies</span><span class="j">建造加速補給 / 研究加速補給</span></td><td><span class="k">건설 또는 연구 가속 1시간 20 (40)</span><span class="e">20 (40) × 1h Construction or Research speedups</span><span class="j">1時間建設加速または研究加速×20（40）</span></td></tr>
-        <tr><td>10</td><td class="pn"><img class="pi" src="plan-28.png" width="36" height="36" alt=""><span class="k">군비 경쟁 점수 보급</span><span class="e">Arms Race Point Supplies</span><span class="j">軍拡競争ポイント補給</span></td><td><span class="k">현재 군비 경쟁 단계 +30,000 (60,000), 초과분 이월 X</span><span class="e">+30,000 (60,000) in the current Arms Race stage, no carry-over</span><span class="j">進行中の軍拡競争+30,000（60,000）pt、上限超過分は持ち越し不可</span></td></tr>
-        <tr><td>14</td><td class="pn"><img class="pi" src="plan-16.png" width="36" height="36" alt=""><span class="k">은밀한 임무 보급</span><span class="e">Secret Task Supplies</span><span class="j">極秘任務補給</span></td><td><span class="k">은밀한 기동대 임무 +2 (4), 비밀 발령 4 (8)</span><span class="e">+2 (4) Secret Mobile Squad tasks, 4 (8) Secret Orders</span><span class="j">極秘任務の回数+2（4）、秘密指令4（8）個</span></td></tr>
-        <tr><td>16</td><td class="pn"><img class="pi" src="plan-17.png" width="36" height="36" alt=""><span class="k">황금 모래벌레 보상</span><span class="e">Golden Sandworm's Bounty</span><span class="j">黄金砂虫の贈り物</span></td><td><span class="k">레이더 보상 10회 후 소환: 85% 작은(솔로, 다이아 400/800), 15% 큰(집결, 보물상자 10회 × 400/800, 1인 하루 5회)</span><span class="e">After 10 Radar rewards: 85% Small (solo, 400/800 Diamonds), 15% Large (rally, chest 10× 400/800, 5/day each)</span><span class="j">レーダークエスト報酬10回受取後：85%小型砂虫（個人、ダイヤ400/800）、15%大型砂虫（集結、宝箱10回×400/800、1人1日5回）</span></td></tr>
-        <tr><td>18</td><td class="pn"><img class="pi" src="plan-22.png" width="36" height="36" alt=""><span class="k">일시 수호자 강화</span><span class="e">Temporary Protector Boost</span><span class="j">一時守護者強化</span></td><td><span class="k">5분, 다음 3번 수호자 부대 사기 +5% (10%)</span><span class="e">5 min, next 3 Protector squad uses +5% (10%) Morale</span><span class="j">5分間、最初の3回の守護者部隊の士気+5%（10%）</span></td></tr>
+        <tr><td>1</td><td class="pn"><img class="pi" src="img/plans/03.png" width="36" height="36" alt=""><span class="k">시즌 자원 공급</span><span class="e">Season Resource Supply</span><span class="j">シーズン資源補給</span></td><td><span class="k">미스릴 30,000 (60,000)</span><span class="e">Mithril 30,000 (60,000)</span><span class="j">ミスリル×30,000（60,000）</span></td></tr>
+        <tr><td>1</td><td class="pn"><img class="pi" src="img/plans/20.png" width="36" height="36" alt=""><span class="k">성수 보급</span><span class="e">Sacred Water Supply</span><span class="j">聖水補給</span></td><td><span class="k">60분, 사막 미라 전투 승리마다 성수 +6,000 (12,000), 5회</span><span class="e">60 min, +6,000 (12,000) Sacred Water per Mummy win, 5 wins</span><span class="j">60分間、砂漠のミイラに勝利するたび聖水+6,000（12,000）、最初の5回</span></td></tr>
+        <tr><td>1</td><td class="pn"><img class="pi" src="img/plans/21.png" width="36" height="36" alt=""><span class="k">내성 일시 증가</span><span class="e">Temporary Resistance Boost</span><span class="j">一時耐性強化</span></td><td><span class="k">60분, 모든 편대 임시 저항력 +250</span><span class="e">60 min, +250 temporary Resistance for all squads</span><span class="j">60分間、すべての自部隊の耐性+250</span></td></tr>
+        <tr><td>1</td><td class="pn"><img class="pi" src="img/plans/27.png" width="36" height="36" alt=""><span class="k">수호자 보급</span><span class="e">Protector Supplies</span><span class="j">守護者補給</span></td><td><span class="k">수호자 나팔 50 (100)</span><span class="e">Protector Horns 50 (100)</span><span class="j">守護者の角笛×50（100）</span></td></tr>
+        <tr><td>3</td><td class="pn"><img class="pi" src="img/plans/01.png" width="36" height="36" alt=""><span class="k">현상금 부대</span><span class="e">Bounty Squad</span><span class="j">賞金稼ぎ隊</span></td><td><span class="k">60분, 직접 연 종말의 정예병 집결 승리 시 참여자 전원 다이아 +200 (400), 1인 하루 5회</span><span class="e">60 min, win your Doom Elite rally → +200 (400) Diamonds per participant, 5/day each</span><span class="j">60分間、終末精鋭への集結に勝利すると参加者全員にダイヤ+200（400）、1人1日5回まで</span></td></tr>
+        <tr><td>7</td><td class="pn"><img class="pi" src="img/plans/14.png" width="36" height="36" alt=""><span class="k">도시 무역 보급</span><span class="e">Intercity Trade Supplies</span><span class="j">基地間貿易補給</span></td><td><span class="k">화물차 횟수 +1 (2), 무역 계약서 5 (10)</span><span class="e">+1 (2) truck, 5 (10) Trade Contracts</span><span class="j">輸送車の発車回数+1（2）、貿易契約5（10）枚</span></td></tr>
+        <tr><td>7</td><td class="pn"><img class="pi" src="img/plans/24.png" width="36" height="36" alt=""><span class="k">훈련 가속 보급</span><span class="e">Training Speed-up Supplies</span><span class="j">訓練加速補給</span></td><td><span class="k">훈련 가속 1시간 20 (40)</span><span class="e">20 (40) × 1h Training speedups</span><span class="j">1時間訓練加速×20（40）</span></td></tr>
+        <tr><td>8</td><td class="pn"><img class="pi" src="img/plans/15.png" width="36" height="36" alt=""><span class="k">레이더 보급</span><span class="e">Radar Supplies</span><span class="j">レーダー補給</span></td><td><span class="k">레이더 임무 +10 (20)</span><span class="e">+10 (20) Radar Tasks</span><span class="j">レーダークエスト+10（20）件</span></td></tr>
+        <tr><td>9</td><td class="pn"><img class="pi" src="img/plans/25.png" width="36" height="36" alt=""><span class="k">건설 / 테크 가속 보급</span><span class="e">Building / Research Speed-up Supplies</span><span class="j">建造加速補給 / 研究加速補給</span></td><td><span class="k">건설 또는 연구 가속 1시간 20 (40)</span><span class="e">20 (40) × 1h Construction or Research speedups</span><span class="j">1時間建設加速または研究加速×20（40）</span></td></tr>
+        <tr><td>10</td><td class="pn"><img class="pi" src="img/plans/28.png" width="36" height="36" alt=""><span class="k">군비 경쟁 점수 보급</span><span class="e">Arms Race Point Supplies</span><span class="j">軍拡競争ポイント補給</span></td><td><span class="k">현재 군비 경쟁 단계 +30,000 (60,000), 초과분 이월 X</span><span class="e">+30,000 (60,000) in the current Arms Race stage, no carry-over</span><span class="j">進行中の軍拡競争+30,000（60,000）pt、上限超過分は持ち越し不可</span></td></tr>
+        <tr><td>14</td><td class="pn"><img class="pi" src="img/plans/16.png" width="36" height="36" alt=""><span class="k">은밀한 임무 보급</span><span class="e">Secret Task Supplies</span><span class="j">極秘任務補給</span></td><td><span class="k">은밀한 기동대 임무 +2 (4), 비밀 발령 4 (8)</span><span class="e">+2 (4) Secret Mobile Squad tasks, 4 (8) Secret Orders</span><span class="j">極秘任務の回数+2（4）、秘密指令4（8）個</span></td></tr>
+        <tr><td>16</td><td class="pn"><img class="pi" src="img/plans/17.png" width="36" height="36" alt=""><span class="k">황금 모래벌레 보상</span><span class="e">Golden Sandworm's Bounty</span><span class="j">黄金砂虫の贈り物</span></td><td><span class="k">레이더 보상 10회 후 소환: 85% 작은(솔로, 다이아 400/800), 15% 큰(집결, 보물상자 10회 × 400/800, 1인 하루 5회)</span><span class="e">After 10 Radar rewards: 85% Small (solo, 400/800 Diamonds), 15% Large (rally, chest 10× 400/800, 5/day each)</span><span class="j">レーダークエスト報酬10回受取後：85%小型砂虫（個人、ダイヤ400/800）、15%大型砂虫（集結、宝箱10回×400/800、1人1日5回）</span></td></tr>
+        <tr><td>18</td><td class="pn"><img class="pi" src="img/plans/22.png" width="36" height="36" alt=""><span class="k">일시 수호자 강화</span><span class="e">Temporary Protector Boost</span><span class="j">一時守護者強化</span></td><td><span class="k">5분, 다음 3번 수호자 부대 사기 +5% (10%)</span><span class="e">5 min, next 3 Protector squad uses +5% (10%) Morale</span><span class="j">5分間、最初の3回の守護者部隊の士気+5%（10%）</span></td></tr>
       </tbody>
     </table></div>
     <h4><span class="k">역할별 추천</span><span class="e">Best plans by role</span><span class="j">役割別のおすすめ</span></h4>
@@ -1259,15 +1259,15 @@ footer.src li { break-inside: avoid; }
     <div class="guides">
       <figure>
         <figcaption><a href="https://wiki.lastwar.com/ko/show/640" target="_blank" rel="noopener" class="k">공격 상황</a><a href="https://wiki.lastwar.com/en/show/640" target="_blank" rel="noopener" class="e">Attack</a><a href="https://wiki.lastwar.com/ja/show/640" target="_blank" rel="noopener" class="j">攻撃時の状況</a></figcaption>
-        <div class="scroll"><img class="k" src="plans-attack-ko.jpg" width="800" height="5841" alt="공식 전투 계획 공격 상황 활용 가이드" loading="lazy"><img class="e" src="plans-attack-en.jpg" width="800" height="6697" alt="Official Combat Plans guide: attack" loading="lazy"><img class="j" src="plans-attack-ja.jpg" width="800" height="5954" alt="公式 作戦計画ガイド：攻撃時の状況" loading="lazy"></div>
+        <div class="scroll"><img class="k" src="img/plans-attack-ko.jpg" width="800" height="5841" alt="공식 전투 계획 공격 상황 활용 가이드" loading="lazy"><img class="e" src="img/plans-attack-en.jpg" width="800" height="6697" alt="Official Combat Plans guide: attack" loading="lazy"><img class="j" src="img/plans-attack-ja.jpg" width="800" height="5954" alt="公式 作戦計画ガイド：攻撃時の状況" loading="lazy"></div>
       </figure>
       <figure>
         <figcaption><a href="https://wiki.lastwar.com/ko/show/640" target="_blank" rel="noopener" class="k">방어 상황</a><a href="https://wiki.lastwar.com/en/show/640" target="_blank" rel="noopener" class="e">Defense</a><a href="https://wiki.lastwar.com/ja/show/640" target="_blank" rel="noopener" class="j">防衛時の状況</a></figcaption>
-        <div class="scroll"><img class="k" src="plans-defense-ko.jpg" width="800" height="3833" alt="공식 전투 계획 방어 상황 활용 가이드" loading="lazy"><img class="e" src="plans-defense-en.jpg" width="800" height="4377" alt="Official Combat Plans guide: defense" loading="lazy"><img class="j" src="plans-defense-ja.jpg" width="800" height="3945" alt="公式 作戦計画ガイド：防衛時の状況" loading="lazy"></div>
+        <div class="scroll"><img class="k" src="img/plans-defense-ko.jpg" width="800" height="3833" alt="공식 전투 계획 방어 상황 활용 가이드" loading="lazy"><img class="e" src="img/plans-defense-en.jpg" width="800" height="4377" alt="Official Combat Plans guide: defense" loading="lazy"><img class="j" src="img/plans-defense-ja.jpg" width="800" height="3945" alt="公式 作戦計画ガイド：防衛時の状況" loading="lazy"></div>
       </figure>
       <figure>
         <figcaption><a href="https://wiki.lastwar.com/ko/show/640" target="_blank" rel="noopener" class="k">지원 역할</a><a href="https://wiki.lastwar.com/en/show/640" target="_blank" rel="noopener" class="e">Support</a><a href="https://wiki.lastwar.com/ja/show/640" target="_blank" rel="noopener" class="j">支援の役割</a></figcaption>
-        <div class="scroll"><img class="k" src="plans-support-ko.jpg" width="800" height="6524" alt="공식 전투 계획 지원 역할 활용 가이드" loading="lazy"><img class="e" src="plans-support-en.jpg" width="800" height="7344" alt="Official Combat Plans guide: support" loading="lazy"><img class="j" src="plans-support-ja.jpg" width="800" height="6674" alt="公式 作戦計画ガイド：支援の役割" loading="lazy"></div>
+        <div class="scroll"><img class="k" src="img/plans-support-ko.jpg" width="800" height="6524" alt="공식 전투 계획 지원 역할 활용 가이드" loading="lazy"><img class="e" src="img/plans-support-en.jpg" width="800" height="7344" alt="Official Combat Plans guide: support" loading="lazy"><img class="j" src="img/plans-support-ja.jpg" width="800" height="6674" alt="公式 作戦計画ガイド：支援の役割" loading="lazy"></div>
       </figure>
     </div>
   </article>
@@ -2257,8 +2257,10 @@ footer.src li { break-inside: avoid; }
 (function () {
   var T = {
     city:   ['var(--ev-city)'], dead: ['var(--ev-dead)'], trade: ['var(--ev-trade)'], temple: ['var(--ev-temple)'],
-    gold:   ['var(--ev-gold)'], war: ['var(--ev-war)'], hero: ['var(--ev-hero)'], misc: ['var(--ev-misc)']
+    gold:   ['var(--ev-gold)'], war: ['var(--ev-war)'], hero: ['var(--ev-hero)'], misc: ['var(--ev-misc)'],
+    pre:    ['var(--lime)']
   };
+  var PRE = 14; // pre-season length in days
   // single-day events: [day, type, ko, en, ja]
   var EV = [];
   function add(day, type, ko, en, ja) { EV.push({ d: day, t: type, ko: ko, en: en, ja: ja }); }
@@ -2282,6 +2284,10 @@ footer.src li { break-inside: avoid; }
   add(18, 'hero', '세계 원정 제2기', 'Global Expedition P2', '世界遠征 第2期');
   add(32, 'hero', '세계 원정 제3기', 'Global Expedition P3', '世界遠征 第3期');
   add(15, 'hero', '영웅 승급 개방', 'Hero Promotion opens', 'Hero Promotion 開放');
+  // pre-season: the 14 days before day 1 (days -13 … 0). Only its start is dated officially.
+  add(-13, 'pre', '프리시즌 시작 · 시즌 부스트', 'Pre-Season starts · Season Boosts', 'プレシーズン開始・シーズンブースト');
+  add(-13, 'pre', '시즌 미리보기 7일 · 시작일은 게임 공지 확인', 'Season Preview, 7 days · check in-game notice for start', 'シーズンプレビュー7日間・開始日はゲーム内告知で確認');
+  add(0, 'pre', '내일 본 시즌 시작', 'Season starts tomorrow', '明日本シーズン開始');
   add(29, 'hero', '각성 별 교환 가능', 'Awakening Swap', '覚醒の星の交換');
   add(29, 'city', '녹지화 2단계', 'Build an Oasis Phase 2', '緑化 第2段階');
   [[7, 'Vanguard II'], [15, 'Warrior I'], [29, 'Elite III']].forEach(function (c) {
@@ -2289,6 +2295,7 @@ footer.src li { break-inside: avoid; }
   });
   // multi-day events shown as strips: [from, to, color, ko, en, ja]
   var RANGES = [
+    [1 - PRE, 0, 'var(--lime)', '프리시즌', 'Pre-Season', 'プレシーズン'],
     [1, 7, 'var(--ev-war)', '토벌 작전', 'Purge Action', '殲滅作戦'],
     [1, 14, 'var(--ev-gold)', '요새 쟁탈전', 'Stronghold Conquest', '拠点争奪戦'],
     [1, 14, 'var(--ev-dead)', '모래벌레의 위협', 'Sandworm Crisis', 'Sandworm Crisis'],
@@ -2296,18 +2303,23 @@ footer.src li { break-inside: avoid; }
     [4, 49, 'var(--ev-hero)', '세계 원정', 'Global Expedition', '世界遠征']
   ];
   var LEG = [
-    ['city', '도시·녹지화', 'Cities · Oasis', '都市・緑化'], ['dead', '망자의 귀환', 'Return of the Dead', '亡者の逆襲'],
+    ['pre', '프리시즌', 'Pre-Season', 'プレシーズン'], ['city', '도시·녹지화', 'Cities · Oasis', '都市・緑化'], ['dead', '망자의 귀환', 'Return of the Dead', '亡者の逆襲'],
     ['trade', '무역센터', 'Trade Post', '交易地'], ['temple', '신전', 'Temples', '神殿'], ['gold', '금가루 쟁탈전', 'Golddust', '金砂争奪戦'],
     ['war', '국회·진영 대결', 'Capitol · Faction Duel', '議事堂・陣営対決'], ['hero', '영웅·원정', 'Heroes · Expedition', '英雄・遠征'], ['misc', '기타', 'Other', 'その他']
   ];
   var LOC = { ko: 'ko-KR', en: 'en-US', ja: 'ja-JP' };
   var DOW = { ko: ['일', '월', '화', '수', '목', '금', '토'], en: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], ja: ['日', '月', '火', '水', '木', '金', '土'] };
   var WEEK = { ko: function (n) { return n + '주차'; }, en: function (n) { return 'Week ' + n; }, ja: function (n) { return '第' + n + '週'; } };
+  var PWEEK = { ko: function (n) { return '프리시즌 ' + n + '주차'; }, en: function (n) { return 'Pre-Season wk ' + n; }, ja: function (n) { return 'プレシーズン第' + n + '週'; } };
+  // pre-season days show as P1–P14, season days as D1–D56
+  function dLabel(sd) { return sd <= 0 ? 'P' + (sd + PRE) : 'D' + sd; }
+  function wkKey(sd) { return sd <= 0 ? -Math.ceil((sd + PRE) / 7) : Math.ceil(sd / 7); }
+  function wkName(k, L) { return k < 0 ? PWEEK[L](-k) : WEEK[L](k); }
   var STRIP_TXT = { ko: '진행 중', en: 'Running', ja: '開催中' };
   var NOTE = { ko: '공식 일정은 1일차가 월요일 기준입니다. 고른 날짜는 월요일이 아니라서 요일이 공식 표기(화·금, 수·토 등)와 달라질 수 있습니다.',
                en: 'The official schedule assumes day 1 is a Monday. Your date is not a Monday, so weekdays may differ from the official ones (Tue/Fri, Wed/Sat).',
                ja: '公式日程は1日目が月曜日の前提です。選んだ日付は月曜日ではないため、曜日が公式（火・金、水・土など）と異なる場合があります。' };
-  var DEFAULT = '2027-01-04';
+  var DEFAULT = '2027-02-22';
 
   var input = document.getElementById('cal-start');
   var grid = document.getElementById('cal-grid');
@@ -2332,7 +2344,7 @@ footer.src li { break-inside: avoid; }
 
   function rName(r, L) { return r[L === 'ko' ? 3 : L === 'en' ? 4 : 5]; }
   function seasonDay(date, start) { return Math.round((new Date(date.getFullYear(), date.getMonth(), date.getDate()) - start) / 86400000) + 1; }
-  function bounds(start) { var a = new Date(start.getFullYear(), start.getMonth(), 1); var e = addDays(start, 55); return [a, new Date(e.getFullYear(), e.getMonth(), 1)]; }
+  function bounds(start) { var p = addDays(start, -PRE); var a = new Date(p.getFullYear(), p.getMonth(), 1); var e = addDays(start, 55); return [a, new Date(e.getFullYear(), e.getMonth(), 1)]; }
 
   function render(dir) {
     var L = lang();
@@ -2364,13 +2376,13 @@ footer.src li { break-inside: avoid; }
       var date = addDays(first, i);
       var inMonth = date.getMonth() === view.getMonth();
       var sd = seasonDay(date, start);
-      var inSeason = sd >= 1 && sd <= 56;
+      var inSeason = sd >= 1 - PRE && sd <= 56;
       var dw = date.getDay();
       var cls = 'cal-cell' + (inMonth ? '' : ' other') + (inSeason ? ' season' : '') + (same(date, today) ? ' today' : '');
-      var cell = '<div class="' + cls + '"' + (inSeason ? ' data-k="' + sd + '"' : '') + '><div class="cal-top"><span class="cal-date' + (dw === 0 ? ' sun' : dw === 6 ? ' sat' : '') + '">' + date.getDate() + '</span>' + (inSeason ? '<span class="cal-day">D' + sd + '</span>' : '') + '</div>';
+      var cell = '<div class="' + cls + '"' + (inSeason ? ' data-k="' + sd + '"' : '') + '><div class="cal-top"><span class="cal-date' + (dw === 0 ? ' sun' : dw === 6 ? ' sat' : '') + '">' + date.getDate() + '</span>' + (inSeason ? '<span class="cal-day' + (sd <= 0 ? ' pre' : '') + '">' + dLabel(sd) + '</span>' : '') + '</div>';
       if (inSeason) {
         var evs = EV.filter(function (e) { return e.d === sd; });
-        if ((sd - 1) % 7 === 0) cell += '<span class="cal-week-tag">' + esc(WEEK[L](Math.ceil(sd / 7))) + '</span>';
+        if ((sd - 1) % 7 === 0) cell += '<span class="cal-week-tag">' + esc(wkName(wkKey(sd), L)) + '</span>';
         var strips = RANGES.filter(function (r) { return sd >= r[0] && sd <= r[1]; });
         if (strips.length) cell += '<div class="cal-strips">' + strips.map(function (r) { return '<i style="background:' + r[2] + '" title="' + esc(rName(r, L)) + '"></i>'; }).join('') + '</div>';
         evs.slice(0, 3).forEach(function (e) { cell += '<div class="cal-ev" style="--c:' + T[e.t][0] + '" title="' + esc(e[L]) + '">' + esc(e[L]) + '</div>'; });
@@ -2394,18 +2406,18 @@ footer.src li { break-inside: avoid; }
       var running = RANGES.filter(function (r) { return r[0] <= to && r[1] >= from; });
       if (running.length) {
         out += '<div class="li-run"><span class="li-run-t">' + esc(RUN[L]) + '</span>' +
-          running.map(function (r) { return '<span class="chip"><i style="background:' + r[2] + '"></i>' + esc(rName(r, L)) + ' <small>D' + r[0] + '–D' + r[1] + '</small></span>'; }).join('') + '</div>';
+          running.map(function (r) { return '<span class="chip"><i style="background:' + r[2] + '"></i>' + esc(rName(r, L)) + ' <small>' + dLabel(r[0]) + '–' + dLabel(r[1]) + '</small></span>'; }).join('') + '</div>';
       }
       out += '<div class="li-days">';
       var lastWeek = 0;
       monthDays.forEach(function (m) {
         if (!m[2].length) return;
-        var wk = Math.ceil(m[1] / 7);
-        if (wk !== lastWeek) { out += '<div class="li-week">' + esc(WEEK[L](wk)) + '</div>'; lastWeek = wk; }
+        var wk = wkKey(m[1]);
+        if (wk !== lastWeek) { out += '<div class="li-week">' + esc(wkName(wk, L)) + '</div>'; lastWeek = wk; }
         var dw = m[0].getDay();
         out += '<div class="li-day' + (same(m[0], today) ? ' today' : '') + '" id="li-d' + m[1] + '">' +
           '<div class="li-badge' + (dw === 0 ? ' sun' : dw === 6 ? ' sat' : '') + '"><b>' + esc(fmtDay.format(m[0]).replace(/[^0-9]/g, '')) + '</b><span>' + esc(fmtWd.format(m[0])) + '</span></div>' +
-          '<div class="li-body"><div class="li-meta">' + esc(fmtMd.format(m[0])) + ' · <span class="li-d">D' + m[1] + '</span></div><ul class="li-evs">' +
+          '<div class="li-body"><div class="li-meta">' + esc(fmtMd.format(m[0])) + ' · <span class="li-d">' + dLabel(m[1]) + '</span></div><ul class="li-evs">' +
           m[2].map(function (e) { return '<li><i style="background:' + T[e.t][0] + '"></i>' + esc(e[L]) + '</li>'; }).join('') + '</ul></div></div>';
       });
       out += '</div>';
@@ -2445,7 +2457,8 @@ footer.src li { break-inside: avoid; }
   monthBox.setAttribute('tabindex', '0');
   monthBox.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1); });
 
-  try { var saved = localStorage.getItem('s7-start'); if (saved && parse(saved)) input.value = saved; } catch (e) {}
+  /* '2027-01-04' was the old default and got saved on every visit; treat it as "not chosen" */
+  try { var saved = localStorage.getItem('s7-start'); if (saved && saved !== '2027-01-04' && parse(saved)) input.value = saved; } catch (e) {}
   input.addEventListener('change', function () { render(); });
   input.addEventListener('input', function () { render(); });
   document.getElementById('cal-reset').addEventListener('click', function () { input.value = DEFAULT; render(); });
