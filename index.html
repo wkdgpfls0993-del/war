@@ -3389,13 +3389,20 @@ footer.src li { break-inside: avoid; }
 
   /* ---------- copy as text ---------- */
   function asText() {
-    var r = plan(cur), l = L(), m = cur % 12;
-    var out = [T.title[l].replace('{m}', m + 1).replace('{M}', MON_EN[m])];
+    /* same days as the calendar: dates in the chosen zone, DAY = server weekday, departure per train */
+    var r = shownMonth(), l = L(), m = cur % 12, z = tzName(), sub = subLine(l);
+    var LEAVE = { ko: ' 출발', en: '', ja: ' 出発' }, LEAVE_EN = 'leaves ';
+    var out = [T.title[l].replace('{m}', m + 1).replace('{M}', MON_EN[m]), sub[0], sub[1], ''];
     r.days.forEach(function (d) {
-      var head = l === 'en' ? (m + 1) + '/' + d.dd + ' ' + DOW.en[d.dow] + ' (Day ' + (d.dow + 1) + ')' : (m + 1) + '/' + d.dd + '(' + DOW[l][d.dow] + '·DAY' + (d.dow + 1) + ')';
+      if (d.sdow < 0) return;
+      var head = l === 'en' ? (m + 1) + '/' + d.dd + ' ' + DOW.en[d.dow] + ' (Day ' + (d.sdow + 1) + ')' : (m + 1) + '/' + d.dd + '(' + DOW[l][d.dow] + '·DAY' + (d.sdow + 1) + ')';
       var two = d.conds.length === 2;
       var parts = d.conds.map(function (c, t) {
-        return (two ? '[' + T[t ? 'tr2' : 'tr1'][l] + '] ' : '') + T.c1only[l] + ' ' + c.name + (d.vips[t] ? ' · ' + T[t ? 'v2only' : 'v1only'][l] + ' ' + d.vips[t] : '');
+        /* time only when the train leaves on the date of this line, otherwise date + time */
+        var sameDay = inZone(departMs(d.siso) + DEP_MIN[t] * 60000, z).iso === d.iso;
+        var when = sameDay ? inZone(departMs(d.siso) + DEP_MIN[t] * 60000, z).time : depText(d.siso, t, l, false);
+        var dep = l === 'en' ? LEAVE_EN + when : when + LEAVE[l];
+        return (two ? '[' + T[t ? 'tr2' : 'tr1'][l] + '] ' : '') + dep + ' · ' + T.c1only[l] + ' ' + c.name + (d.vips[t] ? ' · ' + T[t ? 'v2only' : 'v1only'][l] + ' ' + d.vips[t] : '');
       });
       out.push(head + ' ' + parts.join(' / '));
     });
