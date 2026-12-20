@@ -700,6 +700,8 @@ tbody tr.tgt td:first-child { box-shadow: inset 4px 0 0 var(--fg); }
 .tr-tz { border-left: 3px solid var(--lime); padding: 6px 0 6px 12px; }
 /* alliance switch (NVLL / REVA) */
 .tr-teambar { display: flex; align-items: center; justify-content: flex-end; gap: 10px; padding: 20px 0; }
+.tr-dep { margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--line); }
+.tr-dep-row { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 8px; }
 .tr-teambar-lab { font: 600 12.5px/1 var(--font-mono); letter-spacing: var(--track); text-transform: uppercase; }
 .tr-teambar-note { font-size: 12px; color: var(--muted); }
 /* on/off style slide switch: the dark thumb slides under the chosen alliance */
@@ -2206,6 +2208,13 @@ footer.src li { break-inside: avoid; }
             <label class="tr-check"><input type="checkbox" id="tr-two"> <span class="k">하루 2대 운행</span><span class="e">2 trains a day</span><span class="j">1日2本運行</span></label>
             <label class="tr-from" id="tr-from-wrap"><span class="k">시작일</span><span class="e">From</span><span class="j">開始日</span> <input type="date" id="tr-from"></label>
           </div>
+          <div class="tr-dep">
+            <span class="tr-sub"><span class="k">출발 시각 (서버 시간)</span><span class="e">Departure (server time)</span><span class="j">出発時刻（サーバー時間）</span></span>
+            <div class="tr-dep-row">
+              <label class="tr-from"><span class="k">기차 1번</span><span class="e">Train 1</span><span class="j">列車1</span> <input type="time" id="tr-dep1" step="60"></label>
+              <label class="tr-from" id="tr-dep2-wrap"><span class="k">기차 2번</span><span class="e">Train 2</span><span class="j">列車2</span> <input type="time" id="tr-dep2" step="60"></label>
+            </div>
+          </div>
           <div class="tr-mode" id="tr-mode" role="radiogroup">
             <span class="tr-sub"><span class="k">기차 2번 차장·우등승객</span><span class="e">Train 2 conductor &amp; passenger</span><span class="j">列車2の車掌・優等乗客</span></span>
             <label class="tr-check"><input type="radio" name="tr-t2mode" value="fixed"> <span class="k">요일마다 고정</span><span class="e">Fixed by weekday</span><span class="j">曜日ごとに固定</span></label>
@@ -3010,11 +3019,12 @@ footer.src li { break-inside: avoid; }
     vauto: false,    /* train 2 VIP taken from the member rotation */
     vfrom: '',       /* rotation start date ('' = same as two-train start) */
     members: [],     /* member list as typed */
-    vorder: []       /* shuffled order; new members are appended, removed ones dropped */
+    vorder: [],      /* shuffled order; new members are appended, removed ones dropped */
+    dep: ['00:05', '12:00'] /* departures in server time (UTC−2) */
   };
   /* REVA starts empty: its own officers fill it in */
   var DEF_REVA = {
-    two: true, from: '2026-12-07', list: [],
+    two: true, from: '2026-12-07', list: [], dep: ['00:05', '04:00'],
     fix: [0, 1, 2, 3, 4, 5, 6].map(function () { return { c: ['', ''], v: ['', ''] }; }),
     first: {}, t2mode: 'fixed', wk: {}, vauto: false, vfrom: '', members: [], vorder: []
   };
@@ -3067,6 +3077,9 @@ footer.src li { break-inside: avoid; }
     if (typeof s.vfrom !== 'string') s.vfrom = '';
     if (!Array.isArray(s.members)) s.members = [];
     if (!Array.isArray(s.vorder)) s.vorder = [];
+    var okT = function (x) { return typeof x === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(x); };
+    if (!Array.isArray(s.dep)) s.dep = [];
+    s.dep = [0, 1].map(function (i) { return okT(s.dep[i]) ? s.dep[i] : DEF.dep[i]; });
     return s;
   }
   /* the VIP rotation: saved shuffled order, limited to current members, newcomers at the end */
@@ -3228,6 +3241,7 @@ footer.src li { break-inside: avoid; }
   function syncInputs() {
     two.checked = !!st.two;
     from.value = st.from || DEF.from;
+    $('tr-dep1').value = st.dep[0]; $('tr-dep2').value = st.dep[1];
     list.value = st.list.join('\n');
     document.querySelectorAll('input[name="tr-t2mode"]').forEach(function (r) { r.checked = r.value === st.t2mode; });
     buildFixed(); buildWeek(); placeholders(); syncTwo(); syncV();
@@ -3237,6 +3251,7 @@ footer.src li { break-inside: avoid; }
     box.classList.toggle('tr-one', !st.two);
     box.classList.toggle('tr-wkmode', weekly);
     $('tr-from-wrap').style.visibility = st.two ? '' : 'hidden';
+    $('tr-dep2-wrap').hidden = !st.two;
     $('tr-mode').hidden = !st.two;
     $('tr-week-box').hidden = !weekly;
   }
@@ -3362,7 +3377,7 @@ footer.src li { break-inside: avoid; }
     return out;
   }
   var TZT = {
-    note: { ko: '이 시간대에서는 <b>매일 {t}</b>에 서버 날짜가 바뀝니다. 기차 1번은 서버 00:05, 2번은 서버 12:00에 출발하며, <b>기차 칸을 누르면</b> 이 시간대의 출발 시각이 나옵니다.', en: 'In this time zone the server day changes <b>every day at {t}</b>. Train 1 leaves at 00:05 and train 2 at 12:00 server time; <b>tap a train</b> to see its departure in this time zone.', ja: 'この時間帯では<b>毎日{t}</b>にサーバーの日付が変わります。列車1はサーバー00:05、列車2は12:00に出発します。<b>列車をタップ</b>するとこの時間帯の出発時刻が出ます。' },
+    note: { ko: '이 시간대에서는 <b>매일 {t}</b>에 서버 날짜가 바뀝니다. 기차 1번은 서버 {d1}, 2번은 서버 {d2}에 출발하며, <b>기차 칸을 누르면</b> 이 시간대의 출발 시각이 나옵니다.', en: 'In this time zone the server day changes <b>every day at {t}</b>. Train 1 leaves at {d1} and train 2 at {d2} server time; <b>tap a train</b> to see its departure in this time zone.', ja: 'この時間帯では<b>毎日{t}</b>にサーバーの日付が変わります。列車1はサーバー{d1}、列車2は{d2}に出発します。<b>列車をタップ</b>するとこの時間帯の出発時刻が出ます。' },
     prev: { ko: ' 서버 월요일(DAY1)이 이 시간대로는 <b>일요일 저녁</b>에 시작하므로, 달력도 그 날짜 칸에 표시됩니다.', en: ' The server\'s Monday (DAY1) starts on <b>Sunday evening</b> here, so the calendar shows it on that date.', ja: ' サーバーの月曜（DAY1）はこの時間帯では<b>日曜の夜</b>に始まるため、カレンダーもその日付に表示します。' },
     day: { ko: ' DAY 번호는 서버 요일입니다.', en: ' DAY numbers are server weekdays.', ja: ' DAY番号はサーバーの曜日です。' },
     from: { ko: '{t} 시작', en: 'from {t}', ja: '{t} 開始' }
@@ -3382,8 +3397,11 @@ footer.src li { break-inside: avoid; }
     return '<span class="k">' + y + '년 ' + (m + 1) + '월</span><span class="e">' + MON_EN[m] + ' ' + y + '</span><span class="j">' + y + '年' + (m + 1) + '月</span>';
   }
   /* one block per train: its conductor together with its VIP passenger */
-  /* departures in server time: train 1 at 00:05, train 2 at 12:00 */
-  var DEP_MIN = [5, 12 * 60];
+  /* departures in server time, set per alliance in the editor (NVLL 00:05 / 12:00 by default) */
+  var DEP_MIN = {};
+  Object.defineProperty(DEP_MIN, 0, { get: function () { return depMin(0); } });
+  Object.defineProperty(DEP_MIN, 1, { get: function () { return depMin(1); } });
+  function depMin(t) { var p = st.dep[t].split(':'); return +p[0] * 60 + +p[1]; }
   function depLabel(isoStr, t) {
     return tri({ ko: depText(isoStr, t, 'ko', true), en: depText(isoStr, t, 'en', true), ja: depText(isoStr, t, 'ja', true) });
   }
@@ -3413,7 +3431,8 @@ footer.src li { break-inside: avoid; }
     var vd = viewDays(cur), sh = 0, lt = '';
     for (var q = 0; q < vd.length; q++) if (vd[q].items.length) { sh = (vd[q].dow - vd[q].items[0].dow + 7) % 7; lt = vd[q].items[0].lt; break; }
     var showT = lt !== '11:00';
-    $('tr-tznote').innerHTML = tri({ ko: TZT.note.ko.replace('{t}', lt), en: TZT.note.en.replace('{t}', lt), ja: TZT.note.ja.replace('{t}', lt) }) +
+    var nt = function (s) { return s.replace('{t}', lt).replace('{d1}', st.dep[0]).replace('{d2}', st.dep[1]); };
+    $('tr-tznote').innerHTML = tri({ ko: nt(TZT.note.ko), en: nt(TZT.note.en), ja: nt(TZT.note.ja) }) +
       (sh ? tri(TZT.prev) : '') + tri(TZT.day);
     function dn(it) { return '<span class="tr-dn">DAY' + (it.dow + 1) + '</span>'; }
     function ltag(it) { return showT ? '<span class="tr-lt">' + tri({ ko: TZT.from.ko.replace('{t}', it.lt), en: TZT.from.en.replace('{t}', it.lt), ja: TZT.from.ja.replace('{t}', it.lt) }) + '</span>' : ''; }
@@ -3490,6 +3509,13 @@ footer.src li { break-inside: avoid; }
 
   /* ---------- events ---------- */
   two.addEventListener('change', function () { st.two = two.checked; save(); syncTwo(); render(); });
+  ['tr-dep1', 'tr-dep2'].forEach(function (id, t) {
+    $(id).addEventListener('change', function () {
+      var v = (this.value || '').slice(0, 5);
+      if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(v)) { this.value = st.dep[t]; return; }
+      st.dep[t] = v; save(); render();
+    });
+  });
   from.addEventListener('change', function () { if (from.value) { st.from = from.value; save(); $('tr-vfrom').value = vStart(); buildWeek(); renderOrder(); render(); } });
   document.querySelectorAll('input[name="tr-t2mode"]').forEach(function (r) {
     r.addEventListener('change', function () { if (r.checked) { st.t2mode = r.value; save(); syncTwo(); render(); } });
@@ -3616,9 +3642,10 @@ footer.src li { break-inside: avoid; }
   }
   /* second line of the exports: which time zone, and what DAY / departure times mean */
   function subLine(l) {
-    return { ko: ['시간대: ' + tzLabel(l) + ' · 날짜와 출발 시각은 이 시간대 기준', 'DAY는 서버 요일(DAY1 = 월) · 기차 1번은 서버 00:05, 2번은 서버 12:00 출발'],
-      en: ['Time zone: ' + tzLabel(l) + ' · dates and departures in this zone', 'DAY = server weekday (DAY1 = Mon) · train 1 leaves at 00:05, train 2 at 12:00 server time'],
-      ja: ['時間帯：' + tzLabel(l) + '・日付と出発時刻はこの時間帯', 'DAYはサーバーの曜日（DAY1＝月）・列車1はサーバー00:05、列車2は12:00出発'] }[l];
+    var d1 = st.dep[0], d2 = st.dep[1];
+    return { ko: ['시간대: ' + tzLabel(l) + ' · 날짜와 출발 시각은 이 시간대 기준', 'DAY는 서버 요일(DAY1 = 월) · 기차 1번은 서버 ' + d1 + ', 2번은 서버 ' + d2 + ' 출발'],
+      en: ['Time zone: ' + tzLabel(l) + ' · dates and departures in this zone', 'DAY = server weekday (DAY1 = Mon) · train 1 leaves at ' + d1 + ', train 2 at ' + d2 + ' server time'],
+      ja: ['時間帯：' + tzLabel(l) + '・日付と出発時刻はこの時間帯', 'DAYはサーバーの曜日（DAY1＝月）・列車1はサーバー' + d1 + '、列車2は' + d2 + '出発'] }[l];
   }
   function fullTitle(l) {
     var y = Math.floor(cur / 12), m = cur % 12, t = T.title[l].replace('{m}', m + 1).replace('{M}', MON_EN[m] + ' ' + y);
