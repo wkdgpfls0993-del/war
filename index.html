@@ -675,6 +675,14 @@ tbody tr.tgt td:first-child { box-shadow: inset 4px 0 0 var(--fg); }
 }
 .tr-box input[type="date"] { width: auto; font-family: var(--font-mono); font-size: 15px; }
 .tr-box textarea { resize: vertical; line-height: 1.55; min-height: 12em; }
+.tr-vbody { display: grid; gap: 10px; }
+.tr-vorder-h { font-size: 13px; color: var(--muted); }
+.tr-vorder-h b { color: var(--fg); }
+.tr-vorder { margin: 0; padding: 0 0 0 2.4em; columns: 2; column-gap: 20px; font-size: 14px; line-height: 1.6; max-height: 18em; overflow-y: auto; }
+.tr-vorder li { break-inside: avoid; }
+.tr-vorder li.next { font-weight: 700; }
+.tr-vorder li.next::after { content: ' ◀'; font-size: 11px; }
+.tr-f input.auto { font-style: italic; }
 .tr-box input::placeholder { color: var(--muted); opacity: .8; }
 .tr-fixed { display: grid; gap: 0; border-top: 1px solid var(--rule); }
 .tr-row { display: grid; grid-template-columns: 52px repeat(4, minmax(0, 1fr)); gap: 8px; align-items: end; padding: 10px 0; border-bottom: 1px solid var(--rule); }
@@ -2082,6 +2090,7 @@ footer.src li { break-inside: avoid; }
           <li><b>R4 순번</b>: 차장을 돌아가며 맡을 R4 이름을 <b>한 줄에 한 명씩</b>, 맡는 순서대로 적습니다. 다음 달 순서가 바뀌면 줄 순서만 바꾸면 됩니다.</li>
           <li><b>요일별 고정</b>: 요일마다 정해진 차장이 있으면 그 요일 <b>차장</b> 칸에 이름을 적습니다(예: 월 Reknock, 화 Pom). <b>칸을 비워 두면 그날은 R4 순번이 자동으로 들어갑니다.</b> 수호천사/우등승객 칸에는 그날 태울 사람이나 「기부1등」 같은 기준을 적고, 없으면 비워 둡니다.</li>
           <li><b>기차 2번</b>(2대 운행일 때만): 매주 같은 요일에 같은 사람이면 <b>요일마다 고정</b>을 고르고 요일별 고정 표의 기차 2번 칸에 적습니다. 주마다 바뀌면 <b>매주 직접 입력</b>을 고른 뒤, 아래 「기차 2번 · 주별 입력」에서 ‹ › 로 주를 넘기며 날짜별로 적습니다. 지난주와 비슷하면 <b>지난주 내용 붙여넣기</b>를 누르고 바뀐 칸만 고치면 됩니다.</li>
+          <li><b>기차 2번 우등승객 자동 배정</b>(선택): 연맹원 목록을 한 줄에 한 명씩 붙여 넣고 <b>자동 배정 켜기</b>를 체크하면, 순서가 랜덤으로 정해져 기차 2번이 가는 날마다 한 명씩 우등승객이 됩니다. 모두 한 번씩 하면 처음부터 다시 돕니다. 순서를 다시 뽑으려면 <b>순서 랜덤으로 섞기</b>를 누릅니다.</li>
           <li><b>이 달 첫 R4 순번</b>: 달력 위 칸입니다. 보통은 「자동」이면 지난달 마지막 사람 다음부터 이어집니다. 이번 달은 특정 사람부터 시작해야 하면 그 이름을 고릅니다.</li>
           <li><b>확인하고 공유하기</b>: 아래 달력에서 날짜별 차장을 확인하고 <b>이 달 편성표 복사</b>를 눌러 연맹 채팅이나 공지에 붙여 넣습니다.</li>
           <li>다 했으면 <b>다시 잠그기</b>와 <b>편집 화면 닫기</b>를 누릅니다.</li>
@@ -2096,6 +2105,7 @@ footer.src li { break-inside: avoid; }
           <li><b>R4 rotation</b>: write the R4s who take turns as conductor, <b>one name per line</b>, in turn order. If next month's order changes, just reorder the lines.</li>
           <li><b>Fixed by weekday</b>: if a weekday has a set conductor, write the name in that day's <b>conductor</b> box (e.g. Mon Reknock, Tue Pom). <b>Leave it empty and the R4 rotation fills that day.</b> In the VIP / passenger box write the person or rule (e.g. "top donor"), or leave it empty.</li>
           <li><b>Train 2</b> (two-train days only): if it's the same person on the same weekday every week, pick <b>Fixed by weekday</b> and use the train 2 boxes in the weekday table. If it changes weekly, pick <b>Set each week</b>, then fill "Train 2 · week by week" date by date, moving weeks with ‹ ›. If it's close to last week, tap <b>Paste last week</b> and fix only what changed.</li>
+          <li><b>Train 2 VIP auto rotation</b> (optional): paste the member list, one per line, and tick <b>Turn on</b>. A random order is drawn and each two-train day gives train 2's VIP seat to the next member. After everyone has had a turn it starts over. Tap <b>Shuffle order</b> to draw a new order.</li>
           <li><b>First R4 turn this month</b> (above the calendar): leave it on "Auto" to continue after last month's final person, or pick a name to start this month with them.</li>
           <li><b>Check and share</b>: check the calendar below, tap <b>Copy this month</b> and paste it into alliance chat or a notice.</li>
           <li>When you're done, tap <b>Lock again</b> and <b>Close editor</b>.</li>
@@ -2110,6 +2120,7 @@ footer.src li { break-inside: avoid; }
           <li><b>R4の順番</b>：交代で車掌をするR4の名前を<b>1行に1人ずつ</b>、担当順に書きます。来月の順番が変わったら行の順番を入れ替えるだけです。</li>
           <li><b>曜日ごとの固定</b>：曜日ごとに決まった車掌がいれば、その曜日の<b>車掌</b>欄に名前を書きます（例：月 Reknock、火 Pom）。<b>空欄にするとその日はR4の順番が自動で入ります。</b>VIP/優等乗客欄にはその日の人や「寄付1位」などの基準を書き、なければ空欄のままにします。</li>
           <li><b>列車2</b>（2本運行の日のみ）：毎週同じ曜日に同じ人なら<b>曜日ごとに固定</b>を選び、曜日表の列車2欄に書きます。週ごとに変わるなら<b>毎週入力</b>を選び、下の「列車2・週ごとの入力」で ‹ › で週を移動しながら日付ごとに書きます。先週と似ていれば<b>先週の内容を貼り付け</b>を押し、変わった欄だけ直します。</li>
+          <li><b>列車2の優等乗客・自動割り当て</b>（任意）：連盟員を1行に1人ずつ貼り付け、<b>自動割り当てを使う</b>にチェックすると、ランダムな順番が決まり、2本運行の日ごとに1人ずつ列車2の優等乗客になります。全員が1回ずつ終わると最初に戻ります。順番を引き直すには<b>順番をランダムに</b>を押します。</li>
           <li><b>今月最初のR4</b>（カレンダーの上）：「自動」なら前月の最後の人の次から続きます。今月は特定の人から始めたいときはその名前を選びます。</li>
           <li><b>確認して共有</b>：下のカレンダーで確認し、<b>今月の表をコピー</b>を押して連盟チャットや告知に貼り付けます。</li>
           <li>終わったら<b>再ロック</b>と<b>編集画面を閉じる</b>を押します。</li>
@@ -2159,6 +2170,26 @@ footer.src li { break-inside: avoid; }
           <p class="calc-hint k">한 줄에 한 명씩, 위에서부터 순서대로 적어 주세요.</p>
           <p class="calc-hint e">One name per line, in turn order from the top.</p>
           <p class="calc-hint j">1行に1人ずつ、上から順番に入力してください。</p>
+        </fieldset>
+        <fieldset class="tr-box" id="tr-vbox">
+          <legend><span class="k">기차 2번 우등승객 자동 배정</span><span class="e">Train 2 VIP · auto rotation</span><span class="j">列車2の優等乗客・自動割り当て</span></legend>
+          <div class="tr-run">
+            <label class="tr-check"><input type="checkbox" id="tr-vauto"> <span class="k">자동 배정 켜기</span><span class="e">Turn on</span><span class="j">自動割り当てを使う</span></label>
+            <label class="tr-from" id="tr-vfrom-wrap"><span class="k">시작일</span><span class="e">From</span><span class="j">開始日</span> <input type="date" id="tr-vfrom"></label>
+          </div>
+          <div class="tr-vbody" id="tr-vbody">
+            <label class="tr-f"><small><span class="k">연맹원 목록 (한 줄에 한 명)</span><span class="e">Members (one per line)</span><span class="j">連盟員（1行に1人）</span></small>
+              <textarea id="tr-members" rows="8" spellcheck="false" aria-label="Members"></textarea></label>
+            <div class="tr-btns">
+              <button type="button" class="tr-btn" id="tr-shuffle"><span class="k">순서 랜덤으로 섞기</span><span class="e">Shuffle order</span><span class="j">順番をランダムに</span></button>
+              <span class="tr-done" id="tr-vmsg" aria-live="polite"></span>
+            </div>
+            <div class="tr-vorder-h" id="tr-vorder-h"></div>
+            <ol class="tr-vorder" id="tr-vorder"></ol>
+          </div>
+          <p class="calc-hint k">켜 두면 기차 2번이 가는 날마다 아래 순서대로 한 명씩 우등승객이 됩니다. 모든 연맹원이 한 번씩 하고 나면 처음부터 다시 돕니다. 「순서 랜덤으로 섞기」를 누르면 순서가 새로 정해지고, 시작일부터 새 순서로 다시 배정됩니다. 목록에 새로 넣은 사람은 순서 맨 뒤에 붙고, 지운 사람은 순서에서 빠집니다. 켜 둔 동안에는 기차 2번 수호천사/우등승객 칸 대신 이 순서를 씁니다.</p>
+          <p class="calc-hint e">When on, each two-train day gives train 2's VIP seat to the next member in this order. After everyone has had one turn, it starts over. "Shuffle order" makes a new random order, applied again from the start date. New names go to the end of the order; removed names drop out. While on, this replaces the train 2 VIP boxes.</p>
+          <p class="calc-hint j">オンにすると、2本運行の日ごとに下の順番で1人ずつ列車2の優等乗客になります。全員が1回ずつ終わると最初に戻ります。「順番をランダムに」を押すと新しい順番になり、開始日から割り当て直します。新しく追加した人は順番の最後に入り、消した人は順番から外れます。オンの間は列車2のVIP欄の代わりにこの順番を使います。</p>
         </fieldset>
       </div>
       <div class="tr-col">
@@ -2918,7 +2949,11 @@ footer.src li { break-inside: avoid; }
     ],
     first: {},
     t2mode: 'fixed', /* train 2: 'fixed' by weekday or 'weekly' per date */
-    wk: {}           /* weekly train 2 entries: { 'YYYY-MM-DD': { c: conductor, v: VIP } } */
+    wk: {},          /* weekly train 2 entries: { 'YYYY-MM-DD': { c: conductor, v: VIP } } */
+    vauto: false,    /* train 2 VIP taken from the member rotation */
+    vfrom: '',       /* rotation start date ('' = same as two-train start) */
+    members: [],     /* member list as typed */
+    vorder: []       /* shuffled order; new members are appended, removed ones dropped */
   };
   var DOW = { ko: ['월', '화', '수', '목', '금', '토', '일'], en: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], ja: ['月', '火', '水', '木', '金', '土', '日'] };
   var T = {
@@ -2950,8 +2985,21 @@ footer.src li { break-inside: avoid; }
     if (!s.first || typeof s.first !== 'object') s.first = {};
     if (s.t2mode !== 'weekly') s.t2mode = 'fixed';
     if (!s.wk || typeof s.wk !== 'object') s.wk = {};
+    s.vauto = !!s.vauto;
+    if (typeof s.vfrom !== 'string') s.vfrom = '';
+    if (!Array.isArray(s.members)) s.members = [];
+    if (!Array.isArray(s.vorder)) s.vorder = [];
     return s;
   }
+  /* the VIP rotation: saved shuffled order, limited to current members, newcomers at the end */
+  function vOrder() {
+    var seen = {}, out = [];
+    st.vorder.concat(st.members).forEach(function (n) {
+      if (!seen[n] && st.members.indexOf(n) >= 0) { seen[n] = 1; out.push(n); }
+    });
+    return out;
+  }
+  function vStart() { return st.vfrom || st.from || DEF.from; }
   var st;
   try { st = JSON.parse(localStorage.getItem(KEY)); } catch (e) { st = null; }
   st = normalize(st);
@@ -3032,11 +3080,41 @@ footer.src li { break-inside: avoid; }
   }
   function field(d, kind, t, lab) {
     var label = t === 0 ? '<span class="t2l">' + tri(T[lab]) + '</span><span class="t1l">' + tri(T[kind === 'c' ? 'c1only' : 'v1edit']) + '</span>' : tri(T[lab]);
-    return '<label class="tr-f' + (t ? ' t2' : '') + '"><small>' + label + '</small><input type="text" autocomplete="off" data-d="' + d + '" data-kind="' + kind + '" data-t="' + t + '" value="' + esc(st.fix[d][kind][t] || '') + '"></label>';
+    var auto = t === 1 && kind === 'v' && st.vauto;
+    return '<label class="tr-f' + (t ? ' t2' : '') + '"><small>' + label + '</small><input type="text" autocomplete="off" data-d="' + d + '" data-kind="' + kind + '" data-t="' + t + '"' +
+      (auto ? ' class="auto" disabled value=""' : ' value="' + esc(st.fix[d][kind][t] || '') + '"') + '></label>';
   }
+  var PH_AUTO = { ko: '자동 · 연맹원 순번', en: 'Auto · member rotation', ja: '自動・連盟員の順番' };
   function placeholders() {
     var l = L();
-    document.querySelectorAll('#tr-fixed input, #tr-wk input').forEach(function (i) { i.placeholder = T[i.getAttribute('data-kind') === 'c' ? 'phC' : 'phV'][l]; });
+    document.querySelectorAll('#tr-fixed input, #tr-wk input').forEach(function (i) { i.placeholder = i.classList.contains('auto') ? PH_AUTO[l] : T[i.getAttribute('data-kind') === 'c' ? 'phC' : 'phV'][l]; });
+  }
+  /* member rotation panel */
+  var VT = {
+    head: { ko: '총 {n}명 · 기차 2번 {n}회에 한 바퀴', en: '{n} members · one round every {n} train-2 days', ja: '計{n}人・列車2の{n}回で一巡' },
+    today: { ko: ' · 오늘 차례 ', en: ' · today: ', ja: '・今日の番 ' },
+    first: { ko: ' · 시작일 첫 차례 ', en: ' · first on the start date: ', ja: '・開始日の最初 ' },
+    empty: { ko: '연맹원 목록을 입력하면 순서가 여기에 나옵니다.', en: 'Enter the members to see the order here.', ja: '連盟員を入力するとここに順番が出ます。' },
+    shuffled: { ko: '순서를 새로 섞었습니다. 시작일부터 새 순서로 배정됩니다.', en: 'Shuffled. The new order applies from the start date.', ja: '順番を混ぜ直しました。開始日から新しい順番になります。' },
+    confirm: { ko: '순서를 새로 섞을까요? 시작일부터 모든 날짜의 우등승객이 새 순서로 바뀝니다.', en: 'Shuffle again? Every VIP from the start date will follow the new order.', ja: '順番を混ぜ直しますか？開始日からすべての日の優等乗客が新しい順番になります。' }
+  };
+  function todayVi() {
+    var r = plan(ymNum(todayIso));
+    for (var i = 0; i < r.days.length; i++) if (r.days[i].iso === todayIso) return r.days[i].vi;
+    return -1;
+  }
+  function renderOrder() {
+    var l = L(), vo = vOrder();
+    if (!vo.length) { $('tr-vorder-h').textContent = VT.empty[l]; $('tr-vorder').innerHTML = ''; return; }
+    var tv = st.vauto ? todayVi() : -1, mark = tv >= 0 ? tv % vo.length : 0;
+    $('tr-vorder-h').innerHTML = esc(VT.head[l].replace(/\{n\}/g, vo.length)) + esc(tv >= 0 ? VT.today[l] : VT.first[l]) + '<b>' + esc(vo[mark]) + '</b>';
+    $('tr-vorder').innerHTML = vo.map(function (n, i) { return '<li' + (i === mark ? ' class="next"' : '') + '>' + esc(n) + '</li>'; }).join('');
+  }
+  function syncV() {
+    $('tr-vauto').checked = st.vauto;
+    $('tr-vfrom').value = vStart();
+    $('tr-members').value = st.members.join('\n');
+    renderOrder();
   }
 
   /* weekly train-2 editor: one Monday-to-Sunday week at a time */
@@ -3056,7 +3134,7 @@ footer.src li { break-inside: avoid; }
       var on = st.from && key >= st.from;
       h += '<div class="tr-row"><span class="tr-dw' + cls + '">' + esc(dayLabel(d, l)) + '<small class="tr-dn">DAY' + (i + 1) + '</small></span>' +
         (on ? '<label class="tr-f"><small>' + tri(T.c2) + '</small><input type="text" autocomplete="off" data-iso="' + key + '" data-kind="c" value="' + esc(o.c || '') + '"></label>' +
-              '<label class="tr-f"><small>' + tri(T.v2) + '</small><input type="text" autocomplete="off" data-iso="' + key + '" data-kind="v" value="' + esc(o.v || '') + '"></label>'
+              '<label class="tr-f"><small>' + tri(T.v2) + '</small><input type="text" autocomplete="off" data-iso="' + key + '" data-kind="v"' + (st.vauto && key >= vStart() ? ' class="auto" disabled value=""' : ' value="' + esc(o.v || '') + '"') + '></label>'
             : '<span class="tr-off">' + tri({ ko: '1대 운행일', en: 'One train this day', ja: '1本運行の日' }) + '</span>') + '</div>';
     }
     $('tr-wk').innerHTML = h;
@@ -3067,7 +3145,7 @@ footer.src li { break-inside: avoid; }
     from.value = st.from || DEF.from;
     list.value = st.list.join('\n');
     document.querySelectorAll('input[name="tr-t2mode"]').forEach(function (r) { r.checked = r.value === st.t2mode; });
-    buildFixed(); buildWeek(); placeholders(); syncTwo();
+    buildFixed(); buildWeek(); placeholders(); syncTwo(); syncV();
   }
   function syncTwo() {
     var weekly = st.two && st.t2mode === 'weekly';
@@ -3079,8 +3157,9 @@ footer.src li { break-inside: avoid; }
   }
 
   /* ---------- schedule ---------- */
-  function buildMonth(y, m, idx) {
+  function buildMonth(y, m, idx, vidx) {
     var n = st.list.length, days = [], last = new Date(y, m + 1, 0).getDate();
+    var vo = st.vauto ? vOrder() : [], vs = vStart();
     for (var dd = 1; dd <= last; dd++) {
       var date = new Date(y, m, dd), dow = (date.getDay() + 6) % 7, key = iso(date);
       var trains = st.two && st.from && key >= st.from ? 2 : 1;
@@ -3092,23 +3171,29 @@ footer.src li { break-inside: avoid; }
         if (f) conds.push({ name: f, rot: false });
         else if (n) { conds.push({ name: st.list[idx % n], rot: true }); idx++; }
         else conds.push({ name: '—', rot: true });
-        vips.push((src.v || '').trim());
+        /* train 2 VIP from the member rotation: one member per two-train day, everyone once per round */
+        if (t === 1 && vo.length && key >= vs) { vips.push(vo[vidx % vo.length]); vi = vidx; vidx++; }
+        else vips.push((src.v || '').trim());
       }
-      days.push({ date: date, dd: dd, dow: dow, iso: key, conds: conds, vips: vips });
+      days.push({ date: date, dd: dd, dow: dow, iso: key, conds: conds, vips: vips, vi: vi });
+      vi = -1;
     }
-    return { days: days, next: n ? idx % n : 0 };
+    return { days: days, next: n ? idx % n : 0, vnext: vidx };
   }
+  var vi = -1; /* rotation index of the day being built (-1 = not from the rotation) */
   function plan(k) {
-    var idx = 0;
-    for (var x = Math.min(BASE, k); ; x++) {
-      var ov = st.first[ymKey(x)], oi = ov ? st.list.indexOf(ov) : -1;
+    var idx = 0, vidx = 0, c0 = Math.min(BASE, k); /* conductor rotation counts from c0 as before */
+    for (var x = Math.min(c0, ymNum(vStart())); ; x++) {
+      var ov = x >= c0 && st.first[ymKey(x)], oi = ov ? st.list.indexOf(ov) : -1;
       if (oi >= 0) idx = oi;
-      var r = buildMonth(Math.floor(x / 12), x % 12, idx);
+      var r = buildMonth(Math.floor(x / 12), x % 12, x >= c0 ? idx : 0, vidx);
       r.start = idx;
       if (x === k) return r;
-      idx = r.next;
+      if (x >= c0) idx = r.next;
+      vidx = r.vnext;
     }
   }
+  function ymNum(isoStr) { var p = isoStr.split('-'); return +p[0] * 12 + (+p[1] - 1); }
 
   /* ---------- output ---------- */
   function monthTitle(k) {
@@ -3201,7 +3286,7 @@ footer.src li { break-inside: avoid; }
 
   /* ---------- events ---------- */
   two.addEventListener('change', function () { st.two = two.checked; save(); syncTwo(); render(); });
-  from.addEventListener('change', function () { if (from.value) { st.from = from.value; save(); buildWeek(); render(); } });
+  from.addEventListener('change', function () { if (from.value) { st.from = from.value; save(); $('tr-vfrom').value = vStart(); buildWeek(); renderOrder(); render(); } });
   document.querySelectorAll('input[name="tr-t2mode"]').forEach(function (r) {
     r.addEventListener('change', function () { if (r.checked) { st.t2mode = r.value; save(); syncTwo(); render(); } });
   });
@@ -3257,6 +3342,35 @@ footer.src li { break-inside: avoid; }
     st.list = list.value.split('\n').map(function (s) { return s.trim(); }).filter(Boolean);
     save(); render();
   });
+  /* member rotation for the train 2 VIP */
+  function vMsg(t) { $('tr-vmsg').textContent = t ? t[L()] : ''; }
+  $('tr-vauto').addEventListener('change', function () {
+    st.vauto = this.checked;
+    if (st.vauto && !st.vorder.length && st.members.length) st.vorder = shuffled(st.members);
+    save(); buildFixed(); buildWeek(); renderOrder(); render();
+  });
+  $('tr-vfrom').addEventListener('change', function () {
+    if (!this.value) return;
+    st.vfrom = this.value === st.from ? '' : this.value;
+    save(); buildWeek(); renderOrder(); render();
+  });
+  $('tr-members').addEventListener('input', function () {
+    st.members = this.value.split('\n').map(function (s) { return s.trim(); }).filter(Boolean);
+    vMsg(); save(); renderOrder(); render();
+  });
+  function shuffled(arr) {
+    var a = arr.slice(), r = new Uint32Array(a.length);
+    crypto.getRandomValues(r);
+    for (var i = a.length - 1; i > 0; i--) { var j = r[i] % (i + 1), x = a[i]; a[i] = a[j]; a[j] = x; }
+    return a;
+  }
+  $('tr-shuffle').addEventListener('click', function () {
+    var vo = vOrder();
+    if (!vo.length) { vMsg(VT.empty); return; }
+    if (st.vorder.length && !window.confirm(VT.confirm[L()])) return;
+    st.vorder = shuffled(vo);
+    save(); renderOrder(); render(); vMsg(VT.shuffled);
+  });
   fixed.addEventListener('input', function (e) {
     var i = e.target; if (!i.matches('input[data-d]')) return;
     st.fix[+i.getAttribute('data-d')][i.getAttribute('data-kind')][+i.getAttribute('data-t')] = i.value;
@@ -3273,9 +3387,11 @@ footer.src li { break-inside: avoid; }
   $('tr-reset').addEventListener('click', function () {
     var msg = { ko: 'R4 순번과 요일별 고정을 처음 값으로 되돌릴까요?', en: 'Reset the R4 rotation and weekday settings to the defaults?', ja: 'R4の順番と曜日設定を初期値に戻しますか？' }[L()];
     if (!window.confirm(msg)) return;
-    st = clone(DEF); save(); syncInputs(); render();
+    var keep = { vauto: st.vauto, vfrom: st.vfrom, members: st.members, vorder: st.vorder }; /* the member list is not part of the reset */
+    st = clone(DEF); for (var kk in keep) st[kk] = keep[kk];
+    save(); syncInputs(); render();
   });
-  new MutationObserver(function () { buildWeek(); render(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-lang'] });
+  new MutationObserver(function () { buildWeek(); placeholders(); renderOrder(); render(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-lang'] });
 
   /* ---------- edit lock: only people with the password can change the setup ---------- */
   var PW_HASH = '13d63fd6fa94f8b46b5a3df64ba725ad1caf270436615168ed8f26310ba466a3'; /* SHA-256 of the password */
