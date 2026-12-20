@@ -3238,7 +3238,28 @@ footer.src li { break-inside: avoid; }
     { v: 'Asia/Tehran', ko: '이란 (테헤란)', en: 'Iran (Tehran)', ja: 'イラン（テヘラン）' },
     { v: 'Asia/Dubai', ko: 'UAE·오만 (두바이)', en: 'UAE, Oman (Dubai)', ja: 'UAE・オマーン（ドバイ）' }
   ];
-  function tzPick() { var z = null; try { z = localStorage.getItem(TZ_KEY); } catch (e) {} return TZS.some(function (o) { return o.v === z; }) ? z : 'Asia/Seoul'; }
+  function tzPick() { var z = null; try { z = localStorage.getItem(TZ_KEY); } catch (e) {} return TZS.some(function (o) { return o.v === z; }) ? z : 'local'; }
+  function tzLabel(l) {
+    var v = tzPick(), o = TZS.filter(function (x) { return x.v === v; })[0], s = o[l];
+    if (v === 'local') s += ' · ' + tzName();
+    return s;
+  }
+  /* departure of train t (0/1) for server day isoStr, in the chosen zone, as plain text */
+  function depText(isoStr, t, l, withWord) {
+    var w = inZone(departMs(isoStr) + DEP_MIN[t] * 60000, tzName()), p = w.iso.split('-');
+    var dow = (new Date(+p[0], +p[1] - 1, +p[2]).getDay() + 6) % 7, md = (+p[1]) + '/' + (+p[2]);
+    var core = l === 'en' ? DOW.en[dow] + ' ' + md + ' ' + w.time : md + '(' + DOW[l][dow] + ') ' + w.time;
+    return withWord ? { ko: '출발 ', en: 'Leaves ', ja: '出発 ' }[l] + core : core;
+  }
+  /* the month as shown: local dates of the chosen zone, each with the server day that starts on it */
+  function shownMonth() {
+    var vd = viewDays(cur), sh = 0;
+    for (var q = 0; q < vd.length; q++) if (vd[q].items.length) { sh = (vd[q].dow - vd[q].items[0].dow + 7) % 7; break; }
+    return { sh: sh, days: vd.map(function (v) {
+      var it = v.items[0];
+      return { dd: v.dd, dow: v.dow, iso: v.iso, sdow: it ? it.dow : -1, siso: it ? it.iso : '', conds: it ? it.conds : [], vips: it ? it.vips : [] };
+    }) };
+  }
   function tzName() {
     var z = tzPick();
     if (z === 'local') { try { z = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Asia/Seoul'; } catch (e) { z = 'Asia/Seoul'; } }
@@ -3296,9 +3317,7 @@ footer.src li { break-inside: avoid; }
   /* departures in server time: train 1 at 00:05, train 2 at 12:00 */
   var DEP_MIN = [5, 12 * 60];
   function depLabel(isoStr, t) {
-    var w = inZone(departMs(isoStr) + DEP_MIN[t] * 60000, tzName()), p = w.iso.split('-');
-    var dow = (new Date(+p[0], +p[1] - 1, +p[2]).getDay() + 6) % 7, md = (+p[1]) + '/' + (+p[2]);
-    return tri({ ko: '출발 ' + md + '(' + DOW.ko[dow] + ') ' + w.time, en: 'Leaves ' + DOW.en[dow] + ' ' + md + ' ' + w.time, ja: '出発 ' + md + '(' + DOW.ja[dow] + ') ' + w.time });
+    return tri({ ko: depText(isoStr, t, 'ko', true), en: depText(isoStr, t, 'en', true), ja: depText(isoStr, t, 'ja', true) });
   }
   function trains(d) {
     var two = d.conds.length === 2;
@@ -3516,7 +3535,16 @@ footer.src li { break-inside: avoid; }
     setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
   }
   var SAVED = { ko: '저장했습니다. 다운로드 폴더를 확인하세요.', en: 'Saved. Check your downloads.', ja: '保存しました。ダウンロードを確認してください。' };
-  function fileBase() { return 'nvll-train-' + ymKey(cur); }
+  function fileBase() {
+    var z = tzName(), tag = z === 'Etc/GMT+2' ? 'server' : z === 'Asia/Seoul' ? 'KST' : z.split('/').pop().replace(/[^A-Za-z0-9_-]/g, '');
+    return 'nvll-train-' + ymKey(cur) + (tag ? '-' + tag : '');
+  }
+  /* second line of the exports: which time zone, and what DAY / departure times mean */
+  function subLine(l) {
+    return { ko: ['시간대: ' + tzLabel(l) + ' · 날짜와 출발 시각은 이 시간대 기준', 'DAY는 서버 요일(DAY1 = 월) · 기차 1번은 서버 00:05, 2번은 서버 12:00 출발'],
+      en: ['Time zone: ' + tzLabel(l) + ' · dates and departures in this zone', 'DAY = server weekday (DAY1 = Mon) · train 1 leaves at 00:05, train 2 at 12:00 server time'],
+      ja: ['時間帯：' + tzLabel(l) + '・日付と出発時刻はこの時間帯', 'DAYはサーバーの曜日（DAY1＝月）・列車1はサーバー00:05、列車2は12:00出発'] }[l];
+  }
   function fullTitle(l) {
     var y = Math.floor(cur / 12), m = cur % 12, t = T.title[l].replace('{m}', m + 1).replace('{M}', MON_EN[m] + ' ' + y);
     return l === 'ko' ? y + '년 ' + t : l === 'ja' ? y + '年' + t : t;
@@ -3551,6 +3579,8 @@ footer.src li { break-inside: avoid; }
       }
       yy += 24;
     }
+    yy = text(go, ctx, depText(d.siso, t, l, true), '700 12px ' + F, IMG.FG, x + 8, yy, iw, 1, 17);
+    yy += 3;
     yy = text(go, ctx, T.c1only[l], '500 12px ' + F, IMG.MUTED, x + 8, yy, iw, 1, 16);
     yy = text(go, ctx, d.conds[t].name, '700 16px ' + F, IMG.FG, x + 8, yy, iw, 2, 21);
     if (d.vips[t]) {
@@ -3570,7 +3600,7 @@ footer.src li { break-inside: avoid; }
     ctx.fillStyle = d.dow === 6 ? IMG.SUN : d.dow === 5 ? IMG.SAT : IMG.FG;
     ctx.fillText(String(d.dd), x + 10, y + 30);
     ctx.font = '600 12px ' + F; ctx.fillStyle = IMG.MUTED; ctx.textAlign = 'right';
-    ctx.fillText('DAY' + (d.dow + 1), x + w - 10, y + 27);
+    if (d.sdow >= 0) ctx.fillText('DAY' + (d.sdow + 1), x + w - 10, y + 27);
     var yy = y + 40;
     d.conds.forEach(function (c, t) {
       var bh = trainBlock(false, ctx, F, d, t, 0, 0, w - 16);
@@ -3582,7 +3612,7 @@ footer.src li { break-inside: avoid; }
     });
   }
   function savePng() {
-    var r = plan(cur), l = L(), F = getComputedStyle(document.body).fontFamily;
+    var r = shownMonth(), l = L(), F = getComputedStyle(document.body).fontFamily;
     var W = 1400, P = 28, colW = (W - 2 * P) / 7, S = 2;
     var cv = document.createElement('canvas'), ctx = cv.getContext('2d');
     /* weeks, Sunday first */
@@ -3593,20 +3623,21 @@ footer.src li { break-inside: avoid; }
     var rows = [];
     for (i = 0; i < cells.length; i += 7) rows.push(cells.slice(i, i + 7));
     var rowH = rows.map(function (row) { return Math.max.apply(null, row.map(function (d) { return d ? cellHeight(ctx, F, d, colW) : 60; })); });
-    var top = P + 86, H = top + 36 + rowH.reduce(function (a, b) { return a + b; }, 0) + P;
+    var top = P + 100, H = top + 36 + rowH.reduce(function (a, b) { return a + b; }, 0) + P;
     cv.width = W * S; cv.height = H * S; ctx.scale(S, S);
     ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H);
     ctx.fillStyle = IMG.FG; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
     ctx.font = '700 30px ' + F; ctx.fillText(fullTitle(l), P, P + 34);
     ctx.font = '400 14px ' + F; ctx.fillStyle = IMG.MUTED;
-    ctx.fillText({ ko: 'DAY1 = 월요일 · 날짜는 서버 시간(UTC−2) 기준', en: 'DAY1 = Monday · dates in server time (UTC−2)', ja: 'DAY1＝月曜日・日付はサーバー時間（UTC−2）基準' }[l], P, P + 62);
+    var sub = subLine(l);
+    ctx.fillText(sub[0], P, P + 62); ctx.fillText(sub[1], P, P + 82);
     /* weekday header */
     [6, 0, 1, 2, 3, 4, 5].forEach(function (dw, c) {
       var x = P + c * colW;
       ctx.fillStyle = IMG.FG; ctx.fillRect(x, top, colW, 36);
       ctx.fillStyle = dw === 6 ? '#ff8a80' : dw === 5 ? '#8ab4ff' : '#fff';
       ctx.font = '700 14px ' + F; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.fillText(DOW[l][dw] + ' · DAY' + (dw + 1), x + colW / 2, top + 18);
+      ctx.fillText(DOW[l][dw] + ' · DAY' + ((dw - r.sh + 7) % 7 + 1), x + colW / 2, top + 18);
     });
     var y = top + 36;
     rows.forEach(function (row, ri) {
@@ -3650,17 +3681,23 @@ footer.src li { break-inside: avoid; }
   }
   function xesc(s) { return String(s).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, '').replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function saveXlsx() {
-    var r = plan(cur), l = L(), m = cur % 12, COLS = 'ABCDEFG';
+    var r = shownMonth(), l = L(), COLS = 'ABCDEFGHI';
     var head = {
-      ko: ['날짜', '요일', 'DAY', '기차 1번 차장', '기차 1번 수호천사', '기차 2번 차장', '기차 2번 우등승객'],
-      en: ['Date', 'Weekday', 'DAY', 'Train 1 conductor', 'Train 1 VIP', 'Train 2 conductor', 'Train 2 passenger'],
-      ja: ['日付', '曜日', 'DAY', '列車1 車掌', '列車1 VIP', '列車2 車掌', '列車2 優等乗客']
+      ko: ['날짜', '요일', 'DAY(서버)', '기차 1번 출발', '기차 1번 차장', '기차 1번 수호천사', '기차 2번 출발', '기차 2번 차장', '기차 2번 우등승객'],
+      en: ['Date', 'Weekday', 'DAY (server)', 'Train 1 leaves', 'Train 1 conductor', 'Train 1 VIP', 'Train 2 leaves', 'Train 2 conductor', 'Train 2 passenger'],
+      ja: ['日付', '曜日', 'DAY（サーバー）', '列車1 出発', '列車1 車掌', '列車1 VIP', '列車2 出発', '列車2 車掌', '列車2 優等乗客']
     }[l];
-    var rows = [[{ v: fullTitle(l), b: 1 }], [], head.map(function (h) { return { v: h, b: 1 }; })];
+    var sub = subLine(l);
+    var rows = [[{ v: fullTitle(l), b: 1 }], [{ v: sub[0] + ' · ' + sub[1] }], head.map(function (h) { return { v: h, b: 1 }; })];
     r.days.forEach(function (d) {
-      var two = d.conds.length === 2;
-      rows.push([{ v: d.iso }, { v: DOW[l][d.dow] }, { n: d.dow + 1 }, { v: d.conds[0].name }, { v: d.vips[0] || '' },
-        { v: two ? d.conds[1].name : '' }, { v: two ? d.vips[1] || '' : '' }]);
+      var row = [{ v: d.iso }, { v: DOW[l][d.dow] }];
+      if (d.sdow < 0) { rows.push(row); return; }
+      row.push({ n: d.sdow + 1 });
+      for (var t = 0; t < 2; t++) {
+        if (t < d.conds.length) row.push({ v: depText(d.siso, t, l, false) }, { v: d.conds[t].name }, { v: d.vips[t] || '' });
+        else row.push({ v: '' }, { v: '' }, { v: '' });
+      }
+      rows.push(row);
     });
     var sd = rows.map(function (row, ri) {
       return '<row r="' + (ri + 1) + '">' + row.map(function (c, ci) {
@@ -3672,7 +3709,7 @@ footer.src li { break-inside: avoid; }
     }).join('');
     var NS = 'http://schemas.openxmlformats.org/spreadsheetml/2006/main', RNS = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships', PK = 'http://schemas.openxmlformats.org/package/2006/';
     var X = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
-    var widths = [12, 7, 6, 20, 22, 20, 22];
+    var widths = [12, 7, 11, 16, 20, 22, 16, 20, 22];
     var files = [
       ['[Content_Types].xml', X + '<Types xmlns="' + PK + 'content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/>' +
         '<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>' +
