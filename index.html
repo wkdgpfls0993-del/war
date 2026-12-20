@@ -698,6 +698,10 @@ tbody tr.tgt td:first-child { box-shadow: inset 4px 0 0 var(--fg); }
 .li-badge .tr-dn { margin-top: 6px; font-size: 16px; font-weight: 600; letter-spacing: 0; color: var(--fg); }
 .tr-dw .tr-dn { font-size: 12px; }
 .tr-tz { border-left: 3px solid var(--lime); padding: 6px 0 6px 12px; }
+.tr-tznote { flex-basis: 100%; margin: 0; font-size: 13.5px; line-height: 1.5; color: var(--muted); }
+.tr-tznote b { color: var(--fg); }
+.tr-lt { display: block; margin-top: 2px; font: 600 12px/1.2 var(--font-mono); color: var(--fg); }
+.li-badge .tr-lt { margin-top: 4px; font-size: 13px; }
 @media (max-width: 600px) { .tr-dw { display: flex; align-items: baseline; gap: 8px; } }
 .tr-dw.sun { color: var(--warn); }
 .tr-dw.sat { color: var(--ev-trade); }
@@ -718,7 +722,12 @@ tbody tr.tgt td:first-child { box-shadow: inset 4px 0 0 var(--fg); }
 .tr-cell .cal-date { justify-self: start; }
 /* each train = one box: conductor + VIP passenger */
 .tr-trains { display: grid; gap: 5px; min-width: 0; }
-.tr-tb { display: grid; gap: 3px; min-width: 0; }
+.tr-tb { display: grid; gap: 3px; min-width: 0; cursor: pointer; }
+.tr-tb:focus-visible { outline: 2px solid var(--fg); outline-offset: 1px; }
+.tr-tn::after { content: ' ▾'; }
+.tr-tb.open .tr-tn::after { content: ' ▴'; }
+.tr-time { font: 600 12px/1.35 var(--font-mono); color: var(--fg); background: var(--bg-off); padding: 3px 5px; }
+.li-body .tr-time { font-size: 13px; }
 .tr-trains.two .tr-tb { border: 1px solid var(--line); padding: 5px 6px 6px; background: var(--bg); }
 .tr-trains.two .tr-tb + .tr-tb { border-style: dashed; }
 .tr-tn { justify-self: start; font: 600 9.5px/1.3 var(--font-mono); letter-spacing: var(--track); text-transform: uppercase; background: var(--sel-bg); color: var(--sel-fg); padding: 1px 5px; }
@@ -2235,6 +2244,11 @@ footer.src li { break-inside: avoid; }
         <h3 id="tr-title"></h3>
         <button type="button" class="cal-nav" id="tr-next" aria-label="Next month"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
       </div>
+      <div class="tr-pick tr-tzpick">
+        <label for="tr-tzsel"><span class="k">보는 시간대</span><span class="e">Show in time zone</span><span class="j">表示する時間帯</span></label>
+        <select id="tr-tzsel"></select>
+        <p class="tr-tznote" id="tr-tznote"></p>
+      </div>
       <div class="tr-pick">
         <label for="tr-first"><span class="k">이 달 첫 R4 순번</span><span class="e">First R4 turn this month</span><span class="j">今月最初のR4</span></label>
         <select id="tr-first"></select>
@@ -3198,17 +3212,100 @@ footer.src li { break-inside: avoid; }
   }
   function ymNum(isoStr) { var p = isoStr.split('-'); return +p[0] * 12 + (+p[1] - 1); }
 
+  /* ---------- viewing time zone (per device): a server day starts at 00:00 UTC−2 = 02:00 UTC = 11:00 KST ---------- */
+  var TZ_KEY = 's7-trtz';
+  var TZS = [
+    { v: 'Asia/Seoul', ko: '한국·일본 (KST)', en: 'Korea · Japan (KST)', ja: '韓国・日本（KST/JST）' },
+    { v: 'Etc/GMT+2', ko: '서버 시간 (UTC−2)', en: 'Server time (UTC−2)', ja: 'サーバー時間（UTC−2）' },
+    { v: 'local', ko: '내 기기 시간대', en: 'My device time zone', ja: 'この端末の時間帯' },
+    { v: 'Asia/Singapore', ko: '필리핀·싱가포르·말레이시아·대만 (UTC+8)', en: 'Philippines, Singapore, Malaysia, Taiwan (UTC+8)', ja: 'フィリピン・シンガポール・マレーシア・台湾（UTC+8）' },
+    { v: 'Asia/Bangkok', ko: '태국·베트남·인도네시아 서부 (UTC+7)', en: 'Thailand, Vietnam, western Indonesia (UTC+7)', ja: 'タイ・ベトナム・インドネシア西部（UTC+7）' },
+    { v: 'Asia/Dhaka', ko: '방글라데시 (UTC+6)', en: 'Bangladesh (UTC+6)', ja: 'バングラデシュ（UTC+6）' },
+    { v: 'Asia/Kathmandu', ko: '네팔 (UTC+5:45)', en: 'Nepal (UTC+5:45)', ja: 'ネパール（UTC+5:45）' },
+    { v: 'Asia/Kolkata', ko: '인도·스리랑카 (UTC+5:30)', en: 'India, Sri Lanka (UTC+5:30)', ja: 'インド・スリランカ（UTC+5:30）' },
+    { v: 'Asia/Karachi', ko: '파키스탄 (UTC+5)', en: 'Pakistan (UTC+5)', ja: 'パキスタン（UTC+5）' },
+    { v: 'Asia/Dubai', ko: 'UAE·오만 (UTC+4)', en: 'UAE, Oman (UTC+4)', ja: 'UAE・オマーン（UTC+4）' },
+    { v: 'Asia/Tehran', ko: '이란 (UTC+3:30)', en: 'Iran (UTC+3:30)', ja: 'イラン（UTC+3:30）' },
+    { v: 'Asia/Riyadh', ko: '사우디·카타르·쿠웨이트·이라크·튀르키예 (UTC+3)', en: 'Saudi Arabia, Qatar, Kuwait, Iraq, Türkiye (UTC+3)', ja: 'サウジ・カタール・クウェート・イラク・トルコ（UTC+3）' },
+    { v: 'America/New_York', ko: '미국·캐나다 동부 (뉴욕·토론토)', en: 'US/Canada Eastern (New York, Toronto)', ja: '米国・カナダ東部（ニューヨーク・トロント）' },
+    { v: 'America/Chicago', ko: '미국·캐나다 중부 (시카고·위니펙)', en: 'US/Canada Central (Chicago, Winnipeg)', ja: '米国・カナダ中部（シカゴ・ウィニペグ）' },
+    { v: 'America/Denver', ko: '미국·캐나다 산악 (덴버·캘거리)', en: 'US/Canada Mountain (Denver, Calgary)', ja: '米国・カナダ山岳部（デンバー・カルガリー）' },
+    { v: 'America/Los_Angeles', ko: '미국·캐나다 서부 (LA·밴쿠버)', en: 'US/Canada Pacific (Los Angeles, Vancouver)', ja: '米国・カナダ西部（LA・バンクーバー）' },
+    { v: 'Europe/London', ko: '영국 (런던)', en: 'UK (London)', ja: '英国（ロンドン）' },
+    { v: 'Europe/Paris', ko: '중부 유럽 (파리·베를린)', en: 'Central Europe (Paris, Berlin)', ja: '中央ヨーロッパ（パリ・ベルリン）' },
+    { v: 'Europe/Istanbul', ko: '튀르키예 (이스탄불)', en: 'Türkiye (Istanbul)', ja: 'トルコ（イスタンブール）' },
+    { v: 'Asia/Riyadh', ko: '사우디·이라크·쿠웨이트·카타르 (리야드)', en: 'Saudi Arabia, Iraq, Kuwait, Qatar (Riyadh)', ja: 'サウジ・イラク・クウェート・カタール（リヤド）' },
+    { v: 'Asia/Tehran', ko: '이란 (테헤란)', en: 'Iran (Tehran)', ja: 'イラン（テヘラン）' },
+    { v: 'Asia/Dubai', ko: 'UAE·오만 (두바이)', en: 'UAE, Oman (Dubai)', ja: 'UAE・オマーン（ドバイ）' }
+  ];
+  function tzPick() { var z = null; try { z = localStorage.getItem(TZ_KEY); } catch (e) {} return TZS.some(function (o) { return o.v === z; }) ? z : 'Asia/Seoul'; }
+  function tzName() {
+    var z = tzPick();
+    if (z === 'local') { try { z = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Asia/Seoul'; } catch (e) { z = 'Asia/Seoul'; } }
+    return z;
+  }
+  var fmtCache = {};
+  function inZone(ms, z) {
+    var f = fmtCache[z];
+    if (!f) {
+      try { f = new Intl.DateTimeFormat('en-US', { timeZone: z, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }); }
+      catch (e) { f = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }); }
+      fmtCache[z] = f;
+    }
+    var p = {};
+    f.formatToParts(new Date(ms)).forEach(function (x) { p[x.type] = x.value; });
+    return { iso: p.year + '-' + p.month + '-' + p.day, time: (p.hour === '24' ? '00' : p.hour) + ':' + p.minute };
+  }
+  function departMs(isoStr) { var p = isoStr.split('-'); return Date.UTC(+p[0], +p[1] - 1, +p[2], 2); }
+  /* local dates of month k, each holding the server day(s) whose start falls on that date */
+  function viewDays(k) {
+    var z = tzName(), y = Math.floor(k / 12), m = k % 12, last = new Date(y, m + 1, 0).getDate(), by = {};
+    /* the day start is 02:00 UTC, so in any zone it lands on the same date or the day before: month k+1 is enough */
+    plan(k).days.concat(plan(k + 1).days).forEach(function (d) {
+      var w = inZone(departMs(d.iso), z); d.lt = w.time;
+      (by[w.iso] = by[w.iso] || []).push(d);
+    });
+    var out = [];
+    for (var dd = 1; dd <= last; dd++) {
+      var key = y + '-' + pad(m + 1) + '-' + pad(dd);
+      out.push({ dd: dd, dow: (new Date(y, m, dd).getDay() + 6) % 7, iso: key, items: by[key] || [] });
+    }
+    return out;
+  }
+  var TZT = {
+    note: { ko: '이 시간대에서는 <b>매일 {t}</b>에 서버 날짜가 바뀝니다. 기차 1번은 서버 00:05, 2번은 서버 12:00에 출발하며, <b>기차 칸을 누르면</b> 이 시간대의 출발 시각이 나옵니다.', en: 'In this time zone the server day changes <b>every day at {t}</b>. Train 1 leaves at 00:05 and train 2 at 12:00 server time; <b>tap a train</b> to see its departure in this time zone.', ja: 'この時間帯では<b>毎日{t}</b>にサーバーの日付が変わります。列車1はサーバー00:05、列車2は12:00に出発します。<b>列車をタップ</b>するとこの時間帯の出発時刻が出ます。' },
+    prev: { ko: ' 서버 월요일(DAY1)이 이 시간대로는 <b>일요일 저녁</b>에 시작하므로, 달력도 그 날짜 칸에 표시됩니다.', en: ' The server\'s Monday (DAY1) starts on <b>Sunday evening</b> here, so the calendar shows it on that date.', ja: ' サーバーの月曜（DAY1）はこの時間帯では<b>日曜の夜</b>に始まるため、カレンダーもその日付に表示します。' },
+    day: { ko: ' DAY 번호는 서버 요일입니다.', en: ' DAY numbers are server weekdays.', ja: ' DAY番号はサーバーの曜日です。' },
+    from: { ko: '{t} 시작', en: 'from {t}', ja: '{t} 開始' }
+  };
+  function tzSelect() {
+    var l = L(), cur0 = tzPick(), sel = $('tr-tzsel');
+    sel.innerHTML = TZS.map(function (o) {
+      var lab = o[l];
+      if (o.v === 'local') { try { lab += ' · ' + Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (e) {} }
+      return '<option value="' + o.v + '"' + (o.v === cur0 ? ' selected' : '') + '>' + esc(lab) + '</option>';
+    }).join('');
+  }
+
   /* ---------- output ---------- */
   function monthTitle(k) {
     var y = Math.floor(k / 12), m = k % 12;
     return '<span class="k">' + y + '년 ' + (m + 1) + '월</span><span class="e">' + MON_EN[m] + ' ' + y + '</span><span class="j">' + y + '年' + (m + 1) + '月</span>';
   }
   /* one block per train: its conductor together with its VIP passenger */
+  /* departures in server time: train 1 at 00:05, train 2 at 12:00 */
+  var DEP_MIN = [5, 12 * 60];
+  function depLabel(isoStr, t) {
+    var w = inZone(departMs(isoStr) + DEP_MIN[t] * 60000, tzName()), p = w.iso.split('-');
+    var dow = (new Date(+p[0], +p[1] - 1, +p[2]).getDay() + 6) % 7, md = (+p[1]) + '/' + (+p[2]);
+    return tri({ ko: '출발 ' + md + '(' + DOW.ko[dow] + ') ' + w.time, en: 'Leaves ' + DOW.en[dow] + ' ' + md + ' ' + w.time, ja: '出発 ' + md + '(' + DOW.ja[dow] + ') ' + w.time });
+  }
   function trains(d) {
     var two = d.conds.length === 2;
     return '<div class="tr-trains' + (two ? ' two' : '') + '">' + d.conds.map(function (c, t) {
       var v = d.vips[t];
-      return '<div class="tr-tb">' + (two ? '<span class="tr-tn">' + tri(t ? T.tr2 : T.tr1) + '</span>' : '') +
+      return '<div class="tr-tb" role="button" tabindex="0" aria-expanded="false">' + (two ? '<span class="tr-tn">' + tri(t ? T.tr2 : T.tr1) + '</span>' : '') +
+        '<div class="tr-time" hidden>' + depLabel(d.iso, t) + '</div>' +
         '<div class="tr-c"><small>' + tri(T.c1only) + '</small><span>' + esc(c.name) + '</span></div>' +
         (v ? '<div class="tr-v"><small>' + tri(t ? T.v2only : T.v1only) + '</small><span>' + esc(v) + '</span></div>' : '') + '</div>';
     }).join('') + '</div>';
@@ -3224,28 +3321,38 @@ footer.src li { break-inside: avoid; }
     st.list.forEach(function (nm) { opts += '<option' + (nm === ov ? ' selected' : '') + '>' + esc(nm) + '</option>'; });
     sel.innerHTML = opts;
 
-    /* grid columns run Sunday → Saturday (DOW arrays are Monday-first) */
+    /* time zone: cells are dates in the chosen zone; each holds the server day that starts on it */
+    tzSelect();
+    var vd = viewDays(cur), sh = 0, lt = '';
+    for (var q = 0; q < vd.length; q++) if (vd[q].items.length) { sh = (vd[q].dow - vd[q].items[0].dow + 7) % 7; lt = vd[q].items[0].lt; break; }
+    var showT = lt !== '11:00';
+    $('tr-tznote').innerHTML = tri({ ko: TZT.note.ko.replace('{t}', lt), en: TZT.note.en.replace('{t}', lt), ja: TZT.note.ja.replace('{t}', lt) }) +
+      (sh ? tri(TZT.prev) : '') + tri(TZT.day);
+    function dn(it) { return '<span class="tr-dn">DAY' + (it.dow + 1) + '</span>'; }
+    function ltag(it) { return showT ? '<span class="tr-lt">' + tri({ ko: TZT.from.ko.replace('{t}', it.lt), en: TZT.from.en.replace('{t}', it.lt), ja: TZT.from.ja.replace('{t}', it.lt) }) + '</span>' : ''; }
+    function isToday(v) { return v.items.some(function (it) { return it.iso === todayIso; }); }
+
+    /* grid columns run Sunday → Saturday (DOW arrays are Monday-first); DAY = server weekday held in that column */
     $('tr-dows').innerHTML = [6, 0, 1, 2, 3, 4, 5].map(function (d) {
-      return '<div class="cal-dow' + (d === 6 ? ' sun' : d === 5 ? ' sat' : '') + '">' + tri({ ko: DOW.ko[d], en: DOW.en[d], ja: DOW.ja[d] }) + ' <span class="tr-dn">· DAY' + (d + 1) + '</span></div>';
+      return '<div class="cal-dow' + (d === 6 ? ' sun' : d === 5 ? ' sat' : '') + '">' + tri({ ko: DOW.ko[d], en: DOW.en[d], ja: DOW.ja[d] }) + ' <span class="tr-dn">· DAY' + ((d - sh + 7) % 7 + 1) + '</span></div>';
     }).join('');
 
     /* month grid */
-    var lead = (r.days[0].dow + 1) % 7, cells = '';
+    var lead = (vd[0].dow + 1) % 7, cells = '';
     for (var i = 0; i < lead; i++) cells += '<div class="tr-cell other"></div>';
-    r.days.forEach(function (d) {
-      var two = d.conds.length === 2;
-      cells += '<div class="tr-cell' + (d.iso === todayIso ? ' today' : '') + '"><span class="tr-top"><span class="cal-date' + (d.dow === 6 ? ' sun' : d.dow === 5 ? ' sat' : '') + '">' + d.dd + '</span><span class="tr-dn">DAY' + (d.dow + 1) + '</span></span>' +
-        trains(d) + '</div>';
+    vd.forEach(function (v) {
+      cells += '<div class="tr-cell' + (isToday(v) ? ' today' : '') + '"><span class="tr-top"><span class="cal-date' + (v.dow === 6 ? ' sun' : v.dow === 5 ? ' sat' : '') + '">' + v.dd + '</span>' + v.items.map(dn).join(' ') + '</span>' +
+        v.items.map(function (it) { return ltag(it) + trains(it); }).join('') + '</div>';
     });
-    var tail = (7 - (lead + r.days.length) % 7) % 7;
+    var tail = (7 - (lead + vd.length) % 7) % 7;
     for (i = 0; i < tail; i++) cells += '<div class="tr-cell other"></div>';
     $('tr-grid').innerHTML = cells;
 
     /* phone agenda */
-    $('tr-agenda').innerHTML = r.days.map(function (d) {
-      var cls = d.dow === 6 ? ' sun' : d.dow === 5 ? ' sat' : '';
-      return '<div class="li-day' + (d.iso === todayIso ? ' today' : '') + '" data-iso="' + d.iso + '"><div class="li-badge' + cls + '"><b>' + d.dd + '</b>' + tri({ ko: DOW.ko[d.dow], en: DOW.en[d.dow], ja: DOW.ja[d.dow] }) + '<span class="tr-dn">DAY' + (d.dow + 1) + '</span></div><div class="li-body">' +
-        trains(d) + '</div></div>';
+    $('tr-agenda').innerHTML = vd.map(function (v) {
+      var cls = v.dow === 6 ? ' sun' : v.dow === 5 ? ' sat' : '';
+      return '<div class="li-day' + (isToday(v) ? ' today' : '') + '" data-iso="' + v.iso + '"><div class="li-badge' + cls + '"><b>' + v.dd + '</b>' + tri({ ko: DOW.ko[v.dow], en: DOW.en[v.dow], ja: DOW.ja[v.dow] }) + v.items.map(dn).join('') + v.items.map(ltag).join('') + '</div><div class="li-body">' +
+        v.items.map(trains).join('') + '</div></div>';
     }).join('');
 
     /* turn counts */
@@ -3378,6 +3485,19 @@ footer.src li { break-inside: avoid; }
     var i = e.target; if (!i.matches('input[data-d]')) return;
     st.fix[+i.getAttribute('data-d')][i.getAttribute('data-kind')][+i.getAttribute('data-t')] = i.value;
     save(); render();
+  });
+  /* tap a train box to show its departure time in the chosen zone */
+  function toggleTime(e) {
+    var b = e.target.closest('.tr-tb'); if (!b) return;
+    if (e.type === 'keydown' && e.key !== 'Enter' && e.key !== ' ') return;
+    if (e.type === 'keydown') e.preventDefault();
+    var tm = b.querySelector('.tr-time'), open = tm.hidden;
+    tm.hidden = !open; b.classList.toggle('open', open); b.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  ['tr-grid', 'tr-agenda'].forEach(function (id) { $(id).addEventListener('click', toggleTime); $(id).addEventListener('keydown', toggleTime); });
+  $('tr-tzsel').addEventListener('change', function () {
+    try { localStorage.setItem(TZ_KEY, $('tr-tzsel').value); } catch (e) {}
+    render();
   });
   $('tr-first').addEventListener('change', function () {
     var v = this.value, k = ymKey(cur);
