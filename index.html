@@ -2156,7 +2156,7 @@ footer.src li { break-inside: avoid; }
             <label class="tr-from" id="tr-from-wrap"><span class="k">시작일</span><span class="e">From</span><span class="j">開始日</span> <input type="date" id="tr-from"></label>
           </div>
           <div class="tr-mode" id="tr-mode" role="radiogroup">
-            <span class="tr-sub"><span class="k">기차 2번 차장·수호천사/우등승객</span><span class="e">Train 2 conductor &amp; VIP</span><span class="j">列車2の車掌・VIP</span></span>
+            <span class="tr-sub"><span class="k">기차 2번 차장·우등승객</span><span class="e">Train 2 conductor &amp; passenger</span><span class="j">列車2の車掌・優等乗客</span></span>
             <label class="tr-check"><input type="radio" name="tr-t2mode" value="fixed"> <span class="k">요일마다 고정</span><span class="e">Fixed by weekday</span><span class="j">曜日ごとに固定</span></label>
             <label class="tr-check"><input type="radio" name="tr-t2mode" value="weekly"> <span class="k">매주 직접 입력</span><span class="e">Set each week</span><span class="j">毎週入力</span></label>
           </div>
@@ -2246,6 +2246,8 @@ footer.src li { break-inside: avoid; }
     <div class="lab-beat" id="tr-count"></div>
     <div class="tr-btns">
       <button type="button" class="lab-go" id="tr-copy"><span class="k">이 달 편성표 복사</span><span class="e">Copy this month</span><span class="j">今月の表をコピー</span></button>
+      <button type="button" class="tr-btn" id="tr-png"><span class="k">이미지로 저장</span><span class="e">Save as image</span><span class="j">画像で保存</span></button>
+      <button type="button" class="tr-btn" id="tr-xlsx"><span class="k">엑셀로 저장</span><span class="e">Save as Excel</span><span class="j">Excelで保存</span></button>
       <span class="tr-done" id="tr-copied" aria-live="polite"></span>
     </div>
     <p class="small-note k">복사한 글은 연맹 채팅이나 공지에 그대로 붙여 넣을 수 있습니다. 요일 구성은 Cpt Hedge 「Train Conductor」 편성표를 참고했습니다.</p>
@@ -2958,8 +2960,9 @@ footer.src li { break-inside: avoid; }
   var DOW = { ko: ['월', '화', '수', '목', '금', '토', '일'], en: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], ja: ['月', '火', '水', '木', '金', '土', '日'] };
   var T = {
     c1: { ko: '기차 1번 차장', en: 'Train 1 conductor', ja: '列車1 車掌' }, c2: { ko: '기차 2번 차장', en: 'Train 2 conductor', ja: '列車2 車掌' },
-    v1: { ko: '기차 1번 수호천사/우등승객', en: 'Train 1 VIP / passenger', ja: '列車1 VIP/優等乗客' }, v2: { ko: '기차 2번 수호천사/우등승객', en: 'Train 2 VIP / passenger', ja: '列車2 VIP/優等乗客' },
+    v1: { ko: '기차 1번 수호천사/우등승객', en: 'Train 1 VIP / passenger', ja: '列車1 VIP/優等乗客' }, v2: { ko: '기차 2번 우등승객', en: 'Train 2 passenger', ja: '列車2 優等乗客' },
     c1only: { ko: '차장', en: 'Conductor', ja: '車掌' }, v1only: { ko: '수호천사', en: 'VIP', ja: 'VIP' },
+    v2only: { ko: '우등승객', en: 'Passenger', ja: '優等乗客' }, /* train 2 carries a passenger, not a VIP */
     v1edit: { ko: '수호천사/우등승객', en: 'VIP / passenger', ja: 'VIP/優等乗客' },
     tr1: { ko: '기차 1번', en: 'Train 1', ja: '列車1' }, tr2: { ko: '기차 2번', en: 'Train 2', ja: '列車2' },
     phC: { ko: 'R4 순번', en: 'R4 rotation', ja: 'R4の順番' }, phV: { ko: '없음', en: 'none', ja: 'なし' },
@@ -3207,7 +3210,7 @@ footer.src li { break-inside: avoid; }
       var v = d.vips[t];
       return '<div class="tr-tb">' + (two ? '<span class="tr-tn">' + tri(t ? T.tr2 : T.tr1) + '</span>' : '') +
         '<div class="tr-c"><small>' + tri(T.c1only) + '</small><span>' + esc(c.name) + '</span></div>' +
-        (v ? '<div class="tr-v"><small>' + tri(T.v1only) + '</small><span>' + esc(v) + '</span></div>' : '') + '</div>';
+        (v ? '<div class="tr-v"><small>' + tri(t ? T.v2only : T.v1only) + '</small><span>' + esc(v) + '</span></div>' : '') + '</div>';
     }).join('') + '</div>';
   }
   function render() {
@@ -3266,7 +3269,7 @@ footer.src li { break-inside: avoid; }
       var head = l === 'en' ? (m + 1) + '/' + d.dd + ' ' + DOW.en[d.dow] + ' (Day ' + (d.dow + 1) + ')' : (m + 1) + '/' + d.dd + '(' + DOW[l][d.dow] + '·DAY' + (d.dow + 1) + ')';
       var two = d.conds.length === 2;
       var parts = d.conds.map(function (c, t) {
-        return (two ? '[' + T[t ? 'tr2' : 'tr1'][l] + '] ' : '') + T.c1only[l] + ' ' + c.name + (d.vips[t] ? ' · ' + T.v1only[l] + ' ' + d.vips[t] : '');
+        return (two ? '[' + T[t ? 'tr2' : 'tr1'][l] + '] ' : '') + T.c1only[l] + ' ' + c.name + (d.vips[t] ? ' · ' + T[t ? 'v2only' : 'v1only'][l] + ' ' + d.vips[t] : '');
       });
       out.push(head + ' ' + parts.join(' / '));
     });
@@ -3384,6 +3387,191 @@ footer.src li { break-inside: avoid; }
   $('tr-prev').addEventListener('click', function () { cur--; render(); });
   $('tr-next').addEventListener('click', function () { cur++; render(); });
   $('tr-copy').addEventListener('click', function () { copy(asText()); });
+
+  /* ---------- save this month as an image (PNG) or Excel (.xlsx); no outside libraries ---------- */
+  function download(blob, name) {
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
+  }
+  var SAVED = { ko: '저장했습니다. 다운로드 폴더를 확인하세요.', en: 'Saved. Check your downloads.', ja: '保存しました。ダウンロードを確認してください。' };
+  function fileBase() { return 'nvll-train-' + ymKey(cur); }
+  function fullTitle(l) {
+    var y = Math.floor(cur / 12), m = cur % 12, t = T.title[l].replace('{m}', m + 1).replace('{M}', MON_EN[m] + ' ' + y);
+    return l === 'ko' ? y + '년 ' + t : l === 'ja' ? y + '年' + t : t;
+  }
+
+  /* image: the month grid, Sunday first, drawn on a canvas in light colours */
+  var IMG = { FG: '#0d0d0d', MUTED: '#5a5a55', RULE: '#c9c9c2', SUN: '#c4372b', SAT: '#2559b8', BOX: '#f4f4f0' };
+  function wrapLines(ctx, s, w, max) {
+    var out = [], cur2 = '';
+    for (var i = 0; i < s.length; i++) {
+      var t = cur2 + s[i];
+      if (ctx.measureText(t).width > w && cur2) { out.push(cur2); cur2 = s[i].trim() ? s[i] : ''; } else cur2 = t;
+    }
+    if (cur2) out.push(cur2);
+    if (out.length > max) { out.length = max; var last = out[max - 1]; while (last.length > 1 && ctx.measureText(last + '…').width > w) last = last.slice(0, -1); out[max - 1] = last + '…'; }
+    return out;
+  }
+  function text(go, ctx, s, font, color, x, y, w, max, lh) {
+    ctx.font = font;
+    var lines = wrapLines(ctx, s, w, max);
+    if (go) { ctx.fillStyle = color; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic'; lines.forEach(function (ln, i) { ctx.fillText(ln, x, y + lh * (i + 1) - 4); }); }
+    return y + lh * lines.length;
+  }
+  function trainBlock(go, ctx, F, d, t, x, y, w) {
+    var l = L(), two = d.conds.length === 2, yy = y + 8, iw = w - 16;
+    if (two) {
+      if (go) {
+        ctx.font = '700 12px ' + F; var tag = T[t ? 'tr2' : 'tr1'][l], tw = ctx.measureText(tag).width + 12;
+        ctx.fillStyle = t ? '#fff' : IMG.FG; ctx.fillRect(x + 8, yy, tw, 18);
+        ctx.strokeStyle = IMG.FG; ctx.lineWidth = 1; ctx.strokeRect(x + 8.5, yy + .5, tw - 1, 17);
+        ctx.fillStyle = t ? IMG.FG : '#fff'; ctx.textBaseline = 'middle'; ctx.textAlign = 'left'; ctx.fillText(tag, x + 14, yy + 9.5);
+      }
+      yy += 24;
+    }
+    yy = text(go, ctx, T.c1only[l], '500 12px ' + F, IMG.MUTED, x + 8, yy, iw, 1, 16);
+    yy = text(go, ctx, d.conds[t].name, '700 16px ' + F, IMG.FG, x + 8, yy, iw, 2, 21);
+    if (d.vips[t]) {
+      yy += 4;
+      yy = text(go, ctx, T[t ? 'v2only' : 'v1only'][l], '500 12px ' + F, IMG.MUTED, x + 8, yy, iw, 1, 16);
+      yy = text(go, ctx, d.vips[t], '400 14px ' + F, IMG.FG, x + 8, yy, iw, 2, 19);
+    }
+    return yy + 8 - y;
+  }
+  function cellHeight(ctx, F, d, w) {
+    var h = 40;
+    d.conds.forEach(function (c, t) { h += trainBlock(false, ctx, F, d, t, 0, 0, w - 16) + 8; });
+    return h + 4;
+  }
+  function drawCell(ctx, F, d, x, y, w, h) {
+    ctx.font = '700 22px ' + F; ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left';
+    ctx.fillStyle = d.dow === 6 ? IMG.SUN : d.dow === 5 ? IMG.SAT : IMG.FG;
+    ctx.fillText(String(d.dd), x + 10, y + 30);
+    ctx.font = '600 12px ' + F; ctx.fillStyle = IMG.MUTED; ctx.textAlign = 'right';
+    ctx.fillText('DAY' + (d.dow + 1), x + w - 10, y + 27);
+    var yy = y + 40;
+    d.conds.forEach(function (c, t) {
+      var bh = trainBlock(false, ctx, F, d, t, 0, 0, w - 16);
+      ctx.fillStyle = IMG.BOX; ctx.fillRect(x + 8, yy, w - 16, bh);
+      ctx.strokeStyle = IMG.FG; ctx.lineWidth = 1; ctx.setLineDash(t ? [4, 3] : []);
+      ctx.strokeRect(x + 8.5, yy + .5, w - 17, bh - 1); ctx.setLineDash([]);
+      trainBlock(true, ctx, F, d, t, x + 8, yy, w - 16);
+      yy += bh + 8;
+    });
+  }
+  function savePng() {
+    var r = plan(cur), l = L(), F = getComputedStyle(document.body).fontFamily;
+    var W = 1400, P = 28, colW = (W - 2 * P) / 7, S = 2;
+    var cv = document.createElement('canvas'), ctx = cv.getContext('2d');
+    /* weeks, Sunday first */
+    var lead = (r.days[0].dow + 1) % 7, cells = [];
+    for (var i = 0; i < lead; i++) cells.push(null);
+    r.days.forEach(function (d) { cells.push(d); });
+    while (cells.length % 7) cells.push(null);
+    var rows = [];
+    for (i = 0; i < cells.length; i += 7) rows.push(cells.slice(i, i + 7));
+    var rowH = rows.map(function (row) { return Math.max.apply(null, row.map(function (d) { return d ? cellHeight(ctx, F, d, colW) : 60; })); });
+    var top = P + 86, H = top + 36 + rowH.reduce(function (a, b) { return a + b; }, 0) + P;
+    cv.width = W * S; cv.height = H * S; ctx.scale(S, S);
+    ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = IMG.FG; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+    ctx.font = '700 30px ' + F; ctx.fillText(fullTitle(l), P, P + 34);
+    ctx.font = '400 14px ' + F; ctx.fillStyle = IMG.MUTED;
+    ctx.fillText({ ko: 'DAY1 = 월요일 · 날짜는 서버 시간(UTC−2) 기준', en: 'DAY1 = Monday · dates in server time (UTC−2)', ja: 'DAY1＝月曜日・日付はサーバー時間（UTC−2）基準' }[l], P, P + 62);
+    /* weekday header */
+    [6, 0, 1, 2, 3, 4, 5].forEach(function (dw, c) {
+      var x = P + c * colW;
+      ctx.fillStyle = IMG.FG; ctx.fillRect(x, top, colW, 36);
+      ctx.fillStyle = dw === 6 ? '#ff8a80' : dw === 5 ? '#8ab4ff' : '#fff';
+      ctx.font = '700 14px ' + F; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(DOW[l][dw] + ' · DAY' + (dw + 1), x + colW / 2, top + 18);
+    });
+    var y = top + 36;
+    rows.forEach(function (row, ri) {
+      row.forEach(function (d, c) {
+        var x = P + c * colW;
+        if (!d) { ctx.fillStyle = '#ececE6'; ctx.fillRect(x, y, colW, rowH[ri]); }
+        else drawCell(ctx, F, d, x, y, colW, rowH[ri]);
+        ctx.strokeStyle = IMG.RULE; ctx.lineWidth = 1; ctx.strokeRect(x + .5, y + .5, colW, rowH[ri]);
+      });
+      y += rowH[ri];
+    });
+    ctx.strokeStyle = IMG.FG; ctx.strokeRect(P + .5, top + .5, W - 2 * P, y - top);
+    cv.toBlob(function (b) { if (b) { download(b, fileBase() + '.png'); $('tr-copied').textContent = SAVED[L()]; } }, 'image/png');
+  }
+
+  /* Excel: one row per day; a minimal .xlsx (stored zip) built in the browser */
+  function crc32(u) {
+    var tb = crc32.t;
+    if (!tb) { tb = crc32.t = new Uint32Array(256); for (var n = 0; n < 256; n++) { var c = n; for (var k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; tb[n] = c >>> 0; } }
+    var x = 0xFFFFFFFF;
+    for (var i = 0; i < u.length; i++) x = tb[(x ^ u[i]) & 255] ^ (x >>> 8);
+    return (x ^ 0xFFFFFFFF) >>> 0;
+  }
+  function zipBlob(files, type) {
+    var enc = new TextEncoder(), parts = [], central = [], off = 0, csize = 0;
+    files.forEach(function (f) {
+      var nm = enc.encode(f[0]), data = enc.encode(f[1]), crc = crc32(data);
+      var h = new DataView(new ArrayBuffer(30));
+      h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(6, 0x0800, true);
+      h.setUint16(12, 0x21, true); h.setUint32(14, crc, true); h.setUint32(18, data.length, true); h.setUint32(22, data.length, true); h.setUint16(26, nm.length, true);
+      parts.push(h.buffer, nm, data);
+      var c = new DataView(new ArrayBuffer(46));
+      c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true); c.setUint16(8, 0x0800, true);
+      c.setUint16(14, 0x21, true); c.setUint32(16, crc, true); c.setUint32(20, data.length, true); c.setUint32(24, data.length, true); c.setUint16(28, nm.length, true); c.setUint32(42, off, true);
+      central.push(c.buffer, nm);
+      off += 30 + nm.length + data.length; csize += 46 + nm.length;
+    });
+    var e = new DataView(new ArrayBuffer(22));
+    e.setUint32(0, 0x06054b50, true); e.setUint16(8, files.length, true); e.setUint16(10, files.length, true); e.setUint32(12, csize, true); e.setUint32(16, off, true);
+    return new Blob(parts.concat(central, [e.buffer]), { type: type });
+  }
+  function xesc(s) { return String(s).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, '').replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function saveXlsx() {
+    var r = plan(cur), l = L(), m = cur % 12, COLS = 'ABCDEFG';
+    var head = {
+      ko: ['날짜', '요일', 'DAY', '기차 1번 차장', '기차 1번 수호천사', '기차 2번 차장', '기차 2번 우등승객'],
+      en: ['Date', 'Weekday', 'DAY', 'Train 1 conductor', 'Train 1 VIP', 'Train 2 conductor', 'Train 2 passenger'],
+      ja: ['日付', '曜日', 'DAY', '列車1 車掌', '列車1 VIP', '列車2 車掌', '列車2 優等乗客']
+    }[l];
+    var rows = [[{ v: fullTitle(l), b: 1 }], [], head.map(function (h) { return { v: h, b: 1 }; })];
+    r.days.forEach(function (d) {
+      var two = d.conds.length === 2;
+      rows.push([{ v: d.iso }, { v: DOW[l][d.dow] }, { n: d.dow + 1 }, { v: d.conds[0].name }, { v: d.vips[0] || '' },
+        { v: two ? d.conds[1].name : '' }, { v: two ? d.vips[1] || '' : '' }]);
+    });
+    var sd = rows.map(function (row, ri) {
+      return '<row r="' + (ri + 1) + '">' + row.map(function (c, ci) {
+        var ref = COLS[ci] + (ri + 1);
+        if (c.n != null) return '<c r="' + ref + '"><v>' + c.n + '</v></c>';
+        if (!c.v) return '';
+        return '<c r="' + ref + '" t="inlineStr"' + (c.b ? ' s="1"' : '') + '><is><t xml:space="preserve">' + xesc(c.v) + '</t></is></c>';
+      }).join('') + '</row>';
+    }).join('');
+    var NS = 'http://schemas.openxmlformats.org/spreadsheetml/2006/main', RNS = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships', PK = 'http://schemas.openxmlformats.org/package/2006/';
+    var X = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+    var widths = [12, 7, 6, 20, 22, 20, 22];
+    var files = [
+      ['[Content_Types].xml', X + '<Types xmlns="' + PK + 'content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/>' +
+        '<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>' +
+        '<Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>' +
+        '<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>'],
+      ['_rels/.rels', X + '<Relationships xmlns="' + PK + 'relationships"><Relationship Id="rId1" Type="' + RNS + '/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
+      ['xl/workbook.xml', X + '<workbook xmlns="' + NS + '" xmlns:r="' + RNS + '"><sheets><sheet name="' + ymKey(cur) + '" sheetId="1" r:id="rId1"/></sheets></workbook>'],
+      ['xl/_rels/workbook.xml.rels', X + '<Relationships xmlns="' + PK + 'relationships"><Relationship Id="rId1" Type="' + RNS + '/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="' + RNS + '/styles" Target="styles.xml"/></Relationships>'],
+      ['xl/styles.xml', X + '<styleSheet xmlns="' + NS + '"><fonts count="2"><font><sz val="11"/><name val="Malgun Gothic"/></font><font><b/><sz val="11"/><name val="Malgun Gothic"/></font></fonts>' +
+        '<fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders>' +
+        '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/></cellXfs></styleSheet>'],
+      ['xl/worksheets/sheet1.xml', X + '<worksheet xmlns="' + NS + '"><sheetViews><sheetView workbookViewId="0"><pane ySplit="3" topLeftCell="A4" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>' +
+        widths.map(function (w, i) { return '<col min="' + (i + 1) + '" max="' + (i + 1) + '" width="' + w + '" customWidth="1"/>'; }).join('') + '</cols><sheetData>' + sd + '</sheetData></worksheet>']
+    ];
+    download(zipBlob(files, 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'), fileBase() + '.xlsx');
+    $('tr-copied').textContent = SAVED[L()];
+  }
+  $('tr-png').addEventListener('click', function () { try { savePng(); } catch (e) { $('tr-copied').textContent = T.copyFail[L()]; } });
+  $('tr-xlsx').addEventListener('click', function () { try { saveXlsx(); } catch (e) { $('tr-copied').textContent = T.copyFail[L()]; } });
   $('tr-reset').addEventListener('click', function () {
     var msg = { ko: 'R4 순번과 요일별 고정을 처음 값으로 되돌릴까요?', en: 'Reset the R4 rotation and weekday settings to the defaults?', ja: 'R4の順番と曜日設定を初期値に戻しますか？' }[L()];
     if (!window.confirm(msg)) return;
