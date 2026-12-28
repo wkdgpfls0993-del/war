@@ -533,7 +533,6 @@ figure.map figcaption { font-size: 12.5px; color: var(--muted); }
 .stepper button:hover { background: var(--sel-bg); color: var(--sel-fg); }
 .calc-hint { font-size: 12.5px; color: var(--muted); }
 .res-rank { width: 100%; max-width: 440px; min-height: 48px; font: inherit; font-size: 16px; color: var(--fg); background: var(--surface); border: 1px solid var(--line); border-radius: 0; padding: 8px 12px; }
-.res-total { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
 .calc-out { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0; border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
 .res-card { background: transparent; border: 0; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); border-radius: 0; padding: 18px 22px 22px; display: grid; gap: 4px; align-content: start; }
 .res-card .rc-name { font: 500 11px/1.4 var(--font-mono); letter-spacing: var(--track); text-transform: uppercase; color: var(--muted); }
@@ -2270,7 +2269,7 @@ footer.src li { break-inside: avoid; }
       <div class="res-card"><span class="rc-name"><span class="k">최대 도달 가능 내성</span><span class="e">Max reachable</span><span class="j">最大到達耐性</span></span><b id="lab-max">–</b><span class="rc-sub" id="lab-max-sub"></span></div>
     </div>
     <div class="lab-beat" id="lab-beat"></div>
-    <button type="button" class="lab-go" id="lab-to-calc"><span class="k">이 내성으로 적별 피해 감소 보기 →</span><span class="e">See damage reduction per enemy with this resistance →</span><span class="j">この耐性で敵ごとのダメージ減少を見る →</span></button>
+    <button type="button" class="lab-go" id="lab-to-calc"><span class="k">계급까지 더해 내성 합계 보기 →</span><span class="e">Add your rank and see the full total →</span><span class="j">階級も加えて耐性の合計を見る →</span></button>
   </section>
   <section class="block">
     <h2><span class="k">연구소 레벨별 내성</span><span class="e">Resistance by lab level</span><span class="j">研究所レベル別の耐性</span></h2>
@@ -2290,29 +2289,32 @@ footer.src li { break-inside: avoid; }
 <div id="view-calc" class="wrap" hidden>
   <section class="block">
     <h2><span class="k">저주 내성 계산기</span><span class="e">Curse Resistance calculator</span><span class="j">耐性計算機</span> <small>Season 7</small></h2>
-    <p class="small-note k">내 저주 내성을 넣으면 손실 없이 잡을 수 있는 최고 레벨과, 적 레벨별로 내 부대가 받는 피해 감소(약화)율을 보여줍니다. 데이터와 계산 방식은 Cpt Hedge 「Virus Resistance Calculator」의 Season 7 값을 그대로 옮겼습니다.</p>
-    <p class="small-note e">Enter your Curse Resistance to see the highest level you can beat without losses, and how much your damage is reduced against each enemy level. Data and rules are the Season 7 values from Cpt Hedge's Virus Resistance Calculator.</p>
-    <p class="small-note j">自分の耐性を入力すると、損失なしで倒せる最高レベルと、敵レベルごとのダメージ減少率が表示されます。データと計算方法はCpt Hedge「Virus Resistance Calculator」のシーズン7の値に基づきます。</p>
-    <div class="calc-in">
-      <label for="res-input"><span class="k">내 저주 내성</span><span class="e">Your Curse Resistance</span><span class="j">自分の耐性</span></label>
-      <div class="stepper">
-        <button type="button" id="res-minus" aria-label="-250">−250</button>
-        <input id="res-input" type="number" inputmode="numeric" min="0" max="30000" step="250" value="3000">
-        <button type="button" id="res-plus" aria-label="+250">+250</button>
+    <p class="small-note k">연구소 레벨, 계급, 주간 패스 같은 조건을 고르면 <b>내 저주 내성이 몇이 되는지</b>와 그 내성으로 손실 없이 잡을 수 있는 최고 레벨을 계산합니다.</p>
+    <p class="small-note e">Set your lab level, rank, Weekly Pass and other conditions to see <b>what your Curse Resistance adds up to</b> and the highest levels you can beat with no losses.</p>
+    <p class="small-note j">研究所レベル・階級・週間パスなどの条件を選ぶと、<b>自分の耐性がいくつになるか</b>と、損失なしで倒せる最高レベルを計算します。</p>
+    <div class="calc-in lab-in">
+      <div class="lab-row">
+        <label for="rb-lab"><span class="k">저주 연구소 레벨</span><span class="e">Curse Research Lab level</span><span class="j">Curse Research Lab レベル</span></label>
+        <div class="stepper"><button type="button" data-rb="-1" aria-label="-1">−1</button><input id="rb-lab" type="number" inputmode="numeric" min="0" max="30" value="10"><button type="button" data-rb="1" aria-label="+1">+1</button></div>
       </div>
-      <p class="calc-hint k">「내성 일시 증가」 계획과 주간패스는 각각 +250입니다.</p>
-      <p class="calc-hint e">The Temporary Resistance Boost plan and the Weekly Pass each add +250.</p>
-      <p class="calc-hint j">「一時耐性強化」と週間パスはそれぞれ+250です。</p>
-      <label for="res-rank"><span class="k">계급이 오르면 미리 보기</span><span class="e">Preview a rank-up</span><span class="j">階級が上がった場合を試算</span></label>
-      <select id="res-rank" class="res-rank"></select>
-      <p class="calc-hint k">내 내성은 기지 화면 왼쪽 위 <b>방독면 아이콘 → 「상태 현황」의 「현재 내성」</b>에서 볼 수 있습니다.</p>
-      <p class="calc-hint e">Find yours at the top left of your base: tap the <b>gas mask icon</b> and read the current resistance.</p>
-      <p class="calc-hint j">自分の耐性は、基地画面左上の<b>ガスマスクのアイコン</b>をタップすると確認できます。</p>
-      <p class="calc-hint k">「현재 내성」에는 <b>지금 계급의 내성이 이미 들어 있습니다.</b> 그대로 넣고, 계급이 올랐을 때를 미리 보고 싶을 때만 고르세요.</p>
-      <p class="calc-hint e">The in-game number <b>already includes your current rank.</b> Enter it as is, and choose an option only to preview a rank-up.</p>
-      <p class="calc-hint j">ゲームに表示される耐性には<b>今の階級の分がすでに含まれています。</b>そのまま入力し、階級が上がった場合を試すときだけ選んでください。</p>
-      <p class="res-total" id="res-total" aria-live="polite"></p>
+      <div class="lab-row">
+        <label for="res-rank"><span class="k">진영 계급</span><span class="e">Faction War Rank</span><span class="j">階級（Faction War Rank）</span></label>
+        <select id="res-rank" class="res-rank"></select>
+      </div>
+      <fieldset class="lab-boosts">
+        <legend><span class="k">추가 조건</span><span class="e">Other conditions</span><span class="j">その他の条件</span></legend>
+        <label><input type="checkbox" id="rb-weekly"> <span class="k">주간 패스 구매 +250 (7일)</span><span class="e">Weekly Pass bought +250 (7 days)</span><span class="j">週間パス購入 +250（7日間）</span></label>
+        <label><input type="checkbox" id="rb-temp"> <span class="k">「내성 일시 증가」 계획 사용 +250 (60분)</span><span class="e">Temporary Resistance Boost plan active +250 (60 min)</span><span class="j">「一時耐性強化」使用中 +250（60分）</span></label>
+        <label><input type="checkbox" id="rb-card"> <span class="k">전술 카드 「퇴마사 · 괴물 사냥」 스킬 사용 +250 (PvE 전투만, 15분)</span><span class="e">Tactics Card Purgator – Monster Slayer skill active +250 (PvE only, 15 min)</span><span class="j">戦術カード Purgator – Monster Slayer のスキル使用中 +250（PvEのみ、15分）</span></label>
+        <label><input type="checkbox" id="rb-prot"> <span class="k">기지에 수호자 500 이상 보유 +250 (수호자에게만)</span><span class="e">500+ Protectors at base +250 (Protectors only)</span><span class="j">基地に守護者500以上 +250（守護者のみ）</span></label>
+      </fieldset>
     </div>
+    <div class="calc-out">
+      <div class="res-card"><span class="rc-name"><span class="k">내 저주 내성 합계</span><span class="e">Your Curse Resistance</span><span class="j">耐性の合計</span></span><b id="rb-total" aria-live="polite">–</b><span class="rc-sub" id="rb-sum"></span><span class="rc-sub" id="rb-prot-sub"></span></div>
+    </div>
+    <p class="small-note k">게임의 실제 값은 기지 화면 왼쪽 위 <b>방독면 아이콘 → 「상태 현황」의 「현재 내성」</b>에서 볼 수 있습니다. 합계가 다르면 게임 값을 따르세요.</p>
+    <p class="small-note e">Check the real value in game: tap the <b>gas mask icon</b> at the top left of your base. If the total differs, trust the game.</p>
+    <p class="small-note j">実際の値は、基地画面左上の<b>ガスマスクのアイコン</b>から確認できます。合計と異なる場合はゲームの値を優先してください。</p>
     <div class="calc-out">
       <div class="res-card"><span class="rc-name"><span class="k">요새 보스</span><span class="e">Stronghold Boss</span><span class="j">拠点のボス</span></span><b id="out-boss">–</b><span class="rc-sub" id="out-boss-next"></span></div>
       <div class="res-card"><span class="rc-name"><span class="k">종말의 정예병</span><span class="e">Doom Elite</span><span class="j">終末精鋭</span></span><b id="out-de">–</b><span class="rc-sub" id="out-de-next"></span></div>
@@ -2336,9 +2338,9 @@ footer.src li { break-inside: avoid; }
 
   <section class="block">
     <h2><span class="k">적별 내성 표</span><span class="e">Enemy resistance tables</span><span class="j">敵ごとの耐性一覧</span></h2>
-    <p class="small-note k">「내 피해 감소」는 위에 입력한 내성 기준입니다. 0%면 손실 없이 잡을 수 있습니다.</p>
-    <p class="small-note e">"Your reduction" uses the resistance entered above. 0% means no losses.</p>
-    <p class="small-note j">「ダメージ減少」は上で入力した耐性が基準です。0%なら損失なしで倒せます。</p>
+    <p class="small-note k">「내 피해 감소」는 위에서 계산한 내성 합계 기준입니다. 0%면 손실 없이 잡을 수 있습니다.</p>
+    <p class="small-note e">"Your reduction" uses the total calculated above. 0% means no losses.</p>
+    <p class="small-note j">「ダメージ減少」は上で計算した耐性の合計が基準です。0%なら損失なしで倒せます。</p>
     <h4 class="calc-h"><span class="k">요새 보스</span><span class="e">Stronghold Boss</span><span class="j">拠点のボス</span></h4>
     <div class="tbl"><table class="enemy" data-kind="boss"><thead><tr><th>Lv</th><th><span class="k">적 내성</span><span class="e">Enemy resistance</span><span class="j">敵の耐性</span></th><th><span class="k">내 피해 감소</span><span class="e">Your reduction</span><span class="j">ダメージ減少</span></th></tr></thead><tbody></tbody></table></div>
     <h4 class="calc-h"><span class="k">종말의 정예병</span><span class="e">Doom Elite</span><span class="j">終末精鋭</span></h4>
@@ -2846,7 +2848,6 @@ footer.src li { break-inside: avoid; }
     }).join('');
   });
 
-  var input = document.getElementById('res-input');
   function best(list, me) {
     var b = null;
     list.forEach(function (r) { if (r[1] <= me) b = r; });
@@ -2864,23 +2865,28 @@ footer.src li { break-inside: avoid; }
   function lang() { var l = document.documentElement.getAttribute('data-lang'); return l === 'en' || l === 'ja' ? l : 'ko'; }
 
   // Faction War Rank bonus: totals, not cumulative (Vanguard +250, Guardian and above +500)
-  var rankSel = document.getElementById('res-rank');
   var RANKS = [
-    ['none', 0, '지금 계급 그대로', 'My current rank', '今の階級のまま'],
-    ['up-van', 250, '신병·정찰병 → 황금 선봉대: +250', 'Recruit/Scout → Vanguard: +250', 'Recruit/Scout → Vanguard：+250'],
-    ['up-gua', 250, '선봉대 → 황금 수호병: +250', 'Vanguard → Guardian: +250', 'Vanguard → Guardian：+250'],
-    ['up-gua2', 500, '신병·정찰병 → 황금 수호병: +500', 'Recruit/Scout → Guardian: +500', 'Recruit/Scout → Guardian：+500']
+    ['low', 0, '황금 신병 · 정찰병 I–II: +0', 'Recruit · Scout I–II: +0', 'Recruit · Scout I–II：+0'],
+    ['van', 250, '황금 선봉대 I–III: +250', 'Vanguard I–III: +250', 'Vanguard I–III：+250'],
+    ['gua', 500, '황금 수호병 I 이상: +500', 'Guardian I or higher: +500', 'Guardian I以上：+500']
   ];
+  var rankSel = document.getElementById('res-rank'), labIn = document.getElementById('rb-lab');
+  var wk = document.getElementById('rb-weekly'), tmp = document.getElementById('rb-temp'), prot = document.getElementById('rb-prot'), card = document.getElementById('rb-card');
   rankSel.innerHTML = RANKS.map(function (r) { return '<option value="' + r[0] + '"></option>'; }).join('');
-  try { var savedRank = localStorage.getItem('s7-res-rank'); if (RANKS.some(function (r) { return r[0] === savedRank; })) rankSel.value = savedRank; } catch (e) {}
-  var TOTAL = { ko: '계산에 쓰는 내성: ', en: 'Resistance used: ', ja: '計算に使う耐性：' };
+  var P = { ko: ['연구소 Lv', '계급', '주간 패스', '일시 증가', '수호자는 ', '퇴마사(PvE)'], en: ['Lab Lv', 'Rank', 'Weekly Pass', 'Temp Boost', 'Protectors: ', 'Purgator (PvE)'], ja: ['研究所 Lv', '階級', '週間パス', '一時強化', '守護者は ', 'Purgator（PvE）'] };
+  // same totals as the lab table: +250 to Lv4, +500 to Lv26, +750 to Lv30
+  function labRes(lv) { return lv <= 4 ? 250 * lv : lv <= 26 ? 1000 + 500 * (lv - 4) : 12000 + 750 * (lv - 26); }
+  function labLv() { return Math.max(0, Math.min(30, parseInt(labIn.value, 10) || 0)); }
 
   function update() {
-    var base = Math.max(0, Math.min(30000, parseInt(input.value, 10) || 0));
-    var L = lang();
+    var L = lang(), t = P[L], lv = labLv();
     RANKS.forEach(function (r, i) { rankSel.options[i].textContent = r[L === 'en' ? 3 : L === 'ja' ? 4 : 2]; });
-    var bonus = RANKS[rankSel.selectedIndex][1], me = base + bonus;
-    document.getElementById('res-total').textContent = TOTAL[L] + (bonus ? fmt(base) + ' + ' + fmt(bonus) + ' = ' : '') + fmt(me);
+    var bonus = RANKS[rankSel.selectedIndex][1];
+    var parts = [[t[0] + lv, labRes(lv)], [t[1], bonus], [t[2], wk.checked ? 250 : 0], [t[3], tmp.checked ? 250 : 0], [t[5], card.checked ? 250 : 0]];
+    var me = parts.reduce(function (a, p) { return a + p[1]; }, 0);
+    document.getElementById('rb-total').textContent = fmt(me);
+    document.getElementById('rb-sum').textContent = parts.filter(function (p, i) { return !i || p[1]; }).map(function (p) { return p[0] + ' ' + fmt(p[1]); }).join(' + ');
+    document.getElementById('rb-prot-sub').textContent = prot.checked ? t[4] + fmt(me + 250) : '';
     [['boss', 'out-boss'], ['de', 'out-de'], ['zb', 'out-zb']].forEach(function (p) {
       var list = sets[p[0]];
       var b = best(list, me), n = nextOf(list, me);
@@ -2898,13 +2904,17 @@ footer.src li { break-inside: avoid; }
       rows.forEach(function (tr) { tr.classList.remove('cur'); if (+tr.getAttribute('data-res') <= me) last = tr; });
       if (last) last.classList.add('cur');
     });
-    try { localStorage.setItem('s7-res', String(base)); localStorage.setItem('s7-res-rank', rankSel.value); } catch (e) {}
+    try { localStorage.setItem('s7-res-build', JSON.stringify([lv, rankSel.value, wk.checked, tmp.checked, prot.checked, card.checked])); } catch (e) {}
   }
-  rankSel.addEventListener('change', update);
-  try { var saved = localStorage.getItem('s7-res'); if (saved !== null) input.value = saved; } catch (e) {}
-  input.addEventListener('input', update);
-  document.getElementById('res-minus').addEventListener('click', function () { input.value = Math.max(0, (parseInt(input.value, 10) || 0) - 250); update(); });
-  document.getElementById('res-plus').addEventListener('click', function () { input.value = Math.min(30000, (parseInt(input.value, 10) || 0) + 250); update(); });
+  try {
+    var sv = JSON.parse(localStorage.getItem('s7-res-build') || 'null');
+    if (sv) { labIn.value = sv[0]; if (RANKS.some(function (r) { return r[0] === sv[1]; })) rankSel.value = sv[1]; wk.checked = !!sv[2]; tmp.checked = !!sv[3]; prot.checked = !!sv[4]; card.checked = !!sv[5]; }
+  } catch (e) {}
+  labIn.addEventListener('input', update);
+  labIn.addEventListener('change', function () { labIn.value = labLv(); update(); });
+  [rankSel, wk, tmp, prot, card].forEach(function (el) { el.addEventListener('change', update); });
+  document.querySelectorAll('[data-rb]').forEach(function (b) { b.addEventListener('click', function () { labIn.value = Math.max(0, Math.min(30, labLv() + (+b.getAttribute('data-rb')))); update(); }); });
+  window.S7RES.setBuild = function (lv, w, tm, pr) { labIn.value = lv; wk.checked = w; tmp.checked = tm; prot.checked = pr; update(); };
   new MutationObserver(update).observe(document.documentElement, { attributes: true, attributeFilter: ['data-lang'] });
   update();
 })();
@@ -3029,9 +3039,9 @@ footer.src li { break-inside: avoid; }
   var cur = document.getElementById('lab-cur'), tgt = document.getElementById('lab-tgt');
   var wk = document.getElementById('lab-weekly'), tmp = document.getElementById('lab-temp'), prot = document.getElementById('lab-prot');
   var T = {
-    ko: { lab: '연구소', extra: '추가', none: '추가 없음', need: '레벨을 이미 넘었습니다', beat: '이 내성으로 손실 없이 잡을 수 있는 최고 레벨', boss: '요새 보스', de: '종말의 정예병', zb: '좀비', nothing: '아직 없음', all: 'Lv30 + 주간 패스 + 일시 증가', allp: '수호자 부대는 +250 더' },
-    en: { lab: 'Lab', extra: 'extra', none: 'no extras', need: 'already reached', beat: 'Highest level you can beat with no losses at this resistance', boss: 'Stronghold Boss', de: 'Doom Elite', zb: 'Zombie', nothing: 'None yet', all: 'Lv30 + Weekly Pass + Temp Boost', allp: 'Protector squads +250 more' },
-    ja: { lab: '研究所', extra: '追加', none: '追加なし', need: 'すでに到達', beat: 'この耐性で損失なしで倒せる最高レベル', boss: '拠点のボス', de: '終末精鋭', zb: 'ゾンビ', nothing: 'まだなし', all: 'Lv30＋週間パス＋一時強化', allp: '守護者部隊はさらに+250' }
+    ko: { lab: '연구소', extra: '추가', none: '추가 없음', need: '레벨을 이미 넘었습니다', beat: '이 내성으로 손실 없이 잡을 수 있는 최고 레벨', boss: '요새 보스', de: '종말의 정예병', zb: '좀비', nothing: '아직 없음', all: 'Lv30 + 계급 500 + 주간 패스 + 일시 증가', allp: '퇴마사 카드(PvE)와 수호자는 각각 +250 더' },
+    en: { lab: 'Lab', extra: 'extra', none: 'no extras', need: 'already reached', beat: 'Highest level you can beat with no losses at this resistance', boss: 'Stronghold Boss', de: 'Doom Elite', zb: 'Zombie', nothing: 'None yet', all: 'Lv30 + rank 500 + Weekly Pass + Temp Boost', allp: 'Purgator card (PvE) and Protectors +250 each on top' },
+    ja: { lab: '研究所', extra: '追加', none: '追加なし', need: 'すでに到達', beat: 'この耐性で損失なしで倒せる最高レベル', boss: '拠点のボス', de: '終末精鋭', zb: 'ゾンビ', nothing: 'まだなし', all: 'Lv30＋階級500＋週間パス＋一時強化', allp: 'Purgatorカード（PvE）と守護者はそれぞれさらに+250' }
   };
   function clamp(el) { var v = Math.max(0, Math.min(30, parseInt(el.value, 10) || 0)); el.value = v; return v; }
   function update() {
@@ -3043,7 +3053,7 @@ footer.src li { break-inside: avoid; }
     document.getElementById('lab-now-sub').textContent = t.lab + ' Lv' + c + ' ' + fmt(resAt(c)) + (extra ? ' + ' + t.extra + ' ' + fmt(extra) : ' · ' + t.none);
     document.getElementById('lab-then').textContent = fmt(then);
     document.getElementById('lab-then-sub').textContent = 'Lv' + Math.max(c, g) + (then > now ? ' (+' + fmt(then - now) + ')' : '');
-    document.getElementById('lab-max').textContent = fmt(15500);
+    document.getElementById('lab-max').textContent = fmt(16000);
     document.getElementById('lab-max-sub').textContent = t.all + ' · ' + t.allp;
     // what can be beaten
     var R = window.S7RES, box = document.getElementById('lab-beat');
@@ -3061,9 +3071,7 @@ footer.src li { break-inside: avoid; }
   [cur, tgt].forEach(function (el) { el.addEventListener('input', update); });
   [wk, tmp, prot].forEach(function (el) { el.addEventListener('change', update); });
   document.getElementById('lab-to-calc').addEventListener('click', function () {
-    var ri = document.getElementById('res-input');
-    ri.value = document.getElementById('lab-now').textContent.replace(/,/g, '');
-    ri.dispatchEvent(new Event('input'));
+    window.S7RES.setBuild(clamp(cur), wk.checked, tmp.checked, prot.checked);
     document.getElementById('tab-calc').click();
   });
   new MutationObserver(function () { drawTable(); update(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-lang'] });
