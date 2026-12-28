@@ -236,7 +236,7 @@ html:not([data-lang="en"]):not([data-lang="ja"]) :is(.top .sub, .thesis, .term p
 .bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .tabs {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 0;
   padding: 0;
 }
@@ -592,7 +592,7 @@ tbody tr.cur .dr { color: inherit; }
 .lab-boosts { min-inline-size: 0; border: 1px solid var(--line); border-radius: 0; padding: 10px 14px 14px; margin: 0; display: grid; gap: 8px; }
 .lab-boosts legend { font: 500 11px/1.4 var(--font-mono); letter-spacing: var(--track); text-transform: uppercase; padding: 0 6px; }
 .lab-boosts label { display: flex; align-items: center; gap: 10px; font-size: 14px; cursor: pointer; }
-.lab-boosts input { width: 18px; height: 18px; accent-color: var(--fg); }
+.lab-boosts input { flex: none; width: 18px; height: 18px; accent-color: var(--fg); }
 .lab-beat { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; background: var(--surface); border: 1px solid var(--line); border-radius: 0; padding: 12px 14px; font-size: 13px; }
 .lab-beat-t { width: 100%; font: 500 11px/1.4 var(--font-mono); letter-spacing: var(--track); text-transform: uppercase; color: var(--muted); }
 .lab-beat .chip b { color: var(--fg); }
@@ -863,7 +863,6 @@ footer.src li { break-inside: avoid; }
       <button id="tab-overview" role="tab" aria-selected="true" data-view="overview"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18m-11 0v12"/></svg><span class="k"><span class="full">전체 요약</span><span class="short">요약</span></span><span class="e"><span class="full">Overview</span><span class="short">Overview</span></span><span class="j"><span class="full">全体まとめ</span><span class="short">概要</span></span></button>
       <button id="tab-cal" role="tab" aria-selected="false" data-view="cal"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4m8-4v4M3 10h18m-13 5h2m4 0h2"/></svg><span class="k"><span class="full">시즌 캘린더</span><span class="short">캘린더</span></span><span class="e"><span class="full">Calendar</span><span class="short">Calendar</span></span><span class="j"><span class="full">カレンダー</span><span class="short">日程</span></span></button>
       <button id="tab-details" role="tab" aria-selected="false" data-view="details"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h12M9 12h12M9 18h12M3 6h1M3 12h1M3 18h1"/></svg><span class="k"><span class="full">파트별 세부</span><span class="short">세부</span></span><span class="e"><span class="full">Details by part</span><span class="short">Details</span></span><span class="j"><span class="full">パート別詳細</span><span class="short">詳細</span></span></button>
-      <button id="tab-lab" role="tab" aria-selected="false" data-view="lab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6m-5 0v7l-5.5 8.5A1.6 1.6 0 0 0 6 21h12a1.6 1.6 0 0 0 1.5-2.5L14 10V3M7 15h10"/></svg><span class="k"><span class="full">연구소 계산기</span><span class="short">연구소</span></span><span class="e"><span class="full">Lab calc</span><span class="short">Lab</span></span><span class="j"><span class="full">研究所計算</span><span class="short">研究所</span></span></button>
       <button id="tab-calc" role="tab" aria-selected="false" data-view="calc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v5c0 5-3 8-8 10-5-2-8-5-8-10V6l8-3zM9 11h6m-6 4h6"/></svg><span class="k"><span class="full">내성 계산기</span><span class="short">계산기</span></span><span class="e"><span class="full">Resistance calc</span><span class="short">Calc</span></span><span class="j"><span class="full">耐性計算</span><span class="short">計算</span></span></button>
       <button id="tab-train" role="tab" aria-selected="false" data-view="train"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="14" rx="2"/><path d="M5 11h14M9 14h.01M15 14h.01M9 17l-3 4m9-4 3 4"/></svg><span class="k"><span class="full">기차 차장</span><span class="short">기차</span></span><span class="e"><span class="full">Train</span><span class="short">Train</span></span><span class="j"><span class="full">列車の車掌</span><span class="short">列車</span></span></button>
     </div>
@@ -1386,7 +1385,7 @@ footer.src li { break-inside: avoid; }
       </tbody>
     </table></div>
     <ul class="k">
-      <li><b>저주 연구소 레벨별 내성:</b> Lv1–4는 레벨당 +250, Lv5–26은 +500, Lv27–30은 +750씩 올라 <b>Lv10 = 4,000 · Lv20 = 9,000 · Lv30 = 15,000</b>입니다. 레벨별 표와 필요한 성수는 「연구소 계산기」 탭에 있습니다.</li>
+      <li><b>저주 연구소 레벨별 내성:</b> Lv1–4는 레벨당 +250, Lv5–26은 +500, Lv27–30은 +750씩 올라 <b>Lv10 = 4,000 · Lv20 = 9,000 · Lv30 = 15,000</b>입니다. 레벨별 표와 필요한 성수는 「내성 계산기」 탭에 있습니다.</li>
       <li><b>저주 연구소 짓기:</b> 강철 700이 듭니다. 업그레이드에는 성수를 씁니다.</li>
       <li><b>축복의 샘 짓는 조건:</b> 1번 샘은 저주 연구소 Lv1, 2번 샘은 1번 샘 Lv10, 3번 샘은 2번 샘 Lv10이 필요합니다.</li>
       <li><b>저주 내성:</b> 주간패스 +250(주간패스 전용 축복의 샘 추가). 축복의 샘은 레벨을 올린 뒤 수확할수록 많이 나옵니다(S3 팁).</li>
@@ -1395,7 +1394,7 @@ footer.src li { break-inside: avoid; }
       <li>시즌이 끝나면 성수·미스릴·에너지배터리는 직업 경험치로 바뀌고, 시즌 건물과 수호자는 사라집니다.</li>
     </ul>
     <ul class="e">
-      <li><b>Resistance by lab level:</b> +250 per level up to Lv4, +500 from Lv5 to Lv26, +750 from Lv27 to Lv30, so <b>Lv10 = 4,000 · Lv20 = 9,000 · Lv30 = 15,000</b>. Full table and Sacred Water costs are in the "Lab calc" tab.</li>
+      <li><b>Resistance by lab level:</b> +250 per level up to Lv4, +500 from Lv5 to Lv26, +750 from Lv27 to Lv30, so <b>Lv10 = 4,000 · Lv20 = 9,000 · Lv30 = 15,000</b>. Full table and Sacred Water costs are in the "Resistance calc" tab.</li>
       <li><b>Building the Curse Research Lab:</b> costs 700 Iron. Upgrades use Sacred Water.</li>
       <li><b>Unlocking Blessing Fountains:</b> the 1st needs Curse Research Lab Lv1, the 2nd needs the 1st at Lv10, and the 3rd needs the 2nd at Lv10.</li>
       <li><b>Curse Resistance:</b> Weekly Pass +250 (plus an extra Blessing Fountain). Level the fountain before harvesting for more output (S3 tip).</li>
@@ -1404,7 +1403,7 @@ footer.src li { break-inside: avoid; }
       <li>At season end Sacred Water, Mithril and Power Cells become Profession EXP; season buildings and Protectors disappear.</li>
     </ul>
     <ul class="j">
-      <li><b>研究所レベル別の耐性：</b>Lv4までは1レベル+250、Lv5–26は+500、Lv27–30は+750で、<b>Lv10＝4,000・Lv20＝9,000・Lv30＝15,000</b>。レベル別の表と必要な聖水は「研究所計算」タブにあります。</li>
+      <li><b>研究所レベル別の耐性：</b>Lv4までは1レベル+250、Lv5–26は+500、Lv27–30は+750で、<b>Lv10＝4,000・Lv20＝9,000・Lv30＝15,000</b>。レベル別の表と必要な聖水は「耐性計算」タブにあります。</li>
       <li><b>Curse Research Labの建設：</b>鉄700が必要です。強化には聖水を使います。</li>
       <li><b>Blessing Fountainの建設条件：</b>1つ目はCurse Research Lab Lv1、2つ目は1つ目のLv10、3つ目は2つ目のLv10が必要です。</li>
       <li><b>耐性：</b>週間パスで+250（専用の泉も追加）。聖水は施設レベルを上げてから収穫するほど多く取れます（S3のコツ）。</li>
@@ -2240,51 +2239,6 @@ footer.src li { break-inside: avoid; }
   </footer>
 </div>
 
-<!-- ============ CURSE RESEARCH LAB CALCULATOR ============ -->
-<div id="view-lab" class="wrap" hidden>
-  <section class="block">
-    <h2><span class="k">저주 연구소 내성 계산기</span><span class="e">Curse Research Lab calculator</span><span class="j">Curse Research Lab 計算機</span> <small>Season 7</small></h2>
-    <p class="small-note k">연구소 레벨을 고르면 내 저주 내성과 잡을 수 있는 적 레벨, 목표 레벨에서의 내성을 계산합니다. 데이터: Cpt Hedge 「Curse Research Lab (Season 7)」 기본값(감소 버프 미적용).</p>
-    <p class="small-note e">Pick your lab level to see your Curse Resistance, what you can beat, and your resistance at a target level. Data: Cpt Hedge "Curse Research Lab (Season 7)" base values, no reduction buffs.</p>
-    <p class="small-note j">研究所のレベルを選ぶと、耐性・倒せる敵レベル・目標レベルでの耐性を計算します。データ：Cpt Hedge「Curse Research Lab（Season 7）」の基本値（短縮バフなし）。</p>
-    <div class="calc-in lab-in">
-      <div class="lab-row">
-        <label for="lab-cur"><span class="k">현재 연구소 레벨</span><span class="e">Current lab level</span><span class="j">現在の研究所レベル</span></label>
-        <div class="stepper"><button type="button" data-step="lab-cur:-1">−1</button><input id="lab-cur" type="number" inputmode="numeric" min="0" max="30" value="10"><button type="button" data-step="lab-cur:1">+1</button></div>
-      </div>
-      <div class="lab-row">
-        <label for="lab-tgt"><span class="k">목표 레벨</span><span class="e">Target level</span><span class="j">目標レベル</span></label>
-        <div class="stepper"><button type="button" data-step="lab-tgt:-1">−1</button><input id="lab-tgt" type="number" inputmode="numeric" min="0" max="30" value="30"><button type="button" data-step="lab-tgt:1">+1</button></div>
-      </div>
-      <fieldset class="lab-boosts">
-        <legend><span class="k">추가 내성</span><span class="e">Extra resistance</span><span class="j">追加の耐性</span></legend>
-        <label><input type="checkbox" id="lab-weekly" checked> <span class="k">주간 패스 +250</span><span class="e">Weekly Pass +250</span><span class="j">週間パス +250</span></label>
-        <label><input type="checkbox" id="lab-temp"> <span class="k">「내성 일시 증가」 계획 +250 (60분)</span><span class="e">Temporary Resistance Boost plan +250 (60 min)</span><span class="j">「一時耐性強化」+250（60分）</span></label>
-        <label><input type="checkbox" id="lab-prot"> <span class="k">수호자 「적응의 힘」 +250 (수호자 500 이상 보유 시, 수호자 부대만)</span><span class="e">Protector Power of Adaptation +250 (Protector squads only)</span><span class="j">守護者 Power of Adaptation +250（守護者部隊のみ）</span></label>
-      </fieldset>
-    </div>
-    <div class="calc-out lab-out">
-      <div class="res-card"><span class="rc-name"><span class="k">현재 내 내성</span><span class="e">Your resistance now</span><span class="j">現在の耐性</span></span><b id="lab-now">–</b><span class="rc-sub" id="lab-now-sub"></span></div>
-      <div class="res-card"><span class="rc-name"><span class="k">목표 레벨 도달 시</span><span class="e">At target level</span><span class="j">目標レベル到達時</span></span><b id="lab-then">–</b><span class="rc-sub" id="lab-then-sub"></span></div>
-      <div class="res-card"><span class="rc-name"><span class="k">최대 도달 가능 내성</span><span class="e">Max reachable</span><span class="j">最大到達耐性</span></span><b id="lab-max">–</b><span class="rc-sub" id="lab-max-sub"></span></div>
-    </div>
-    <div class="lab-beat" id="lab-beat"></div>
-    <button type="button" class="lab-go" id="lab-to-calc"><span class="k">계급까지 더해 내성 합계 보기 →</span><span class="e">Add your rank and see the full total →</span><span class="j">階級も加えて耐性の合計を見る →</span></button>
-  </section>
-  <section class="block">
-    <h2><span class="k">연구소 레벨별 내성</span><span class="e">Resistance by lab level</span><span class="j">研究所レベル別の耐性</span></h2>
-    <p class="small-note k">「누적 내성」은 그 레벨까지 올렸을 때 연구소가 주는 내성 합계, 「증가」는 바로 전 레벨보다 늘어나는 양입니다. Lv4까지는 250씩, Lv5–26은 500씩, Lv27–30은 750씩 오릅니다.</p>
-    <p class="small-note e">"Total" is the lab's resistance at that level; "Gain" is the increase from the level before. +250 per level to Lv4, +500 per level from Lv5 to Lv26, +750 per level from Lv27 to Lv30.</p>
-    <p class="small-note j">「累計」はそのレベルでの研究所の耐性、「増加」は前のレベルからの増加分です。Lv4までは+250、Lv5–26は+500、Lv27–30は+750ずつ。</p>
-    <div class="tbl tall"><table id="lab-table">
-      <thead><tr><th>Lv</th><th class="n"><span class="k">누적 내성</span><span class="e">Total</span><span class="j">累計</span></th><th class="n"><span class="k">증가</span><span class="e">Gain</span><span class="j">増加</span></th><th class="n"><span class="k">성수</span><span class="e">Sacred Water</span><span class="j">聖水</span></th><th class="n"><span class="k">시간</span><span class="e">Time</span><span class="j">時間</span></th></tr></thead>
-      <tbody></tbody>
-    </table></div>
-    <p class="small-note k">출처: <a href="https://cpt-hedge.com/buildings/curse-research-lab-s7" target="_blank" rel="noopener">Cpt Hedge · Curse Research Lab (Season 7)</a>. 건설 속도·자원 감소 버프가 있으면 실제 성수와 시간은 더 적습니다.</p>
-    <p class="small-note e">Source: <a href="https://cpt-hedge.com/buildings/curse-research-lab-s7" target="_blank" rel="noopener">Cpt Hedge · Curse Research Lab (Season 7)</a>. Speed and cost-reduction buffs lower the real cost and time.</p>
-    <p class="small-note j">出典：<a href="https://cpt-hedge.com/buildings/curse-research-lab-s7" target="_blank" rel="noopener">Cpt Hedge・Curse Research Lab（Season 7）</a>。建設速度・資源短縮バフがあれば実際の聖水と時間は少なくなります。</p>
-  </section>
-</div>
 <!-- ============ RESISTANCE CALCULATOR ============ -->
 <div id="view-calc" class="wrap" hidden>
   <section class="block">
@@ -2304,9 +2258,9 @@ footer.src li { break-inside: avoid; }
       <fieldset class="lab-boosts">
         <legend><span class="k">추가 조건</span><span class="e">Other conditions</span><span class="j">その他の条件</span></legend>
         <label><input type="checkbox" id="rb-weekly"> <span class="k">주간 패스 구매 +250 (7일)</span><span class="e">Weekly Pass bought +250 (7 days)</span><span class="j">週間パス購入 +250（7日間）</span></label>
-        <label><input type="checkbox" id="rb-temp"> <span class="k">「내성 일시 증가」 계획 사용 +250 (60분)</span><span class="e">Temporary Resistance Boost plan active +250 (60 min)</span><span class="j">「一時耐性強化」使用中 +250（60分）</span></label>
+        <label><input type="checkbox" id="rb-prot"> <span class="k">수호자 출정 +250</span><span class="e">Marching with Protectors +250</span><span class="j">守護者の出撃 +250</span></label>
+        <label><input type="checkbox" id="rb-temp"> <span class="k">전투 계획 「내성 일시 증가」 사용 +250 (60분)</span><span class="e">Combat plan "Temporary Resistance Boost" active +250 (60 min)</span><span class="j">作戦計画「一時耐性強化」使用 +250（60分）</span></label>
         <label><input type="checkbox" id="rb-card"> <span class="k">전술 카드 「퇴마사 · 괴물 사냥」 스킬 사용 +250 (PvE 전투만, 15분)</span><span class="e">Tactics Card Purgator – Monster Slayer skill active +250 (PvE only, 15 min)</span><span class="j">戦術カード Purgator – Monster Slayer のスキル使用中 +250（PvEのみ、15分）</span></label>
-        <label><input type="checkbox" id="rb-prot"> <span class="k">기지에 수호자 500 이상 보유 +250 (수호자에게만)</span><span class="e">500+ Protectors at base +250 (Protectors only)</span><span class="j">基地に守護者500以上 +250（守護者のみ）</span></label>
       </fieldset>
     </div>
     <div class="calc-out">
@@ -2323,6 +2277,20 @@ footer.src li { break-inside: avoid; }
     <p class="small-note k">카드의 숫자는 <b>손실 없이(피해 감소 0%) 잡을 수 있는 최고 레벨</b>입니다.</p>
     <p class="small-note e">Each card shows the <b>highest level you can beat with no losses</b> (0% damage reduction).</p>
     <p class="small-note j">カードの数字は<b>損失なし（ダメージ減少0%）で倒せる最高レベル</b>です。</p>
+  </section>
+
+  <section class="block">
+    <h2><span class="k">연구소 레벨별 내성</span><span class="e">Resistance by lab level</span><span class="j">研究所レベル別の耐性</span></h2>
+    <p class="small-note k">「누적 내성」은 그 레벨까지 올렸을 때 연구소가 주는 내성 합계, 「증가」는 바로 전 레벨보다 늘어나는 양입니다. Lv4까지는 250씩, Lv5–26은 500씩, Lv27–30은 750씩 오릅니다.</p>
+    <p class="small-note e">"Total" is the lab's resistance at that level; "Gain" is the increase from the level before. +250 per level to Lv4, +500 per level from Lv5 to Lv26, +750 per level from Lv27 to Lv30.</p>
+    <p class="small-note j">「累計」はそのレベルでの研究所の耐性、「増加」は前のレベルからの増加分です。Lv4までは+250、Lv5–26は+500、Lv27–30は+750ずつ。</p>
+    <div class="tbl tall"><table id="lab-table">
+      <thead><tr><th>Lv</th><th class="n"><span class="k">누적 내성</span><span class="e">Total</span><span class="j">累計</span></th><th class="n"><span class="k">증가</span><span class="e">Gain</span><span class="j">増加</span></th><th class="n"><span class="k">성수</span><span class="e">Sacred Water</span><span class="j">聖水</span></th><th class="n"><span class="k">시간</span><span class="e">Time</span><span class="j">時間</span></th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+    <p class="small-note k">출처: <a href="https://cpt-hedge.com/buildings/curse-research-lab-s7" target="_blank" rel="noopener">Cpt Hedge · Curse Research Lab (Season 7)</a>. 건설 속도·자원 감소 버프가 있으면 실제 성수와 시간은 더 적습니다.</p>
+    <p class="small-note e">Source: <a href="https://cpt-hedge.com/buildings/curse-research-lab-s7" target="_blank" rel="noopener">Cpt Hedge · Curse Research Lab (Season 7)</a>. Speed and cost-reduction buffs lower the real cost and time.</p>
+    <p class="small-note j">出典：<a href="https://cpt-hedge.com/buildings/curse-research-lab-s7" target="_blank" rel="noopener">Cpt Hedge・Curse Research Lab（Season 7）</a>。建設速度・資源短縮バフがあれば実際の聖水と時間は少なくなります。</p>
   </section>
 
   <section class="block">
@@ -2904,6 +2872,7 @@ footer.src li { break-inside: avoid; }
       rows.forEach(function (tr) { tr.classList.remove('cur'); if (+tr.getAttribute('data-res') <= me) last = tr; });
       if (last) last.classList.add('cur');
     });
+    if (window.S7RES.onLab) window.S7RES.onLab(lv);
     try { localStorage.setItem('s7-res-build', JSON.stringify([lv, rankSel.value, wk.checked, tmp.checked, prot.checked, card.checked])); } catch (e) {}
   }
   try {
@@ -2914,7 +2883,7 @@ footer.src li { break-inside: avoid; }
   labIn.addEventListener('change', function () { labIn.value = labLv(); update(); });
   [rankSel, wk, tmp, prot, card].forEach(function (el) { el.addEventListener('change', update); });
   document.querySelectorAll('[data-rb]').forEach(function (b) { b.addEventListener('click', function () { labIn.value = Math.max(0, Math.min(30, labLv() + (+b.getAttribute('data-rb')))); update(); }); });
-  window.S7RES.setBuild = function (lv, w, tm, pr) { labIn.value = lv; wk.checked = w; tmp.checked = tm; prot.checked = pr; update(); };
+  window.S7RES.refresh = update;
   new MutationObserver(update).observe(document.documentElement, { attributes: true, attributeFilter: ['data-lang'] });
   update();
 })();
@@ -2926,7 +2895,7 @@ footer.src li { break-inside: avoid; }
   var input = document.getElementById('site-search');
   var box = document.getElementById('search-res');
   var PH = { ko: '검색 (예: 모래벌레, 군공, 연구소)', en: 'Search (e.g. sandworm, War Merit, lab)', ja: '検索（例：砂虫、軍功、研究所）' };
-  var WHERE = { overview: { ko: '전체 요약', en: 'Overview', ja: '全体まとめ' }, cal: { ko: '시즌 캘린더', en: 'Calendar', ja: 'カレンダー' }, details: { ko: '파트별 세부', en: 'Details', ja: 'パート別詳細' }, lab: { ko: '연구소 계산기', en: 'Lab calc', ja: '研究所計算' }, calc: { ko: '내성 계산기', en: 'Resistance calc', ja: '耐性計算' }, train: { ko: '기차 차장', en: 'Train', ja: '列車' } };
+  var WHERE = { overview: { ko: '전체 요약', en: 'Overview', ja: '全体まとめ' }, cal: { ko: '시즌 캘린더', en: 'Calendar', ja: 'カレンダー' }, details: { ko: '파트별 세부', en: 'Details', ja: 'パート別詳細' }, calc: { ko: '내성 계산기', en: 'Resistance calc', ja: '耐性計算' }, train: { ko: '기차 차장', en: 'Train', ja: '列車' } };
   var EMPTY = { ko: '검색 결과가 없습니다.', en: 'No results.', ja: '検索結果がありません。' };
   var cls = { ko: 'k', en: 'e', ja: 'j' };
   function lang() { var l = document.documentElement.getAttribute('data-lang'); return l === 'en' || l === 'ja' ? l : 'ko'; }
@@ -2938,7 +2907,7 @@ footer.src li { break-inside: avoid; }
   }
   function targets() {
     var list = [];
-    document.querySelectorAll('#view-overview section.block, #view-cal section.block, #view-details article.part, #view-lab section.block, #view-calc section.block, #view-train section.block').forEach(function (el) { list.push(el); });
+    document.querySelectorAll('#view-overview section.block, #view-cal section.block, #view-details article.part, #view-calc section.block, #view-train section.block').forEach(function (el) { list.push(el); });
     return list;
   }
   function titleOf(el, L) { var h = el.querySelector('h2, h3'); return h ? visibleText(h, L) : ''; }
@@ -3011,7 +2980,7 @@ footer.src li { break-inside: avoid; }
 </script>
 
 <script>
-/* Curse Research Lab calculator — Season 7 data from Cpt Hedge (buildings/curse-research-lab-s7) */
+/* Curse Research Lab level table, used by the resistance calculator — Season 7 data from Cpt Hedge (buildings/curse-research-lab-s7) */
 (function () {
   // [level, sacred water, build seconds, total curse resistance]
   var LAB = [[1,700,4,250],[2,11200,750,500],[3,22400,1125,750],[4,44800,1688,1000],[5,89600,2532,1500],[6,125400,3797,2000],[7,163100,5696,2500],[8,195700,8543,3000],[9,234800,12815,3500],[10,281800,19222,4000],[11,338100,21144,4500],[12,405800,23259,5000],[13,486900,25585,5500],[14,584300,28143,6000],[15,701200,30957,6500],[16,771300,34053,7000],[17,848400,37458,7500],[18,933300,41204,8000],[19,1030000,45324,8500],[20,1130000,49857,9000],[21,1240000,54842,9500],[22,1370000,60326,10000],[23,1500000,66359,10500],[24,1650000,72995,11000],[25,1820000,80294,11500],[26,2000000,88324,12000],[27,2200000,97156,12750],[28,2310000,106871,13500],[29,2430000,117559,14250],[30,2550000,129314,15000]];
@@ -3024,7 +2993,6 @@ footer.src li { break-inside: avoid; }
     return out.join(' ');
   }
   function shortWater(n) { return n >= 1e6 ? (n / 1e6).toFixed(2).replace(/\.?0+$/, '') + 'M' : n >= 1e3 ? (n / 1e3).toFixed(1).replace(/\.0$/, '') + 'k' : String(n); }
-  function resAt(lv) { return lv <= 0 ? 0 : LAB[Math.min(30, lv) - 1][3]; }
 
   // level table
   var tb = document.querySelector('#lab-table tbody');
@@ -3036,46 +3004,11 @@ footer.src li { break-inside: avoid; }
     }).join('');
   }
 
-  var cur = document.getElementById('lab-cur'), tgt = document.getElementById('lab-tgt');
-  var wk = document.getElementById('lab-weekly'), tmp = document.getElementById('lab-temp'), prot = document.getElementById('lab-prot');
-  var T = {
-    ko: { lab: '연구소', extra: '추가', none: '추가 없음', need: '레벨을 이미 넘었습니다', beat: '이 내성으로 손실 없이 잡을 수 있는 최고 레벨', boss: '요새 보스', de: '종말의 정예병', zb: '좀비', nothing: '아직 없음', all: 'Lv30 + 계급 500 + 주간 패스 + 일시 증가', allp: '퇴마사 카드(PvE)와 수호자는 각각 +250 더' },
-    en: { lab: 'Lab', extra: 'extra', none: 'no extras', need: 'already reached', beat: 'Highest level you can beat with no losses at this resistance', boss: 'Stronghold Boss', de: 'Doom Elite', zb: 'Zombie', nothing: 'None yet', all: 'Lv30 + rank 500 + Weekly Pass + Temp Boost', allp: 'Purgator card (PvE) and Protectors +250 each on top' },
-    ja: { lab: '研究所', extra: '追加', none: '追加なし', need: 'すでに到達', beat: 'この耐性で損失なしで倒せる最高レベル', boss: '拠点のボス', de: '終末精鋭', zb: 'ゾンビ', nothing: 'まだなし', all: 'Lv30＋階級500＋週間パス＋一時強化', allp: 'Purgatorカード（PvE）と守護者はそれぞれさらに+250' }
+  window.S7RES.onLab = function (c) {
+    tb.querySelectorAll('tr').forEach(function (tr) { tr.classList.toggle('cur', +tr.getAttribute('data-lv') === c); });
   };
-  function clamp(el) { var v = Math.max(0, Math.min(30, parseInt(el.value, 10) || 0)); el.value = v; return v; }
-  function update() {
-    var L = lang(), t = T[L];
-    var c = clamp(cur), g = clamp(tgt);
-    var extra = (wk.checked ? 250 : 0) + (tmp.checked ? 250 : 0) + (prot.checked ? 250 : 0);
-    var now = resAt(c) + extra, then = resAt(Math.max(c, g)) + extra;
-    document.getElementById('lab-now').textContent = fmt(now);
-    document.getElementById('lab-now-sub').textContent = t.lab + ' Lv' + c + ' ' + fmt(resAt(c)) + (extra ? ' + ' + t.extra + ' ' + fmt(extra) : ' · ' + t.none);
-    document.getElementById('lab-then').textContent = fmt(then);
-    document.getElementById('lab-then-sub').textContent = 'Lv' + Math.max(c, g) + (then > now ? ' (+' + fmt(then - now) + ')' : '');
-    document.getElementById('lab-max').textContent = fmt(16000);
-    document.getElementById('lab-max-sub').textContent = t.all + ' · ' + t.allp;
-    // what can be beaten
-    var R = window.S7RES, box = document.getElementById('lab-beat');
-    if (R) {
-      var best = function (list) { var b = null; list.forEach(function (r) { if (r[1] <= now) b = r; }); return b ? 'Lv ' + b[0] : t.nothing; };
-      box.innerHTML = '<span class="lab-beat-t">' + t.beat + '</span><span class="chip">' + t.boss + ' <b>' + best(R.BOSS) + '</b></span><span class="chip">' + t.de + ' <b>' + best(R.DE) + '</b></span><span class="chip">' + t.zb + ' <b>' + best(R.ZB) + '</b></span>';
-    }
-    tb.querySelectorAll('tr').forEach(function (tr) { var lv = +tr.getAttribute('data-lv'); tr.classList.toggle('cur', lv === c); tr.classList.toggle('tgt', lv === g && g > c); });
-    try { localStorage.setItem('s7-lab', JSON.stringify([c, g, wk.checked, tmp.checked, prot.checked])); } catch (e) {}
-  }
-  try { var s = JSON.parse(localStorage.getItem('s7-lab') || 'null'); if (s) { cur.value = s[0]; tgt.value = s[1]; wk.checked = s[2]; tmp.checked = s[3]; prot.checked = s[4]; } } catch (e) {}
-  document.querySelectorAll('[data-step]').forEach(function (b) {
-    b.addEventListener('click', function () { var p = b.getAttribute('data-step').split(':'); var el = document.getElementById(p[0]); el.value = (parseInt(el.value, 10) || 0) + (+p[1]); update(); });
-  });
-  [cur, tgt].forEach(function (el) { el.addEventListener('input', update); });
-  [wk, tmp, prot].forEach(function (el) { el.addEventListener('change', update); });
-  document.getElementById('lab-to-calc').addEventListener('click', function () {
-    window.S7RES.setBuild(clamp(cur), wk.checked, tmp.checked, prot.checked);
-    document.getElementById('tab-calc').click();
-  });
-  new MutationObserver(function () { drawTable(); update(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-lang'] });
-  drawTable(); update();
+  new MutationObserver(function () { drawTable(); window.S7RES.refresh(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-lang'] });
+  drawTable(); window.S7RES.refresh();
 })();
 </script>
 
@@ -3182,7 +3115,6 @@ footer.src li { break-inside: avoid; }
     document.getElementById('view-details').hidden = view !== 'details';
     document.getElementById('view-calc').hidden = view !== 'calc';
     document.getElementById('view-cal').hidden = view !== 'cal';
-    document.getElementById('view-lab').hidden = view !== 'lab';
     document.getElementById('view-train').hidden = view !== 'train';
     document.querySelectorAll('[data-view]').forEach(function (b) {
       b.setAttribute('aria-selected', String(b.getAttribute('data-view') === view));
@@ -3193,7 +3125,8 @@ footer.src li { break-inside: avoid; }
   var savedLang = load('s7-lang');
   setLang(LANGS.indexOf(savedLang) >= 0 ? savedLang : 'ko');
   var savedView = load('s7-view');
-  setView(['details', 'calc', 'cal', 'lab', 'train'].indexOf(savedView) >= 0 ? savedView : 'overview');
+  if (savedView === 'lab') savedView = 'calc'; // the lab tab was merged into the resistance calculator
+  setView(['details', 'calc', 'cal', 'train'].indexOf(savedView) >= 0 ? savedView : 'overview');
 
   document.querySelectorAll('button[data-lang]').forEach(function (b) {
     b.addEventListener('click', function () { setLang(b.getAttribute('data-lang')); });
