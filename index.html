@@ -532,6 +532,8 @@ figure.map figcaption { font-size: 12.5px; color: var(--muted); }
 .stepper button { min-width: 56px; min-height: 56px; border: 1px solid var(--line); border-radius: 0; background: var(--bg); color: var(--fg); font: 500 13px/1 var(--font-mono); padding: 0 14px; cursor: pointer; }
 .stepper button:hover { background: var(--sel-bg); color: var(--sel-fg); }
 .calc-hint { font-size: 12.5px; color: var(--muted); }
+.res-rank { width: 100%; max-width: 440px; min-height: 48px; font: inherit; font-size: 16px; color: var(--fg); background: var(--surface); border: 1px solid var(--line); border-radius: 0; padding: 8px 12px; }
+.res-total { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
 .calc-out { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0; border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
 .res-card { background: transparent; border: 0; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); border-radius: 0; padding: 18px 22px 22px; display: grid; gap: 4px; align-content: start; }
 .res-card .rc-name { font: 500 11px/1.4 var(--font-mono); letter-spacing: var(--track); text-transform: uppercase; color: var(--muted); }
@@ -849,7 +851,7 @@ footer.src li { break-inside: avoid; }
       <div class="search-res" id="search-res" hidden></div>
     </div>
     <div class="meta">
-      <span class="k">기준일 2026-12-21</span><span class="e">Updated 2026-12-21</span><span class="j">更新日 2026-12-21</span>
+      <span class="k">기준일 2026-12-28</span><span class="e">Updated 2026-12-28</span><span class="j">更新日 2026-12-28</span>
       <span class="k">첫 서버 그룹(3–164) 기준</span><span class="e">Based on first server batch (3–164)</span><span class="j">第1陣サーバー（3–164）基準</span>
       <span class="k">게임 내 안내가 최종 기준</span><span class="e">In-game info always wins</span><span class="j">ゲーム内の表示が最優先</span>
     </div>
@@ -897,7 +899,7 @@ footer.src li { break-inside: avoid; }
         <p class="e">The S7 survival stat. Without it, bosses, monsters and sieges hit hard. Raised in the Curse Research Lab.</p>
         <p class="j">S7の生存ステータス。不足するとボス・モンスター・都市攻城で部隊が弱くなります。Curse Research Labで上げます。</p></div>
       <div class="term"><b class="k">군공</b><b class="e">War Merit</b><b class="j">軍功</b><span class="en-name k">War Merit</span><span class="en-name j">War Merit</span>
-        <p class="k">개인 화폐이자 계급 점수. 군공 상점에서 쓰고, 번 총량으로 계급(Faction War Rank)이 오릅니다.</p>
+        <p class="k">개인 화폐이자 계급 점수. 군공 상점에서 쓰고, 번 총량으로 진영 계급(Faction War Rank)이 오릅니다.</p>
         <p class="e">Personal currency and rank score. Spend it in the War Merit Shop; the total earned raises your Faction War Rank.</p>
         <p class="j">個人通貨であり階級ポイント。軍功交換所で使い、獲得した総量で階級（Faction War Rank）が上がります。</p></div>
     </div>
@@ -909,7 +911,7 @@ footer.src li { break-inside: avoid; }
       <li><span><b>저주 내성이 전부</b>입니다. 저주 연구소를 최우선으로 올리고, 축복의 샘으로 성수를 확보하세요.</span></li>
       <li><span><b>전투 계획은 매일 쓰세요.</b> 하루 사용 한도(연산력 150)는 다음 날로 넘어가지 않습니다.</span></li>
       <li><span><b>연맹센터 근처에 붙어 있으세요.</b> 모래벌레가 범위 밖 기지를 날려버리고, 망자의 귀환도 연맹센터에서 막습니다.</span></li>
-      <li><span><b>각성 조각은 주력 병종 영웅 한 명에 몰아주세요.</b> 항공 칼리, 미사일 맥그리거, 탱크 머피.</span></li>
+      <li><span><b>1주차에 칼리·맥그리거·머피를 모두 각성하세요.</b> 영웅 시련 3개를 먼저 끝내고 조각 상자를 나눠 엽니다. 한 명에게 다 쓰지 마세요.</span></li>
       <li><span><b>군공을 벌어 계급을 올리세요.</b> 7·15·29일차에 UR 전술 카드 팩이 하나씩 열립니다.</span></li>
       <li><span><b>시즌 시작 우편의 배틀 패스 바우처 2장을 첫날 바로 쓰세요.</b> 패스가 무료이고, 일일 임무 보상이 두 배가 됩니다.</span></li>
     </ol>
@@ -917,7 +919,7 @@ footer.src li { break-inside: avoid; }
       <li><span><b>Curse Resistance comes first.</b> Push the Curse Research Lab and keep Sacred Water flowing from the Blessing Fountain.</span></li>
       <li><span><b>Use Combat Plans every day.</b> The daily usage cap (150 Compute Power) does not carry over.</span></li>
       <li><span><b>Stay near the Alliance Center.</b> Large Sandworms blast bases outside its range, and Return of the Dead is fought there.</span></li>
-      <li><span><b>Put all Awakening Shards into one hero of your main type.</b> Aircraft Carlie, Missile McGregor, Tank Murphy.</span></li>
+      <li><span><b>Awaken Carlie, McGregor and Murphy all in week 1.</b> Finish the three Hero's Trials first, then split your shard chests. Don't spend them all on one hero.</span></li>
       <li><span><b>Earn War Merit to rank up.</b> A UR Tactics Card Pack unlocks on days 7, 15 and 29.</span></li>
       <li><span><b>Redeem both Battle Pass vouchers from the season-start mail on day 1.</b> The passes are free and double your daily task rewards.</span></li>
     </ol>
@@ -925,7 +927,7 @@ footer.src li { break-inside: avoid; }
       <li><span><b>耐性がすべて</b>です。Curse Research Labを最優先で上げ、聖水を確保しましょう。</span></li>
       <li><span><b>作戦計画は毎日使いましょう。</b>1日の使用上限（Compute Power 150）は翌日に持ち越せません。</span></li>
       <li><span><b>連盟センターの近くにいましょう。</b>大型砂虫は範囲外の基地を吹き飛ばし、亡者の逆襲も連盟センターで防衛します。</span></li>
-      <li><span><b>覚醒の欠片は主力兵種の英雄1人に集中。</b>戦闘機ならカーリー、ミサイルならマクレガー、戦車ならマーフィー。</span></li>
+      <li><span><b>第1週にカーリー・マクレガー・マーフィーを3人とも覚醒させましょう。</b>先に3つの英雄試練を終え、欠片ボックスを分けて開けます。1人に使い切らないこと。</span></li>
       <li><span><b>軍功を稼いで階級を上げましょう。</b>7・15・29日目にURの戦術カードパックが1つずつ解放されます。</span></li>
       <li><span><b>シーズン開始メールのバトルパス引換券2枚を初日に使いましょう。</b>パスは無料で、デイリー報酬が2倍になります。</span></li>
     </ol>
@@ -948,12 +950,13 @@ footer.src li { break-inside: avoid; }
         <tr><td><span class="k">S7 도시 쟁탈전</span><span class="e">S7 City Clash</span><span class="j">都市争奪戦S7</span></td><td><span class="k">Lv1 3일 · Lv2 6일 · Lv3 10일 · Lv4 13일 · Lv5 17일 · Lv6 20일</span><span class="e">Lv1 day 3 · Lv2 day 6 · Lv3 day 10 · Lv4 day 13 · Lv5 day 17 · Lv6 day 20</span><span class="j">Lv1 3日目・Lv2 6日目・Lv3 10日目・Lv4 13日目・Lv5 17日目・Lv6 20日目</span></td></tr>
         <tr><td><span class="k">영웅 각성</span><span class="e">Hero Awakening</span><span class="j">英雄覚醒</span></td><td><span class="k">1·3·5주 (칼리·맥그리거·머피 동시)</span><span class="e">Weeks 1, 3, 5 (Carlie, McGregor, Murphy together)</span><span class="j">第1・3・5週（カーリー・マクレガー・マーフィー同時）</span></td></tr>
         <tr><td><span class="k">세계 원정</span><span class="e">Global Expedition</span><span class="j">世界遠征</span></td><td><span class="k">1차 4–17일 · 제2기 18–31일 · 제3기 32–49일</span><span class="e">Phase 1 days 4–17 · Phase 2 days 18–31 · Phase 3 days 32–49</span><span class="j">第1期 4–17日目・第2期 18–31日目・第3期 32–49日目</span></td></tr>
-        <tr><td><span class="k">망자의 귀환</span><span class="e">Return of the Dead</span><span class="j">亡者の逆襲</span></td><td><span class="k">9 · 12 · 16 · 19 · 23 · 26일차 (6회, 화·금)</span><span class="e">Days 9, 12, 16, 19, 23, 26 (6 attacks, Tue &amp; Fri)</span><span class="j">9・12・16・19・23・26日目（6回、火・金）</span></td></tr>
+        <tr><td><span class="k">망자의 귀환</span><span class="e">Return of the Dead</span><span class="j">亡者の逆襲</span></td><td><span class="k">9 · 12 · 16 · 19 · 23 · 26일차 (6회, 화·금 서버 11:00~11:30 = 한국 22:00~22:30)</span><span class="e">Days 9, 12, 16, 19, 23, 26 (6 attacks, Tue &amp; Fri, 11:00–11:30 server)</span><span class="j">9・12・16・19・23・26日目（6回、火・金 サーバー11:00〜11:30＝日本時間22:00〜22:30）</span></td></tr>
         <tr><td><span class="k">무역센터</span><span class="e">Trade Post</span><span class="j">交易地</span></td><td><span class="k">Lv1–2: 14·21·28·35·42일 / Lv3–4: 18·25·32·39·46일</span><span class="e">Lv1–2: days 14, 21, 28, 35, 42 / Lv3–4: days 18, 25, 32, 39, 46</span><span class="j">Lv1–2：14・21・28・35・42日目 / Lv3–4：18・25・32・39・46日目</span></td></tr>
         <tr><td><span class="k">신전 쟁탈전</span><span class="e">Temple Conquest</span><span class="j">神殿争奪戦</span></td><td><span class="k">15일 Lv1–2 · 22일 Lv1–4 · 29일 Lv1–6 · 36일 Lv1–7</span><span class="e">Day 15 Lv1–2 · day 22 Lv1–4 · day 29 Lv1–6 · day 36 Lv1–7</span><span class="j">15日目 Lv1–2・22日目 Lv1–4・29日目 Lv1–6・36日目 Lv1–7</span></td></tr>
         <tr><td><span class="k">벌레사냥 달인</span><span class="e">Worm Slayer</span><span class="j">虫狩りの達人</span></td><td><span class="k">3–7주</span><span class="e">Weeks 3–7</span><span class="j">第3–7週</span></td></tr>
         <tr><td><span class="k">금가루 쟁탈전</span><span class="e">Golddust Conquest</span><span class="j">金砂争奪戦</span></td><td><span class="k">24·27·31·34·38·41·45·48일 (매주 수·토)</span><span class="e">Days 24, 27, 31, 34, 38, 41, 45, 48 (Wed &amp; Sat)</span><span class="j">24・27・31・34・38・41・45・48日目（毎週水・土）</span></td></tr>
         <tr><td><span class="k">국회 쟁탈전</span><span class="e">Capitol Conquest</span><span class="j">議事堂争奪戦</span></td><td><span class="k">28일차 (4주차 일요일)</span><span class="e">Day 28 (Sunday of week 4)</span><span class="j">28日目（第4週の日曜日）</span></td></tr>
+        <tr><td><span class="k">사막 강습 (신규)</span><span class="e">Desert Raid (new)</span><span class="j">砂漠強襲（新）</span></td><td><span class="k">29–56일차 (28일간)</span><span class="e">Days 29–56 (28 days)</span><span class="j">29–56日目（28日間）</span></td></tr>
         <tr><td><span class="k">시즌 중간 결산</span><span class="e">Mid-Season Settlement</span><span class="j">中間集計</span></td><td><span class="k">4주차 종료 후</span><span class="e">After week 4</span><span class="j">第4週終了後</span></td></tr>
         <tr><td><span class="k">진영 대결</span><span class="e">Faction Duel</span><span class="j">陣営対決</span></td><td><span class="k">49일차 「전투의 날」</span><span class="e">Day 49 (Battle Day)</span><span class="j">49日目「開戦日」</span></td></tr>
         <tr><td><span class="k">군공 상점</span><span class="e">War Merit Shop</span><span class="j">軍功交換所</span></td><td><span class="k">1–8주 (매주 갱신)</span><span class="e">Weeks 1–8 (weekly refresh)</span><span class="j">第1–8週（毎週更新）</span></td></tr>
@@ -986,7 +989,7 @@ footer.src li { break-inside: avoid; }
         <ul class="e"><li>Day 29 Temples Lv1–6, day 36 Lv1–7</li><li>Build an Oasis Phase 2</li><li>Global Expedition Phase 3 day 32</li><li>Golddust Conquest days 31, 34, 38, 41</li></ul>
         <ul class="j"><li>29日目 神殿Lv1–6、36日目 Lv1–7</li><li>緑化 第2段階（拠点・神殿・議事堂まで）</li><li>世界遠征 第3期 32日目</li><li>金砂争奪戦 31・34・38・41日目</li></ul></div>
       <div class="wk"><h3><span class="k">7–8주 · 결전과 결산</span><span class="e">Weeks 7–8 · Finale</span><span class="j">第7–8週・決戦と総括</span></h3>
-        <ul class="k"><li>금가루 쟁탈전 45·48일</li><li>49일 진영 대결</li><li>8주차 시즌 결산</li><li>남은 군공·파워셀 모두 사용</li></ul>
+        <ul class="k"><li>금가루 쟁탈전 45·48일</li><li>49일 진영 대결</li><li>8주차 시즌 결산</li><li>남은 군공·에너지배터리 모두 사용</li></ul>
         <ul class="e"><li>Golddust Conquest days 45, 48</li><li>Day 49 Faction Duel</li><li>Week 8 Season Summary</li><li>Spend leftover War Merit and Power Cells</li></ul>
         <ul class="j"><li>金砂争奪戦 45・48日目</li><li>49日目 陣営対決</li><li>第8週 シーズン総括</li><li>残った軍功とPower Cellを使い切る</li></ul></div>
     </div>
@@ -1018,8 +1021,8 @@ footer.src li { break-inside: avoid; }
     <h2><span class="k">시즌 캘린더</span><span class="e">Season calendar</span><span class="j">シーズンカレンダー</span></h2>
     <div class="cal-ctl">
       <label for="cal-start"><span class="k">우리 서버 시즌 시작일 (1일차)</span><span class="e">Your server's season start (day 1)</span><span class="j">自サーバーのシーズン開始日（1日目）</span></label>
-      <input id="cal-start" type="date" value="2027-02-22">
-      <button type="button" id="cal-reset"><span class="k">기본값(2027-02-22)</span><span class="e">Default (2027-02-22)</span><span class="j">初期値（2027-02-22）</span></button>
+      <input id="cal-start" type="date" value="2027-01-11">
+      <button type="button" id="cal-reset"><span class="k">기본값(2027-01-11)</span><span class="e">Default (2027-01-11)</span><span class="j">初期値（2027-01-11）</span></button>
       <span class="cal-note" id="cal-note"></span>
     </div>
     <div class="cal-month" id="cal-month">
@@ -1072,12 +1075,13 @@ footer.src li { break-inside: avoid; }
       <button data-go="p-gold"><span class="k">금가루 쟁탈전·국회·진영 대결</span><span class="e">Golddust, Capitol, Faction Duel</span><span class="j">金砂争奪戦・議事堂・陣営対決</span></button>
       <button data-go="p-trade"><span class="k">무역센터</span><span class="e">Trade Post</span><span class="j">交易地</span></button>
       <button data-go="p-treasure"><span class="k">사막보물</span><span class="e">Desert Treasure</span><span class="j">Desert Treasure</span></button>
+      <button data-go="p-raid"><span class="k">사막 강습·요새 강습</span><span class="e">Desert Raid, Stronghold Raid</span><span class="j">砂漠強襲・拠点強襲</span></button>
       <span class="grp k">영웅</span><span class="grp e">Heroes</span><span class="grp j">英雄</span>
       <button data-go="p-awake"><span class="k">영웅 각성</span><span class="e">Hero Awakening</span><span class="j">英雄覚醒</span></button>
       <button data-go="p-exp"><span class="k">세계 원정</span><span class="e">Global Expedition</span><span class="j">世界遠征</span></button>
       <button data-go="p-promo"><span class="k">영웅 승급</span><span class="e">Hero Promotion</span><span class="j">Hero Promotion</span></button>
       <span class="grp k">보상·기타</span><span class="grp e">Rewards &amp; more</span><span class="grp j">報酬・その他</span>
-      <button data-go="p-pass"><span class="k">무료 시즌 패스</span><span class="e">Free passes</span><span class="j">無料パス</span></button>
+      <button data-go="p-pass"><span class="k">시즌 배틀패스·주간 패스</span><span class="e">Battle Pass, Weekly Pass</span><span class="j">バトルパス・週間パス</span></button>
       <button data-go="p-shop"><span class="k">군공 상점</span><span class="e">War Merit Shop</span><span class="j">軍功交換所</span></button>
       <button data-go="p-summary"><span class="k">시즌 결산</span><span class="e">Season Summary</span><span class="j">シーズン総括</span></button>
       <button data-go="p-ds"><span class="k">사막폭풍 전장</span><span class="e">Desert Storm</span><span class="j">砂漠の戦場</span></button>
@@ -1090,31 +1094,40 @@ footer.src li { break-inside: avoid; }
     <header><h3><span class="k">프리시즌·시즌 부스트</span><span class="e">Pre-Season &amp; Season Boosts</span><span class="j">プレシーズン・シーズンブースト</span></h3></header>
     <span class="when"><span class="k">본 시즌 전 2주</span><span class="e">2 weeks before the season</span><span class="j">本シーズン前の2週間</span></span>
     <ul class="k">
-      <li>첫 서버 그룹(3–164): 프리시즌 2026-11-09, 본 시즌 2026-11-23 시작.</li>
-      <li>시즌 미리보기(Season Preview)는 매일 새 단계가 열립니다. 건너뛴 단계의 보상은 놓칩니다.</li>
-      <li><b>Meow-lody</b> 기지 스킨: 미라 공격 +5%, 수호자 소환 기지 스킬.</li>
+      <li><b>이 가이드의 기준:</b> 프리시즌 2026-12-28 ~ 2027-01-10, 본 시즌 1일차 2027-01-11(월). 서버별 시작일은 공식 자료로 확인되지 않았으니 게임 안의 시즌 카운트다운을 꼭 확인하세요. (첫 서버 그룹 3–164는 2026-11-23 시작)</li>
+      <li><b>1주차 (P1–P7):</b> 시즌 VII 메뉴(이야기, 8개 서버 그룹, 규칙, 보상 미리보기)와 시즌 부스트가 열립니다.</li>
+      <li><b>2주차 (P8–P14):</b> 시즌 미리보기(Season Preview)가 7일 동안 하루 한 단계씩 열립니다. 건너뛴 단계의 보상은 놓칩니다.</li>
+      <li><b>프리시즌 국회 쟁탈전:</b> P8에 예고, <b>P12 서버 12:00</b>에 시작해 최대 4시간. 인접 영토가 없어도 모든 연맹이 참가할 수 있습니다. (LastWarTutorial 기준)</li>
+      <li><b>Meow-lody</b> 기지 스킨: 수호자 소환 기지 스킬. 버프는 출처마다 다릅니다(보유 시 미라 공격 +5% / 장착 시 영웅 공격 +5%). 게임에서 확인하세요.</li>
       <li><b>Warrior's Monument</b> 장식: 집결에서 S7 선물 상자 확률 +1%~+5% (유료 생존자 Taylor).</li>
       <li><b>Hospital Enhanced</b>: 시즌 중 PvP 병력 사망 감소 +25%.</li>
       <li>머피·칼리·맥그리거: 몬스터에게 받는 피해 -5%.</li>
-      <li>준비: 첫 각성 영웅 정하기, 전속무기 강화, 범용 각성 조각 모아두기.</li>
+      <li><b>개인 준비:</b> 각성할 영웅의 전속무기 Lv20, 범용 각성 조각·가속·Hero's Return 모집권 모아두기, 레이더 임무 쌓아두기. 성수와 미스릴은 미리 모을 수 없습니다.</li>
+      <li><b>연맹 준비:</b> 연맹센터 자리와 엔지니어·워리더 비율을 미리 정해 두세요. 연맹 기술은 Veteran Craftsman, Quick Construction 우선.</li>
     </ul>
     <ul class="e">
-      <li>First batch (3–164): Pre-Season Nov 9, 2026; Season start Nov 23, 2026.</li>
-      <li>The Season Preview opens a new stage daily. Skipped stages lose their rewards.</li>
-      <li><b>Meow-lody</b> base skin: +5% Mummy Attack, Summon Protector base skill.</li>
+      <li><b>Dates used in this guide:</b> Pre-Season Dec 28, 2026 – Jan 10, 2027; season day 1 on Mon, Jan 11, 2027. No official source confirms start dates per server, so check the in-game season countdown. (The first batch, 3–164, started Nov 23, 2026.)</li>
+      <li><b>Week 1 (P1–P7):</b> the Season VII menu (story, 8-warzone group, rules, reward preview) and Season Boosts open.</li>
+      <li><b>Week 2 (P8–P14):</b> the Season Preview opens one stage a day for 7 days. Skipped stages lose their rewards.</li>
+      <li><b>Pre-Season Capitol Conquest:</b> announced on P8, fought on <b>P12 at 12:00 server time</b> for up to 4 hours. No adjacent land needed, so any alliance can join. (Per LastWarTutorial)</li>
+      <li><b>Meow-lody</b> base skin: Summon Protector base skill. Sources disagree on the buff (+5% Mummy Attack when owned / +5% Hero Attack when equipped). Check in game.</li>
       <li><b>Warrior's Monument</b>: +1% to +5% chance of S7 Gift Chests from rallies (paid survivor Taylor).</li>
       <li><b>Hospital Enhanced</b>: +25% PvP unit death reduction during the season.</li>
       <li>Murphy, Carlie, McGregor: -5% Damage Taken from Monsters.</li>
-      <li>Prep: pick your first awakening hero, upgrade the Exclusive Weapon, save Universal Awakening Shards.</li>
+      <li><b>Personal prep:</b> Exclusive Weapon Lv20 on the heroes you will awaken; save Universal Awakening Shards, speedups and Hero's Return tickets; stack radar tasks. Sacred Water and Mithril can't be stockpiled.</li>
+      <li><b>Alliance prep:</b> agree on the Alliance Center spot and the Engineer / War Leader split. Alliance techs first: Veteran Craftsman, Quick Construction.</li>
     </ul>
     <ul class="j">
-      <li>第1陣（3–164）：プレシーズン 2026-11-09、本シーズン 2026-11-23 開始。</li>
-      <li>シーズンプレビューは毎日新しい段階が開きます。飛ばした段階の報酬は受け取れません。</li>
-      <li><b>Meow-lody</b> 基地スキン：ミイラへの攻撃+5%、守護者召喚の基地スキル。</li>
+      <li><b>このガイドの基準：</b>プレシーズン 2026-12-28〜2027-01-10、本シーズン1日目 2027-01-11（月）。サーバー別の開始日は公式資料で確認できていないため、ゲーム内のカウントダウンを必ず確認してください。（第1陣 3–164は2026-11-23開始）</li>
+      <li><b>第1週（P1–P7）：</b>シーズンVIIメニュー（ストーリー、8サーバーのグループ、ルール、報酬プレビュー）とシーズンブーストが開きます。</li>
+      <li><b>第2週（P8–P14）：</b>シーズンプレビューが7日間、1日1段階ずつ開きます。飛ばした段階の報酬は受け取れません。</li>
+      <li><b>プレシーズンの議事堂争奪戦：</b>P8に予告、<b>P12のサーバー時間12:00</b>に開始し最大4時間。隣接する領土がなくても全連盟が参加できます。（LastWarTutorialによる）</li>
+      <li><b>Meow-lody</b> 基地スキン：守護者召喚の基地スキル。バフは情報元で異なります（所持でミイラへの攻撃+5% / 装着で英雄攻撃+5%）。ゲーム内で確認を。</li>
       <li><b>Warrior's Monument</b> 装飾：集結でS7ギフトボックスの確率+1%〜+5%（有料生存者Taylor）。</li>
       <li><b>Hospital Enhanced</b>：シーズン中のPvP戦死を25%軽減。</li>
       <li>マーフィー・カーリー・マクレガー：モンスターから受けるダメージ-5%。</li>
-      <li>準備：最初に覚醒する英雄を決め、専用武器を強化し、汎用覚醒の欠片を貯めておきましょう。</li>
+      <li><b>個人の準備：</b>覚醒させる英雄の専用武器をLv20に。汎用覚醒の欠片・加速・Hero's Returnの募集券を温存し、レーダークエストを貯めておきましょう。聖水とミスリルは事前に貯められません。</li>
+      <li><b>連盟の準備：</b>連盟センターの場所とエンジニア・ウォーリーダーの比率を決めておきましょう。連盟技術はVeteran CraftsmanとQuick Constructionを優先。</li>
     </ul>
   </article>
 
@@ -1122,12 +1135,12 @@ footer.src li { break-inside: avoid; }
   <article class="part" id="p-diff">
     <header><h3><span class="k">S3과 달라진 점</span><span class="e">What's different from Season 3</span><span class="j">シーズン3との違い</span></h3><span class="alt"><span class="k">S3을 해본 연맹원용 빠른 정리</span><span class="e">Quick list for players who played S3</span><span class="j">S3経験者向けの早見表</span></span></header>
     <ul class="k">
-      <li><b>새로 생긴 것:</b> 전투 계획(전투 연구소), 신전과 연맹 스킬, 시즌 중간 결산, 진영 전쟁 계급(Faction War Rank).</li>
+      <li><b>새로 생긴 것:</b> 전투 계획(전투 연구소), 신전과 연맹 스킬, 시즌 중간 결산, 진영 계급(Faction War Rank).</li>
       <li><b>이름만 바뀐 것:</b> 향신료 → <b>금가루</b>(아이콘·역할 동일).</li>
       <li><b>없어진 것:</b> 모래벌레의 비늘과 사막 상점 → <b>군공</b>과 <b>군공 상점</b>으로 대체.</li>
       <li><b>지도:</b> 게임기와 신전이 추가되고, 무역센터는 20 → 10개.</li>
       <li><b>유물:</b> S3은 서버마다 같은 자리였지만, S7은 <b>무작위 위치</b>라 공유 지도가 없습니다.</li>
-      <li><b>시즌 패스:</b> 시즌 배틀 패스와 주간 패스를 <b>바우처로 무료</b>로 받을 수 있습니다.</li>
+      <li><b>시즌 패스:</b> 시즌 배틀패스는 <b>일반·고급 둘 다 무료</b>(우편 바우처 2장)이고, 주간 패스는 <b>다이아로 살 수 있습니다</b>.</li>
       <li><b>전술 카드:</b> S3에는 없었고 S4부터 생긴 시스템이 S7에도 있습니다.</li>
       <li><b>직업:</b> 레벨 상한 Lv100, 외교관(Diplomat) 직업 없음. 시즌 스킬은 공통 18개 + Lv95 이상 직업별 스킬(엔지니어: Field Combat Guard / 워리더: Emergency Capacity Boost·Shadow Base)로 알려져 있고, 일부 가이드는 두 직업 모두 같은 19개로 표기합니다. S3의 Double Conversion은 없어졌습니다. 시즌 목표에서 직업 스킬 포인트를 더 주지 않습니다.</li>
       <li><b>기타:</b> 요새 보스 난이도, 연맹센터 부속 건물 생산량, 수호자 고급 스킬이 조금씩 다르고, 미스릴 팩 판매가 줄었습니다.</li>
@@ -1138,7 +1151,7 @@ footer.src li { break-inside: avoid; }
       <li><b>Gone:</b> Sandworm Scales and the Desert Bazaar → replaced by <b>War Merit</b> and the <b>War Merit Shop</b>.</li>
       <li><b>Map:</b> Consoles and Temples added; Trade Posts 20 → 10.</li>
       <li><b>Artifacts:</b> fixed spots in S3, <b>random</b> in S7, so there is no shared map.</li>
-      <li><b>Passes:</b> the Season Battle Pass and Weekly Pass are <b>free through vouchers</b>.</li>
+      <li><b>Passes:</b> <b>both Season Battle Pass tiers are free</b> (2 vouchers by mail), and the Weekly Pass <b>can be bought with Diamonds</b>.</li>
       <li><b>Tactics Cards:</b> not in S3; introduced in S4 and still here in S7.</li>
       <li><b>Professions:</b> level cap Lv100, no Diplomat. Seasonal skills are reported as 18 shared + profession-specific ones from Lv95 (Engineer: Field Combat Guard / Warleader: Emergency Capacity Boost, Shadow Base); some guides list the same 19 for both. S3's Double Conversion is gone. Season Goals no longer give extra skill points.</li>
       <li><b>Other:</b> stronghold protectors, Alliance Center building output and Protector advanced skills differ slightly; fewer Mithril Packs.</li>
@@ -1149,7 +1162,7 @@ footer.src li { break-inside: avoid; }
       <li><b>廃止：</b>砂虫のウロコと砂漠商店 → <b>軍功</b>と<b>軍功交換所</b>に置き換え。</li>
       <li><b>マップ：</b>ゲーム機と神殿が追加、交易地は20 → 10か所。</li>
       <li><b>遺物：</b>S3は全サーバー同じ位置でしたが、S7は<b>ランダム</b>で共有マップはありません。</li>
-      <li><b>パス：</b>シーズンバトルパスと週間パスは<b>引換券で無料</b>。</li>
+      <li><b>パス：</b>シーズンバトルパスは<b>2種類とも無料</b>（メールの引換券2枚）、週間パスは<b>ダイヤで購入できます</b>。</li>
       <li><b>戦術カード：</b>S3にはなく、S4から登場したシステムがS7にもあります。</li>
       <li><b>職業：</b>レベル上限Lv100、外交官（Diplomat）はなし。シーズンスキルは共通18個＋Lv95以上の職業別スキル（エンジニア：Field Combat Guard／ウォーリーダー：Emergency Capacity Boost・Shadow Base）とされ、両職業とも同じ19個とするガイドもあります。S3のDouble Conversionはなくなりました。シーズン目標で職業スキルポイントは増えません。</li>
       <li><b>その他：</b>拠点の守護者の難易度、連盟センター付属施設の生産量、守護者の上級スキルが少しずつ違い、ミスリルパックの販売が減りました。</li>
@@ -1204,52 +1217,86 @@ footer.src li { break-inside: avoid; }
     <div class="callout official e"><b>Official:</b> Combat Plans <b>do not replace</b> Tactics Cards. Combine Tactics Cards × Combat Plans × Alliance Skills × roles.</div>
     <div class="callout official j"><b>公式：</b>作戦計画は戦術カードを<b>置き換えるものではありません。</b>戦術カード×作戦計画×連盟スキル×役割分担を組み合わせましょう。</div>
     <ul class="k">
-      <li>HQ 25 필요. 파워셀(Power Cell)로 업그레이드합니다.</li>
+      <li>HQ 25 필요. 짓는 데 <b>에너지배터리(Power Cell) 25개</b>가 들고, 업그레이드에도 에너지배터리를 씁니다.</li>
       <li>종류: <span class="pill dev">발전</span> 성장·자원·일일 임무, <span class="pill sup">지원</span> 진지 방어·부상병 회복·팀 지원, <span class="pill atk">공격</span> 교전 대상 선택·연속 전투·상성·건물 공략.</li>
-      <li>연산력(Compute Power): 사용당 50. Lv1 기준 저장 240, 일일 회복 150, <b>일일 사용 한도 150은 이월되지 않음</b>.</li>
+      <li>연산력(Compute Power): 사용당 50. <b>안 쓴 연산력은 저장 한도까지 다음 날로 넘어가지만, 하루 사용 한도(처음 150)는 넘어가지 않습니다.</b> 회복·한도는 연구소 레벨에 따라 늘어납니다(아래 표).</li>
       <li>계획마다 하루 1회. 지원 1개와 공격 1개를 동시에 켤 수 있고, 같은 종류를 새로 켜면 기존 것이 대체됩니다.</li>
       <li>Lv3부터 <b>지정 교체</b>: 하루 1회, 오늘 안 나온 해금 계획으로 바꿀 수 있습니다.</li>
-      <li>별: Lv1 1성 · Lv6 2성 · Lv10 3성 · Lv15 4성 · Lv20 5성. 남은 파워셀은 시즌 종료 시 직업 경험치로 바뀝니다.</li>
+      <li>오늘의 계획은 매일 서버 00:00에 바뀌고 안 쓴 계획은 사라집니다. 이미 켠 효과는 바뀐 뒤에도 지속 시간이 끝날 때까지 유지됩니다.</li>
+      <li><b>Lv9부터</b> 새 계획을 해금할 때마다 그 계획 아이템을 하나 줍니다. 연산력 없이 쓸 수 있고 72시간 안에 써야 합니다.</li>
+      <li>별: Lv1 1성 · Lv6 2성 · Lv10 3성 · Lv15 4성 · Lv20 5성. 남은 에너지배터리는 시즌 종료 시 직업 경험치로 바뀝니다.</li>
     </ul>
     <ul class="e">
-      <li>Requires HQ 25. Upgrade with Power Cells.</li>
+      <li>Requires HQ 25. <b>Building it costs 25 Power Cells</b>, and upgrades use Power Cells too.</li>
       <li>Types: <span class="pill dev">Development</span> growth, resources, dailies; <span class="pill sup">Support</span> defense, healing, team play; <span class="pill atk">Offense</span> target choice, streaks, counters, sieges.</li>
-      <li>Compute Power: 50 per plan. Lv1: storage 240, regen 150/day, <b>daily usage cap 150 does not carry over</b>.</li>
+      <li>Compute Power: 50 per plan. <b>Unused power carries over up to the storage limit, but the daily usage cap (150 at first) does not.</b> Regen and limits grow with lab level (table below).</li>
       <li>Each plan once a day. One Support and one Offense plan can run together; a new plan of the same type replaces the old one.</li>
       <li><b>Targeted Swap</b> from Lv3: once a day, swap for an unlocked plan that didn't show up.</li>
+      <li>Plans refresh daily at 00:00 server time and unused ones are lost. Effects already running last their full duration.</li>
+      <li><b>From Lv9</b>, each new plan you unlock also comes as an item: no Compute Power needed, use it within 72 hours.</li>
       <li>Stars: Lv1 1★ · Lv6 2★ · Lv10 3★ · Lv15 4★ · Lv20 5★. Leftover Power Cells turn into Profession EXP at season end.</li>
     </ul>
     <ul class="j">
-      <li>HQ25が必要。Power Cellで強化します。</li>
+      <li>HQ25が必要。<b>建設にPower Cell 25個</b>を使い、強化にもPower Cellを使います。</li>
       <li>種類：<span class="pill dev">開発</span> 成長・資源・デイリー、<span class="pill sup">支援</span> 陣地防衛・負傷兵の回復・チーム支援、<span class="pill atk">攻撃</span> 交戦相手の選択・連戦・相性・施設攻略。</li>
-      <li>Compute Power：1回50。Lv1で保存上限240、1日の回復150、<b>1日の使用上限150は持ち越し不可</b>。</li>
+      <li>Compute Power：1回50。<b>未使用分は保存上限まで翌日に持ち越せますが、1日の使用上限（最初は150）は持ち越せません。</b>回復量と上限は実験室のレベルで増えます（下の表）。</li>
       <li>各計画は1日1回。支援1つと攻撃1つを同時に有効にでき、同じ種類を新しく使うと前のものと入れ替わります。</li>
       <li>Lv3から<b>指定交換</b>：1日1回、当日出ていない解放済みの計画に交換できます。</li>
+      <li>計画は毎日サーバー00:00に入れ替わり、未使用の計画は消えます。発動中の効果は終了時間まで続きます。</li>
+      <li><b>Lv9から</b>、新しい計画を解放するたびにその計画のアイテムがもらえます。Compute Power不要、有効期限は72時間です。</li>
       <li>星：Lv1 1つ星・Lv6 2つ星・Lv10 3つ星・Lv15 4つ星・Lv20 5つ星。余ったPower Cellはシーズン終了時に職業経験値になります。</li>
     </ul>
-    <h4><span class="k">전체 전투 계획 (해금 Lv · 1성 → 5성)</span><span class="e">All Combat Plans (unlock Lv · 1★ → 5★)</span><span class="j">作戦計画一覧（解放Lv・1つ星→5つ星）</span></h4>
+    <h4><span class="k">연구소 레벨별 에너지배터리·연산력</span><span class="e">Power Cells and Compute Power by lab level</span><span class="j">レベル別のPower CellとCompute Power</span></h4>
+    <div class="tbl"><table>
+      <thead><tr><th>Lv</th><th><span class="k">에너지배터리</span><span class="e">Power Cells</span><span class="j">Power Cell</span></th><th><span class="k">저장 한도</span><span class="e">Storage</span><span class="j">保存上限</span></th><th><span class="k">하루 회복</span><span class="e">Regen/day</span><span class="j">1日の回復</span></th><th><span class="k">하루 사용 한도</span><span class="e">Daily cap</span><span class="j">1日の使用上限</span></th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>25</td><td>240</td><td>150</td><td>150</td></tr>
+        <tr><td>2</td><td>30</td><td>260</td><td>150</td><td>150</td></tr>
+        <tr><td>3</td><td>40</td><td>280</td><td>150</td><td>150</td></tr>
+        <tr><td>4</td><td>45</td><td>300</td><td>150</td><td>150</td></tr>
+        <tr><td>5</td><td>50</td><td>320</td><td>155</td><td>150</td></tr>
+        <tr><td>6</td><td>60</td><td>340</td><td>160</td><td>150</td></tr>
+        <tr><td>7</td><td>65</td><td>350</td><td>165</td><td>150</td></tr>
+        <tr><td>8</td><td>70</td><td>360</td><td>180</td><td>150</td></tr>
+        <tr><td>9</td><td>80</td><td>370</td><td>200</td><td>200</td></tr>
+        <tr><td>10</td><td>85</td><td>380</td><td>200</td><td>200</td></tr>
+        <tr><td>11</td><td>90</td><td>390</td><td>200</td><td>200</td></tr>
+        <tr><td>12</td><td>95</td><td>400</td><td>200</td><td>200</td></tr>
+        <tr><td>13</td><td>105</td><td>410</td><td>200</td><td>200</td></tr>
+        <tr><td>14</td><td>110</td><td>420</td><td>205</td><td>200</td></tr>
+        <tr><td>15</td><td>115</td><td>430</td><td>210</td><td>200</td></tr>
+        <tr><td>16</td><td>125</td><td>440</td><td>210</td><td>250</td></tr>
+        <tr><td>17</td><td>130</td><td>450</td><td>210</td><td>250</td></tr>
+        <tr><td>18</td><td>135</td><td>460</td><td>210</td><td>250</td></tr>
+        <tr><td>19</td><td>145</td><td>470</td><td>210</td><td>250</td></tr>
+        <tr><td>20</td><td>150</td><td>480</td><td>210</td><td>250</td></tr>
+      </tbody>
+    </table></div>
+    <p class="small-note k">레벨표는 Cpt Hedge 기준이며, 건설 비용 25개와 Lv5 수치는 게임 화면과 같습니다. 하루 사용 한도는 Lv9(200)와 Lv16(250)에서 늘어납니다.</p>
+    <p class="small-note e">Table from Cpt Hedge; the 25-cell build cost and the Lv5 values match the in-game screen. The daily cap rises at Lv9 (200) and Lv16 (250).</p>
+    <p class="small-note j">表はCpt Hedgeによるもの。建設費25個とLv5の数値はゲーム画面と一致しています。1日の使用上限はLv9（200）とLv16（250）で増えます。</p>
+    <h4><span class="k">전체 전투 계획 33개 (해금 Lv · 괄호는 5성)</span><span class="e">All 33 Combat Plans (unlock Lv · 5★ in brackets)</span><span class="j">作戦計画一覧33種（解放Lv・カッコ内は5つ星）</span></h4>
     <div class="tbl"><table>
       <thead><tr><th>Lv</th><th><span class="k">계획</span><span class="e">Plan</span><span class="j">計画</span></th><th><span class="k">효과</span><span class="e">Effect</span><span class="j">効果</span></th></tr></thead>
       <tbody>
         <tr><td colspan="3"><span class="pill atk"><span class="k">공격</span><span class="e">Offense</span><span class="j">攻撃開始</span></span></td></tr>
-        <tr><td>11</td><td class="pn"><img class="pi" src="plan-06.png" width="36" height="36" alt=""><span class="k">선제 타격</span><span class="e">Preemptive Strike</span><span class="j">先制攻撃</span></td><td><span class="k">5분, 중립 건물·연맹센터 공격 3회: 상성 효과 +20% (40%), 상성 우위·전투력 차 30% 미만 부대와 우선 전투</span><span class="e">5 min, 3 attacks on neutral buildings / Alliance Centers: counter effect +20% (40%), targets squads you counter within 30% power</span><span class="j">5分間、中立施設・連盟センターへの最初の3回：相性ボーナス+20%（40%）、相性有利で戦力差30%未満の部隊を優先攻撃</span></td></tr>
-        <tr><td>12</td><td class="pn"><img class="pi" src="plan-13.png" width="36" height="36" alt=""><span class="k">표적 폭발</span><span class="e">Targeted Blast</span><span class="j">精密爆破</span></td><td><span class="k">5분, 기지·연맹센터 공격 한 번 출정에 5부대 연속 격파 시 내구도 +1,000 (2,000). 최대 3회, 집결 제외</span><span class="e">5 min, 5 squads beaten in one march vs a base / Alliance Center → +1,000 (2,000) durability damage. Max 3, not in rallies</span><span class="j">5分間、基地・連盟センター攻撃で5部隊連続撃破すると耐久値を追加で1,000（2,000）削る。最大3回、集結は対象外</span></td></tr>
-        <tr><td>13</td><td class="pn"><img class="pi" src="plan-07.png" width="36" height="36" alt=""><span class="k">정밀 타격</span><span class="e">Precision Strike</span><span class="j">精密攻撃</span></td><td><span class="k">10분, 다음 5회 공격에서 아군보다 약하고 차이 30% 이내 부대와 우선 전투</span><span class="e">10 min, next 5 attacks target squads up to 30% weaker first</span><span class="j">10分間、最初の5回の攻撃で戦力が自部隊より低く差が30%以内の部隊を優先攻撃</span></td></tr>
-        <tr><td>14</td><td class="pn"><img class="pi" src="plan-10.png" width="36" height="36" alt=""><span class="k">공성의 대가</span><span class="e">Siege Specialist</span><span class="j">攻城特化</span></td><td><span class="k">5분, 내구도 피해 +500 (1,000), 연소 중인 기지 첫 3회 공격 사기 +5% (10%), 남은 내구도 4,000 미만이면 강제 이동</span><span class="e">5 min, +500 (1,000) durability damage, +5% (10%) Morale on first 3 hits on burning bases, bases under 4,000 durability are blasted away</span><span class="j">5分間、削る耐久値+500（1,000）、炎上中の敵基地への最初の3回は士気+5%（10%）、残り耐久値4,000未満ならランダム移設</span></td></tr>
-        <tr><td>18</td><td class="pn"><img class="pi" src="plan-11.png" width="36" height="36" alt=""><span class="k">집결 나팔</span><span class="e">Bugle Call</span><span class="j">突撃の号令</span></td><td><span class="k">5분, 5부대 연속 격파 시 같은 건물 공격 중인 연맹원 사기 +1% (2%)</span><span class="e">5 min, 5 squads beaten in a row → +1% (2%) Morale for allies attacking that building</span><span class="j">5分間、5部隊連続撃破で同じ目標を攻撃中の盟友全員の士気+1%（2%）</span></td></tr>
-        <tr><td>20</td><td class="pn"><img class="pi" src="plan-23.png" width="36" height="36" alt=""><span class="k">수호자 군단</span><span class="e">Guardian Army</span><span class="j">守護者軍団</span></td><td><span class="k">5분, 건물 공격 중 전사한 부대가 수호자 군단(유닛 50%, 내구도 피해 10%, 최대 5부대)으로 모여 30초 뒤 자동 집결 공격</span><span class="e">5 min, fallen squads form a Guardian Army (50% units, 10% durability damage, up to 5 squads) that auto-rallies after 30 s</span><span class="j">5分間、施設攻撃で敗れた部隊が守護者軍団（兵士50%、耐久ダメージ10%、最大5部隊）になり、30秒後に集結攻撃</span></td></tr>
+        <tr><td>11</td><td class="pn"><img class="pi" src="plan-06.png" width="36" height="36" alt=""><span class="k">선제 타격</span><span class="e">Preemptive Strike</span><span class="j">先制攻撃</span></td><td><span class="k">10분, 중립 건물·연맹센터 공격 3회: 상성 효과 +20% (40%), 상성 우위·전투력 차 30% 미만 부대와 우선 전투. 맞는 부대가 없으면 횟수 미차감</span><span class="e">10 min, 3 attacks on neutral buildings / Alliance Centers: counter effect +20% (40%), targets squads you counter within 30% power. No use spent if none match</span><span class="j">10分間、中立施設・連盟センターへの3回の攻撃：相性ボーナス+20%（40%）、相性有利で戦力差30%未満の部隊を優先攻撃。該当なしなら回数は減らない</span></td></tr>
+        <tr><td>12</td><td class="pn"><img class="pi" src="plan-13.png" width="36" height="36" alt=""><span class="k">표적 폭발</span><span class="e">Targeted Blast</span><span class="j">精密爆破</span></td><td><span class="k">10분, 기지·연맹센터 공격 시 5부대 연속 격파하면 내구도 피해 +1,000 (2,000). 최대 3회, 집결 제외</span><span class="e">10 min, 5 squads beaten in a row vs a base / Alliance Center → +1,000 (2,000) durability damage. Max 3, not in rallies</span><span class="j">10分間、基地・連盟センター攻撃で5部隊連続撃破すると耐久値を追加で1,000（2,000）削る。最大3回、集結は対象外</span></td></tr>
+        <tr><td>13</td><td class="pn"><img class="pi" src="plan-07.png" width="36" height="36" alt=""><span class="k">정밀 타격</span><span class="e">Precision Strike</span><span class="j">精密攻撃</span></td><td><span class="k">15분, 중립 건물·연맹센터 공격 5회에서 아군보다 약하고 차이 30% 이내 부대와 우선 전투. 맞는 부대가 없으면 횟수 미차감</span><span class="e">15 min, 5 attacks on neutral buildings / Alliance Centers target squads up to 30% weaker first. No use spent if none match</span><span class="j">15分間、中立施設・連盟センターへの5回の攻撃で、戦力が自部隊より低く差が30%以内の部隊を優先攻撃。該当なしなら回数は減らない</span></td></tr>
+        <tr><td>14</td><td class="pn"><img class="pi" src="plan-10.png" width="36" height="36" alt=""><span class="k">공성의 대가</span><span class="e">Siege Specialist</span><span class="j">攻城特化</span></td><td><span class="k">10분, 내구도 피해 +500 (1,000), 연소 중인 적 기지 첫 3회 공격 사기 +5% (10%, 전투력 차 30% 이상이면 미적용), 남은 내구도 4,000 미만이면 즉시 날려 보냄</span><span class="e">10 min, +500 (1,000) durability damage, +5% (10%) Morale on first 3 hits on burning bases (not vs squads 30%+ apart in power), bases under 4,000 durability are blasted away</span><span class="j">10分間、削る耐久値+500（1,000）、炎上中の敵基地への最初の3回は士気+5%（10%、戦力差30%以上は対象外）、残り耐久値4,000未満なら即時移設</span></td></tr>
+        <tr><td>18</td><td class="pn"><img class="pi" src="plan-11.png" width="36" height="36" alt=""><span class="k">집결 나팔</span><span class="e">Bugle Call</span><span class="j">突撃の号令</span></td><td><span class="k">10분, 중립 건물·연맹센터 공격에서 5부대 연속 격파 시 같은 건물을 공격 중인 연맹원 전원 사기 +1% (2%), 5분 지속(다시 얻으면 시간 초기화)</span><span class="e">10 min, 5 squads beaten in a row vs a neutral building / Alliance Center → +1% (2%) Morale for all allies attacking it, for 5 min (timer resets if earned again)</span><span class="j">10分間、中立施設・連盟センター攻撃で5部隊連続撃破すると、同じ施設を攻撃中の盟友全員の士気+1%（2%）、5分間（再獲得で時間リセット）</span></td></tr>
+        <tr><td>20</td><td class="pn"><img class="pi" src="plan-23.png" width="36" height="36" alt=""><span class="k">수호자 군단</span><span class="e">Guardian Army</span><span class="j">守護者軍団</span></td><td><span class="k"><b>금가루 쟁탈전·진영 대결 전용.</b> 10분, 건물 공격 중 전사한 부대가 수호자 군단(최대 10부대, 부대당 내구도 피해 100)으로 모여 180초 뒤 집결 공격 1회. 내가 방어 측이면 다음 지원 수비 3회 사기 +20%(전투력 차 30% 초과 시 미적용)</span><span class="e"><b>Golddust Conquest and Faction Duel only.</b> 10 min, squads that fall attacking a building form a Guardian Army (up to 10 squads, 100 durability damage each) that rallies once after 180 s. If you are defending, your next 3 support defenses get +20% Morale (not vs a power gap over 30%)</span><span class="j"><b>金砂争奪戦・陣営対決専用。</b>10分間、施設攻撃で敗れた部隊が守護者軍団（最大10部隊、1部隊につき耐久ダメージ100）になり、180秒後に集結攻撃1回。防衛側なら次の支援防衛3回の士気+20%（戦力差30%超は対象外）</span></td></tr>
         <tr><td colspan="3"><span class="pill sup"><span class="k">지원</span><span class="e">Support</span><span class="j">支援役</span></span></td></tr>
         <tr><td>6</td><td class="pn"><img class="pi" src="plan-19.png" width="36" height="36" alt=""><span class="k">방어 반격</span><span class="e">Defense Counterstrike</span><span class="j">防御反撃</span></td><td><span class="k">3분, 본인 기지 방어 부대 사기 +15% (30%). 연맹원 지원 부대 제외</span><span class="e">3 min, +15% (30%) Morale for your own base defenders (not reinforcements)</span><span class="j">3分間、基地防衛部隊の士気+15%（30%）。盟友の駐留部隊は対象外</span></td></tr>
-        <tr><td>6</td><td>Garrisoned Troops <span class="tag"><span class="k">공식 한글명 미확인</span><span class="e">not in official list</span><span class="j">公式日本語名未確認</span></span></td><td><span class="k">주둔 중 다음 3전투에서 5분간 사기 +20%</span><span class="e">While garrisoned, +20% Morale for the next 3 battles (5 min)</span><span class="j">駐留中、次の3戦闘で5分間士気+20%</span></td></tr>
-        <tr><td>11</td><td class="pn"><img class="pi" src="plan-08.png" width="36" height="36" alt=""><span class="k">전투 응급 처치</span><span class="e">Combat First Aid</span><span class="j">戦地救急</span></td><td><span class="k">10분, 처음 5회 플레이어 간 전투 전사율 -10% (20%)</span><span class="e">10 min, first 5 PvP battles: Death Rate -10% (20%)</span><span class="j">10分間、最初の5回のPVP戦闘で戦死率-10%（20%）</span></td></tr>
+        <tr><td>6</td><td><span class="k">방어 협조 부대</span><span class="e">Garrisoned Troops</span><span class="j">防衛協力部隊</span></td><td><span class="k">10분, 연맹원 기지·중립 건물·연맹 건물의 다음 방어 협조 3회 사기 +20% (전투력 차 30% 이상이면 미적용·횟수 미차감)</span><span class="e">10 min, +20% Morale for your next 3 defenses of ally bases, neutral or alliance buildings (not vs a power gap of 30%+; no use spent)</span><span class="j">10分間、盟友の基地・中立施設・連盟施設での次の3回の協力防衛で士気+20%（戦力差30%以上は対象外、回数も減らない）</span></td></tr>
+        <tr><td>11</td><td class="pn"><img class="pi" src="plan-08.png" width="36" height="36" alt=""><span class="k">전투 응급 처치</span><span class="e">Combat First Aid</span><span class="j">戦地救急</span></td><td><span class="k">15분, 처음 5회 플레이어 간 전투 전사율 -10% (20%)</span><span class="e">15 min, first 5 PvP battles: Death Rate -10% (20%)</span><span class="j">15分間、最初の5回のPVP戦闘で戦死率-10%（20%）</span></td></tr>
         <tr><td>12</td><td class="pn"><img class="pi" src="plan-29.png" width="36" height="36" alt=""><span class="k">참호전</span><span class="e">Trench Warfare</span><span class="j">持久戦</span></td><td><span class="k">10분, 중립 건물·연맹센터 수비 3승 시 경상·중상·전사 유닛 30% (60%) 즉시 부활</span><span class="e">10 min, win 3 defenses → 30% (60%) of lost units revive instantly</span><span class="j">10分間、中立施設・連盟センターの防衛戦で最初の3勝時、軽傷・重傷・戦死兵士の30%（60%）が即時全快</span></td></tr>
         <tr><td>13</td><td class="pn"><img class="pi" src="plan-18.png" width="36" height="36" alt=""><span class="k">철거의 달인</span><span class="e">Demolition Expert</span><span class="j">解体専門家</span></td><td><span class="k">10분, 폐허 철거 시 내구도 +1,000 (2,000), 성공 시 본인과 이동한 연맹원 영웅 공격력 +0.5% (2.5%)</span><span class="e">10 min, +1,000 (2,000) damage on Ruins; on success +0.5% (2.5%) Hero Attack for you and allies who teleported in</span><span class="j">10分間、廃墟解体ごとに耐久値を追加で1,000（2,000）削り、解体後5分間は自身と移設した盟友の英雄攻撃力+0.5%（2.5%）</span></td></tr>
-        <tr><td>14</td><td class="pn"><img class="pi" src="plan-05.png" width="36" height="36" alt=""><span class="k">포로 수용소</span><span class="e">Prisoner Camp</span><span class="j">捕虜勧誘</span></td><td><span class="k">5분, 다음 3회 공격에서 전사한 적 유닛 30% (60%)를 포로로 전환해 주변 아군 5명과 나눔. Lv9 이상·수호자만, 하루 최대 1,000 (2,000)</span><span class="e">5 min, next 3 attacks turn 30% (60%) of killed Lv9+ units and Guardians into prisoners shared with 5 nearby allies, max 1,000 (2,000)/day</span><span class="j">5分間、最初の3回の攻撃で撃破した敵兵士の30%（60%）を捕虜に変換し、周囲の味方5名にも提供。Lv9以上と守護者のみ、1日最大1,000（2,000）体</span></td></tr>
+        <tr><td>14</td><td class="pn"><img class="pi" src="plan-05.png" width="36" height="36" alt=""><span class="k">포로 수용소</span><span class="e">Prisoner Camp</span><span class="j">捕虜勧誘</span></td><td><span class="k">15분, 연맹센터·중립 건물·기지 공격 5회: 치사율 +5%, 전사한 적 유닛 10%를 포로로 전환. 내가 30%, 나머지는 주변 연맹원 5명이 나눔. Lv9 이상·수호자만, 1인 하루 최대 500명</span><span class="e">15 min, 5 attacks on Alliance Centers, neutral buildings or bases: +5% Lethality, 10% of killed Lv9+ units and Protectors become prisoners. You get 30%, 5 nearby allies split the rest, max 500 per person per day</span><span class="j">15分間、連盟センター・中立施設・基地への5回の攻撃：致死率+5%、撃破した敵兵士の10%を捕虜に変換。自分が30%、残りは周囲の盟友5名で分配。Lv9以上と守護者のみ、1人1日最大500体</span></td></tr>
         <tr><td>16</td><td class="pn"><img class="pi" src="plan-09.png" width="36" height="36" alt=""><span class="k">연합 방어</span><span class="e">United Bastion</span><span class="j">鉄壁の連携</span></td><td><span class="k">3분, 내 기지에 주둔한 연맹원 부대(최대 5)마다 초당 내구도 +10 (20)</span><span class="e">3 min, each allied squad garrisoned in your base (max 5) restores 10 (20) durability/s</span><span class="j">3分間、自分の基地に駐留する盟友部隊1つにつき毎秒耐久値+10（20）、最大5部隊</span></td></tr>
         <tr><td>17</td><td class="pn"><img class="pi" src="plan-02.png" width="36" height="36" alt=""><span class="k">모래벌레 폭탄</span><span class="e">Sandworm Bomb</span><span class="j">砂虫ボム</span></td><td><span class="k">6칸 이내 아군 기지(자기 포함)에 설치, 3분 안에 제거 안 되면 반경 3칸 적 기지마다 내구도 1,000 (2,000). 기지 이동 시 제거, 10분 내 피격 기지 면역</span><span class="e">Plant on an ally base within 6 tiles (or your own); if not removed in 3 min, 1,000 (2,000) damage to each enemy base within 3 tiles. Removed on teleport; bases hit in the last 10 min are immune</span><span class="j">半径6マス以内の盟友の基地（自分を含む）に設置。3分以内に撤去されなければ爆発し、半径3マス以内の敵基地の耐久値をそれぞれ1,000（2,000）削る。移設で撤去、10分以内に被弾した基地は対象外</span></td></tr>
         <tr><td>19</td><td class="pn"><img class="pi" src="plan-04.png" width="36" height="36" alt=""><span class="k">위치 변경</span><span class="e">Transposition</span><span class="j">位置交換</span></td><td><span class="k">연맹원과 기지 위치 교환 (120초 안에 수락)</span><span class="e">Swap base positions with a member (accept within 120 s)</span><span class="j">盟友1人と基地の位置を入れ替え（120秒以内に承認）</span></td></tr>
         <tr><td>19</td><td class="pn"><img class="pi" src="plan-12.png" width="36" height="36" alt=""><span class="k">긴급 복구</span><span class="e">Emergency Recovery</span><span class="j">緊急回復</span></td><td><span class="k">병원 부상 유닛 3,000 (6,000)명 즉시 회복</span><span class="e">Heal 3,000 (6,000) wounded instantly</span><span class="j">入院中の重傷兵士3,000（6,000）体を即時全快</span></td></tr>
-        <tr><td>—</td><td><span class="k">긴급 요청</span><span class="e">Call for Help</span><span class="j">Call for Help <span class="tag">公式日本語名未確認</span></span></td><td><span class="k">다른 플레이어가 내 기지에 주둔하면 내구도 지속 회복 <span class="tag">해금 Lv 미확인</span></span><span class="e">Allies garrisoning your base restore its durability <span class="tag">unlock Lv unconfirmed</span></span><span class="j">他の指揮官が自分の基地に駐留すると耐久値が継続回復 <span class="tag">解放Lv未確認</span></span></td></tr>
         <tr><td colspan="3"><span class="pill dev"><span class="k">발전</span><span class="e">Development</span><span class="j">開発</span></span></td></tr>
         <tr><td>1</td><td class="pn"><img class="pi" src="plan-03.png" width="36" height="36" alt=""><span class="k">시즌 자원 공급</span><span class="e">Season Resource Supply</span><span class="j">シーズン資源補給</span></td><td><span class="k">미스릴 30,000 (60,000)</span><span class="e">Mithril 30,000 (60,000)</span><span class="j">ミスリル×30,000（60,000）</span></td></tr>
         <tr><td>1</td><td class="pn"><img class="pi" src="plan-20.png" width="36" height="36" alt=""><span class="k">성수 보급</span><span class="e">Sacred Water Supply</span><span class="j">聖水補給</span></td><td><span class="k">60분, 사막 미라 전투 승리마다 성수 +6,000 (12,000), 5회</span><span class="e">60 min, +6,000 (12,000) Sacred Water per Mummy win, 5 wins</span><span class="j">60分間、砂漠のミイラに勝利するたび聖水+6,000（12,000）、最初の5回</span></td></tr>
@@ -1261,16 +1308,22 @@ footer.src li { break-inside: avoid; }
         <tr><td>8</td><td class="pn"><img class="pi" src="plan-15.png" width="36" height="36" alt=""><span class="k">레이더 보급</span><span class="e">Radar Supplies</span><span class="j">レーダー補給</span></td><td><span class="k">레이더 임무 +10 (20)</span><span class="e">+10 (20) Radar Tasks</span><span class="j">レーダークエスト+10（20）件</span></td></tr>
         <tr><td>9</td><td class="pn"><img class="pi" src="plan-25.png" width="36" height="36" alt=""><span class="k">건설 / 테크 가속 보급</span><span class="e">Building / Research Speed-up Supplies</span><span class="j">建造加速補給 / 研究加速補給</span></td><td><span class="k">건설 또는 연구 가속 1시간 20 (40)</span><span class="e">20 (40) × 1h Construction or Research speedups</span><span class="j">1時間建設加速または研究加速×20（40）</span></td></tr>
         <tr><td>10</td><td class="pn"><img class="pi" src="plan-28.png" width="36" height="36" alt=""><span class="k">군비 경쟁 점수 보급</span><span class="e">Arms Race Point Supplies</span><span class="j">軍拡競争ポイント補給</span></td><td><span class="k">현재 군비 경쟁 단계 +30,000 (60,000), 초과분 이월 X</span><span class="e">+30,000 (60,000) in the current Arms Race stage, no carry-over</span><span class="j">進行中の軍拡競争+30,000（60,000）pt、上限超過分は持ち越し不可</span></td></tr>
+        <tr><td>12</td><td><span class="k">오아시스 작전</span><span class="e">Oasis Raid</span><span class="j">Oasis Raid <span class="tag">公式日本語名未確認</span></span></td><td><span class="k">11×11 범위를 녹지화(숨겨진 보물 발견 가능), 체력 50 아이템 4개. 지금 녹지화할 수 있는 지역에서만 사용</span><span class="e">Greens an 11×11 area (can reveal hidden treasure) and gives 4× 50 Stamina. Only where greening is currently possible</span><span class="j">11×11の範囲を緑化（隠された宝の発見も可能）、体力50アイテム×4。緑化可能なエリアのみ</span></td></tr>
+        <tr><td>13</td><td><span class="k">벌레 사냥</span><span class="e">Bug Hunt</span><span class="j">Bug Hunt <span class="tag">公式日本語名未確認</span></span></td><td><span class="k">대형 또는 거대 모래벌레 1마리를 즉시 처치, UR 자원 선택 보물상자 4개</span><span class="e">Instantly kills 1 Large or Giant Sandworm; 4 UR Resource Choice Chests</span><span class="j">大型または巨大砂虫1体を即時撃破、UR資源選択宝箱×4</span></td></tr>
         <tr><td>14</td><td class="pn"><img class="pi" src="plan-16.png" width="36" height="36" alt=""><span class="k">은밀한 임무 보급</span><span class="e">Secret Task Supplies</span><span class="j">極秘任務補給</span></td><td><span class="k">은밀한 기동대 임무 +2 (4), 비밀 발령 4 (8)</span><span class="e">+2 (4) Secret Mobile Squad tasks, 4 (8) Secret Orders</span><span class="j">極秘任務の回数+2（4）、秘密指令4（8）個</span></td></tr>
-        <tr><td>16</td><td class="pn"><img class="pi" src="plan-17.png" width="36" height="36" alt=""><span class="k">황금 모래벌레 보상</span><span class="e">Golden Sandworm's Bounty</span><span class="j">黄金砂虫の贈り物</span></td><td><span class="k">레이더 보상 10회 후 소환: 85% 작은(솔로, 다이아 400/800), 15% 큰(집결, 보물상자 10회 × 400/800, 1인 하루 5회)</span><span class="e">After 10 Radar rewards: 85% Small (solo, 400/800 Diamonds), 15% Large (rally, chest 10× 400/800, 5/day each)</span><span class="j">レーダークエスト報酬10回受取後：85%小型砂虫（個人、ダイヤ400/800）、15%大型砂虫（集結、宝箱10回×400/800、1人1日5回）</span></td></tr>
-        <tr><td>18</td><td class="pn"><img class="pi" src="plan-22.png" width="36" height="36" alt=""><span class="k">일시 수호자 강화</span><span class="e">Temporary Protector Boost</span><span class="j">一時守護者強化</span></td><td><span class="k">5분, 다음 3번 수호자 부대 사기 +5% (10%)</span><span class="e">5 min, next 3 Protector squad uses +5% (10%) Morale</span><span class="j">5分間、最初の3回の守護者部隊の士気+5%（10%）</span></td></tr>
+        <tr><td>16</td><td class="pn"><img class="pi" src="plan-17.png" width="36" height="36" alt=""><span class="k">황금 모래벌레 보상</span><span class="e">Golden Sandworm's Bounty</span><span class="j">黄金砂虫の贈り物</span></td><td><span class="k">레이더 보상 10회 후 소환: 85% 소형(단독, 다이아 400), 15% 대형(집결, 보물상자를 20회까지 수령, 매번 다이아 200, 1인 하루 5회)</span><span class="e">After 10 Radar rewards: 85% Small (solo, 400 Diamonds), 15% Large (rally; its chest can be claimed 20 times, 200 Diamonds each, 5/day per person)</span><span class="j">レーダー報酬10回受取後：85%小型砂虫（個人、ダイヤ400）、15%大型砂虫（集結、宝箱は20回まで受取可、毎回ダイヤ200、1人1日5回）</span></td></tr>
+        <tr><td>17</td><td><span class="k">다이아 선물</span><span class="e">Diamond Bounty</span><span class="j">Diamond Bounty <span class="tag">公式日本語名未確認</span></span></td><td><span class="k">다이아 400~1,000 무작위. 800을 넘으면 다이아 2,000이 든 행운의 선물 1개를 더 받아 공유 가능</span><span class="e">400–1,000 Diamonds at random. Above 800 you also get a 2,000-Diamond Lucky Gift to share</span><span class="j">ダイヤ400〜1,000をランダム獲得。800を超えるとダイヤ2,000入りのラッキーギフト1個も獲得し、共有可能</span></td></tr>
+        <tr><td>18</td><td class="pn"><img class="pi" src="plan-22.png" width="36" height="36" alt=""><span class="k">일시 수호자 강화</span><span class="e">Temporary Protector Boost</span><span class="j">一時守護者強化</span></td><td><span class="k">10분, 다음 3번 수호자 부대 사기 +5% (10%)</span><span class="e">10 min, next 3 Protector squad uses +5% (10%) Morale</span><span class="j">10分間、最初の3回の守護者部隊の士気+5%（10%）</span></td></tr>
       </tbody>
     </table></div>
+    <p class="small-note k">1성 효과와 해금 레벨은 게임 화면(2026-12-28) 기준, 괄호 안 5성 수치는 Cpt Hedge 기준입니다. 지원·공격 계획은 전투력 차이 조건을 꼭 확인하세요.</p>
+    <p class="small-note e">1★ effects and unlock levels are from the in-game screen (2026-12-28); 5★ values in brackets are from Cpt Hedge.</p>
+    <p class="small-note j">1つ星の効果と解放Lvはゲーム画面（2026-12-28）、カッコ内の5つ星の数値はCpt Hedgeによるものです。</p>
     <h4><span class="k">역할별 추천</span><span class="e">Best plans by role</span><span class="j">役割別のおすすめ</span></h4>
     <ul class="k">
       <li><b>성장:</b> 시즌 자원 공급, 성수 보급, 종말의 정예병 집결 전 현상금 부대, 가속·레이더·군비 경쟁.</li>
       <li><b>PvE:</b> 새 괴물 레벨이나 강한 보스 직전 내성 일시 증가.</li>
-      <li><b>방어:</b> 망자의 귀환·금가루 쟁탈전에 참호전·Garrisoned Troops, 기지 방어엔 연합 방어·방어 반격, 전투 후 긴급 복구.</li>
+      <li><b>방어:</b> 망자의 귀환·금가루 쟁탈전에 참호전·방어 협조 부대, 기지 방어엔 연합 방어·방어 반격, 전투 후 긴급 복구.</li>
       <li><b>공격:</b> 중립 건물엔 선제 타격·정밀 타격·집결 나팔, 기지·연맹센터엔 표적 폭발·공성의 대가·모래벌레 폭탄·수호자 군단. PvP 전사 감소엔 전투 응급 처치.</li>
     </ul>
     <ul class="e">
@@ -1282,8 +1335,24 @@ footer.src li { break-inside: avoid; }
     <ul class="j">
       <li><b>成長：</b>シーズン資源補給、聖水補給、終末精鋭の集結前に賞金稼ぎ隊、各種加速・レーダー・軍拡競争。</li>
       <li><b>PvE：</b>新しいモンスターレベルや強いボスの直前に一時耐性強化。</li>
-      <li><b>防衛：</b>亡者の逆襲・金砂争奪戦には持久戦・Garrisoned Troops、基地防衛には鉄壁の連携・防御反撃、戦闘後は緊急回復。</li>
+      <li><b>防衛：</b>亡者の逆襲・金砂争奪戦には持久戦・防衛協力部隊、基地防衛には鉄壁の連携・防御反撃、戦闘後は緊急回復。</li>
       <li><b>攻撃：</b>中立施設には先制攻撃・精密攻撃・突撃の号令、基地・連盟センターには精密爆破・攻城特化・砂虫ボム・守護者軍団。PvPの戦死を減らすなら戦地救急。</li>
+    </ul>
+    <h4><span class="k">겨울폭풍 전장에서 무료 체험 (공식)</span><span class="e">Free trial in the Winter Storm Battlefield (official)</span><span class="j">雪嵐の戦場で無料お試し（公式）</span></h4>
+    <ul class="k">
+      <li>S7 기간에는 겨울폭풍 전장에서 전투 계획을 무료로 써 볼 수 있습니다. 연산력이 들지 않고 군공도 주지 않으며, 효과는 그 전장 안에서만 적용됩니다.</li>
+      <li>처음 3종(판당 최대 3개): 연합 방어, 방어 반격, 방어 협조 부대.</li>
+      <li>4주차부터 6종 추가(모두 9종, 판당 최대 5개): 모래벌레 폭탄, 정밀 타격, 선제 타격, 공성의 대가, 집결 나팔, 표적 폭발. 계획마다 한 판에 한 번만 쓸 수 있습니다.</li>
+    </ul>
+    <ul class="e">
+      <li>During S7 you can try Combat Plans for free in the Winter Storm Battlefield. They cost no Compute Power, give no War Merit, and work only there.</li>
+      <li>First 3 (bring up to 3 per match): United Bastion, Defense Counterstrike, Garrisoned Troops.</li>
+      <li>From week 4, 6 more (9 in total, bring up to 5): Sandworm Bomb, Precision Strike, Preemptive Strike, Siege Specialist, Bugle Call, Targeted Blast. Each plan works once per match.</li>
+    </ul>
+    <ul class="j">
+      <li>S7期間中は雪嵐の戦場で作戦計画を無料で試せます。Compute Powerを消費せず、軍功ももらえず、効果はその戦場内だけです。</li>
+      <li>最初の3種（1試合に最大3つ）：鉄壁の連携、防御反撃、防衛協力部隊。</li>
+      <li>第4週から6種追加（計9種、1試合に最大5つ）：砂虫ボム、精密攻撃、先制攻撃、攻城特化、突撃の号令、精密爆破。各計画は1試合に1回だけ使えます。</li>
     </ul>
     <h4><span class="k">공식 상황별 활용 가이드</span><span class="e">Official guide by situation</span><span class="j">公式・状況別の活用ガイド</span></h4>
     <p class="small-note k">공식 위키 「전투 계획: 역할 분담과 전황에 따라 선택」. 각 계획을 누가(핵심 주력·주요 유저·협동 플레이어), 어떤 전황에서 쓰는지와 주의점이 정리돼 있습니다. 상자 안에서 스크롤하거나, 이미지를 누르면 크게 볼 수 있습니다.</p>
@@ -1314,18 +1383,22 @@ footer.src li { break-inside: avoid; }
         <tr><td><span class="k">저주 연구소</span><span class="e">Curse Research Lab</span><span class="j">Curse Research Lab <span class="tag">公式日本語名未確認</span></span></td><td><span class="k">성수</span><span class="e">Sacred Water</span><span class="j">聖水</span></td><td><span class="k">저주 내성 (주 수급원)</span><span class="e">Curse Resistance (main source)</span><span class="j">耐性（主な入手源）</span></td></tr>
         <tr><td><span class="k">축복의 샘</span><span class="e">Blessing Fountain</span><span class="j">Blessing Fountain <span class="tag">公式日本語名未確認</span></span></td><td><span class="k">미스릴</span><span class="e">Mithril</span><span class="j">ミスリル</span></td><td><span class="k">성수 생산 증가</span><span class="e">More Sacred Water</span><span class="j">聖水の生産を増やす</span></td></tr>
         <tr><td><span class="k">수호자 연병장</span><span class="e">Protector's Field</span><span class="j">Protector's Field <span class="tag">公式日本語名未確認</span></span></td><td><span class="k">성수·미스릴</span><span class="e">Sacred Water, Mithril</span><span class="j">聖水・ミスリル</span></td><td><span class="k">수호자 최대 보유량 증가</span><span class="e">Higher Protector cap</span><span class="j">守護者の上限を増やす</span></td></tr>
-        <tr><td><span class="k">전투 연구소</span><span class="e">Combat Lab</span><span class="j">作戦実験室</span></td><td><span class="k">파워셀</span><span class="e">Power Cells</span><span class="j">Power Cell</span></td><td><span class="k">전투 계획 해금·강화</span><span class="e">Unlock and upgrade Combat Plans</span><span class="j">作戦計画の解放・強化</span></td></tr>
+        <tr><td><span class="k">전투 연구소</span><span class="e">Combat Lab</span><span class="j">作戦実験室</span></td><td><span class="k">에너지배터리</span><span class="e">Power Cells</span><span class="j">Power Cell</span></td><td><span class="k">전투 계획 해금·강화</span><span class="e">Unlock and upgrade Combat Plans</span><span class="j">作戦計画の解放・強化</span></td></tr>
       </tbody>
     </table></div>
     <ul class="k">
       <li><b>저주 연구소 레벨별 내성:</b> Lv1–4는 레벨당 +250, Lv5–26은 +500, Lv27–30은 +750씩 올라 <b>Lv10 = 4,000 · Lv20 = 9,000 · Lv30 = 15,000</b>입니다. 레벨별 표와 필요한 성수는 「연구소 계산기」 탭에 있습니다.</li>
+      <li><b>저주 연구소 짓기:</b> 강철 700이 듭니다. 업그레이드에는 성수를 씁니다.</li>
+      <li><b>축복의 샘 짓는 조건:</b> 1번 샘은 저주 연구소 Lv1, 2번 샘은 1번 샘 Lv10, 3번 샘은 2번 샘 Lv10이 필요합니다.</li>
       <li><b>저주 내성:</b> 주간패스 +250(주간패스 전용 축복의 샘 추가). 축복의 샘은 레벨을 올린 뒤 수확할수록 많이 나옵니다(S3 팁).</li>
       <li><b>수호자:</b> 전사한 유닛 일부가 수호자로 바뀌고, 수호자의 나팔로도 얻습니다. 출정하면 돌아오지 않으니(다른 사람 집결 참여 포함) 중요한 전투에 쓰세요.</li>
       <li><b>모래벌레:</b> 연맹 전투로 충격파 게이지가 차면 마지막 충격파를 낸 사람 기지로 옵니다. 작은 모래벌레는 기지를 감싸 출정을 막고, 큰 모래벌레는 연맹센터 범위 밖 기지를 날려버립니다. 거대 모래벌레는 포획 지뢰로 찾습니다.</li>
-      <li>시즌이 끝나면 성수·미스릴·파워셀은 직업 경험치로 바뀌고, 시즌 건물과 수호자는 사라집니다.</li>
+      <li>시즌이 끝나면 성수·미스릴·에너지배터리는 직업 경험치로 바뀌고, 시즌 건물과 수호자는 사라집니다.</li>
     </ul>
     <ul class="e">
       <li><b>Resistance by lab level:</b> +250 per level up to Lv4, +500 from Lv5 to Lv26, +750 from Lv27 to Lv30, so <b>Lv10 = 4,000 · Lv20 = 9,000 · Lv30 = 15,000</b>. Full table and Sacred Water costs are in the "Lab calc" tab.</li>
+      <li><b>Building the Curse Research Lab:</b> costs 700 Iron. Upgrades use Sacred Water.</li>
+      <li><b>Unlocking Blessing Fountains:</b> the 1st needs Curse Research Lab Lv1, the 2nd needs the 1st at Lv10, and the 3rd needs the 2nd at Lv10.</li>
       <li><b>Curse Resistance:</b> Weekly Pass +250 (plus an extra Blessing Fountain). Level the fountain before harvesting for more output (S3 tip).</li>
       <li><b>Desert Protectors:</b> some fallen units become Protectors; Protector Horns give more. They never return after marching (rallies included), so save them for fights that matter.</li>
       <li><b>Sandworms:</b> alliance fights fill a Shock Wave bar; the worm goes to whoever caused the last wave. Small ones entangle your base, Large ones blast bases outside the Alliance Center range. Giant ones are found with the Trap Landmine.</li>
@@ -1333,6 +1406,8 @@ footer.src li { break-inside: avoid; }
     </ul>
     <ul class="j">
       <li><b>研究所レベル別の耐性：</b>Lv4までは1レベル+250、Lv5–26は+500、Lv27–30は+750で、<b>Lv10＝4,000・Lv20＝9,000・Lv30＝15,000</b>。レベル別の表と必要な聖水は「研究所計算」タブにあります。</li>
+      <li><b>Curse Research Labの建設：</b>鉄700が必要です。強化には聖水を使います。</li>
+      <li><b>Blessing Fountainの建設条件：</b>1つ目はCurse Research Lab Lv1、2つ目は1つ目のLv10、3つ目は2つ目のLv10が必要です。</li>
       <li><b>耐性：</b>週間パスで+250（専用の泉も追加）。聖水は施設レベルを上げてから収穫するほど多く取れます（S3のコツ）。</li>
       <li><b>守護者：</b>戦死した兵士の一部が守護者になり、守護者の角笛でも入手できます。出撃すると戻らない（他人の集結参加も含む）ので、大事な戦闘に使いましょう。</li>
       <li><b>砂虫：</b>連盟の戦闘で衝撃波ゲージが溜まると、最後の衝撃波を出した人の基地に現れます。小型砂虫は基地を巻き込んで出撃を封じ、大型砂虫は連盟センター範囲外の基地を吹き飛ばします。巨大砂虫はTrap Landmineで見つけます。</li>
@@ -1390,26 +1465,29 @@ footer.src li { break-inside: avoid; }
     <header><h3><span class="k">수호자 · 수호자 연병장</span><span class="e">Desert Protectors &amp; Protector's Field</span><span class="j">守護者・Protector's Field</span></h3></header>
     <ul class="k">
       <li><b>만드는 법:</b> S7에서는 잃은 병력 일부가 <b>자동으로</b> 수호자로 바뀌어 수호자 연병장 위에 쌓입니다. S3의 제단과 <b>연맹원 정찰기 전환 도움은 없어졌습니다.</b> 전환 비율(S3는 10%)은 S7에서 확인되지 않았습니다.</li>
+      <li><b>스킬 해제:</b> <b>기지에 보유한 수호자 수</b>가 아래 숫자에 닿으면 해제되고, 효과는 <b>수호자가 들어 있는 부대</b>에 적용됩니다. 스킬 창에는 「출정 시 수호자 수」 조건으로 나오니, 출정 직전에 보유 수가 모자라지 않는지 확인하세요.</li>
       <li><b>쓰는 법:</b> 영웅마다 병력 수의 1/10까지 데려갈 수 있고, 같은 레벨 병사보다 강합니다. 전투에 참여하면 돌아오지 않고, 전투 없이 돌아오면 그대로 남습니다.</li>
       <li><b>팁:</b> 시즌 초반 수호자 연병장은 <b>Lv10까지만</b> 올리세요. Lv11부터 미스릴이 들고(연구소 레벨 조건은 출처마다 다름), Lv10이면 수호자 기능을 다 쓸 수 있습니다.</li>
     </ul>
     <ul class="e">
       <li><b>How you get them:</b> in S7 some of the units you lose turn into Protectors <b>automatically</b> and gather above the Protector's Field. S3's Altar and <b>ally Recon Plane conversion are gone.</b> The conversion rate (10% in S3) is not confirmed for S7.</li>
+      <li><b>Unlocking skills:</b> each skill unlocks when the <b>Protectors held in your base</b> reach the number below, and applies to <b>squads that include Protectors</b>. The skill pop-up words it as the count "when marching", so check you still have enough right before you march.</li>
       <li><b>How they fight:</b> each hero carries up to 1/10 of its unit count; stronger than same-level soldiers. Those that fight don't return; those that don't fight come back.</li>
       <li><b>Tip:</b> early in the season keep Protector's Field at <b>Lv10</b>. From Lv11 it costs Mithril (sources differ on any extra lab-level requirement), and Lv10 already unlocks every Protector feature.</li>
     </ul>
     <ul class="j">
       <li><b>作り方：</b>S7では失った兵士の一部が<b>自動で</b>守護者になり、Protector's Fieldの上にたまります。S3の祭壇と<b>盟友の偵察機による変換手伝いはなくなりました。</b>変換率（S3は10%）はS7では未確認です。</li>
+      <li><b>スキルの解放：</b><b>基地にいる守護者の数</b>が下の数字に達すると解放され、<b>守護者を含む部隊</b>に効果が付きます。スキル画面では「出撃時の守護者数」と表示されるので、出撃直前に数が足りているか確認しましょう。</li>
       <li><b>使い方：</b>英雄ごとに兵数の1/10まで連れて行け、同レベルの兵士より強い。戦闘に参加すると戻らず、戦闘しなければ戻ります。</li>
       <li><b>コツ：</b>序盤のProtector's Fieldは<b>Lv10まで</b>。Lv11からミスリルが必要で（研究所レベルの条件は情報源で異なる）、Lv10で全機能が使えます。</li>
     </ul>
     <div class="tbl"><table>
-      <thead><tr><th><span class="k">연병장 배치 수</span><span class="e">Stationed</span><span class="j">配置数</span></th><th><span class="k">스킬</span><span class="e">Skill</span><span class="j">スキル</span></th><th><span class="k">효과</span><span class="e">Effect</span><span class="j">効果</span></th></tr></thead>
+      <thead><tr><th><span class="k">기지 보유 수호자</span><span class="e">Protectors in base</span><span class="j">基地の守護者数</span></th><th><span class="k">스킬</span><span class="e">Skill</span><span class="j">スキル</span></th><th><span class="k">효과</span><span class="e">Effect</span><span class="j">効果</span></th></tr></thead>
       <tbody>
-        <tr><td>500+</td><td>Power of Adaptation</td><td><span class="k">수호자 저주 내성 +250 (S3의 공격·방어·체력 +25%는 S7에서 빠진 것으로 보임)</span><span class="e">Protectors +250 Curse Resistance (S3's +25% ATK/DEF/HP appears removed in S7)</span><span class="j">守護者の耐性+250（S3の攻撃・防御・HP+25%はS7でなくなった模様）</span></td></tr>
-        <tr><td>750+</td><td>Giant Protector</td><td><span class="k">수호자 공격력 +25% (S7 신규, S3의 Death Shockwave 대체)</span><span class="e">Protector Attack +25% (new in S7, replaces S3's Death Shockwave)</span><span class="j">守護者の攻撃力+25%（S7新スキル、S3のDeath Shockwaveの代わり）</span></td></tr>
-        <tr><td>1,000+</td><td>Blue Flame Spell</td><td><span class="k">수호자를 데려간 부대가 기지 공격에 이기면 상대 기지를 1시간 동안 꺼지지 않는 푸른 불꽃으로 태움</span><span class="e">A squad with Protectors that wins a base attack sets it ablaze with blue flames for 1 hour</span><span class="j">守護者を連れた部隊が基地攻撃に勝つと、相手基地を1時間消えない青い炎で燃やす</span></td></tr>
-        <tr><td>1,250+</td><td>Protector Rally</td><td><span class="k">수호자 집결 가능(준비 1분, 참가자도 수호자 필요, 참가 행군 속도 3배)</span><span class="e">Protector Rally unlocked (1-min prep, joiners must carry Protectors, 3× march speed to join)</span><span class="j">守護者集結が可能（準備1分、参加者も守護者が必要、参加の行軍速度3倍）</span></td></tr>
+        <tr><td>500+</td><td><span class="k">적응의 힘</span><span class="e">Power of Adaptation</span><span class="j">Power of Adaptation</span></td><td><span class="k">수호자 저주 내성 +250. 설명에는 「능력치 증가」도 있지만, 게임 화면에 나오는 수치는 내성 +250뿐입니다(S3는 공격·방어·체력 +25%도 있었음).</span><span class="e">Protectors +250 Curse Resistance. The text also mentions higher stats, but +250 is the only number shown in game (S3 also had +25% ATK/DEF/HP).</span><span class="j">守護者の耐性+250。説明には能力値アップともありますが、ゲーム画面の数値は耐性+250のみです（S3は攻撃・防御・HP+25%もあり）。</span></td></tr>
+        <tr><td>750+</td><td><span class="k">거대 수호자</span><span class="e">Giant Protector</span><span class="j">Giant Protector</span></td><td><span class="k">수호자 공격력 +25% (S7 신규, S3의 Death Shockwave 대체)</span><span class="e">Protector Attack +25% (new in S7, replaces S3's Death Shockwave)</span><span class="j">守護者の攻撃力+25%（S7新スキル、S3のDeath Shockwaveの代わり）</span></td></tr>
+        <tr><td>1,000+</td><td><span class="k">청염의 저주</span><span class="e">Blue Flame Spell</span><span class="j">Blue Flame Spell</span></td><td><span class="k">수호자를 데려간 부대가 기지 공격에 이기면 상대 기지를 1시간 동안 끌 수 없는 파란 불꽃으로 태움. 직업 전문화를 배우면 더 강해짐</span><span class="e">A squad with Protectors that wins a base attack sets it ablaze with blue flames that can't be put out for 1 hour. Stronger with the matching Profession specialization</span><span class="j">守護者を連れた部隊が基地攻撃に勝つと、相手基地を1時間消せない青い炎で燃やす。職業の専門化を習得するとさらに強力</span></td></tr>
+        <tr><td>1,250+</td><td><span class="k">수호자 집결</span><span class="e">Protector Rally</span><span class="j">Protector Rally</span></td><td><span class="k">수호자 집결 가능(PvP 집결 준비 1분, 수호자가 있는 부대만 참가, 집결 참가·출정 행군 속도 3배(+200%). 참가자도 집결을 연 사람의 수호자 효과를 같이 받음)</span><span class="e">Protector Rally unlocked (1-min PvP rally, joiners must carry Protectors, 3× march speed (+200%) for joining and for the rally itself; joiners share the rally starter's Protector effects)</span><span class="j">守護者集結が可能（PvPの準備1分、守護者がいる部隊のみ参加可、集結への参加・出撃の行軍速度3倍（+200%）。参加者も集結を開いた人の守護者効果を受ける）</span></td></tr>
       </tbody>
     </table></div>
   </article>
@@ -1526,24 +1604,30 @@ footer.src li { break-inside: avoid; }
     <span class="when"><span class="k">9 · 12 · 16 · 19 · 23 · 26일차 (화·금)</span><span class="e">Days 9, 12, 16, 19, 23, 26 (Tue &amp; Fri)</span><span class="j">9・12・16・19・23・26日目（火・金）</span></span>
     <ul class="k">
       <li>공식: 연맹센터를 미라의 공격으로부터 지키고, 방어에 성공할 때마다 보상.</li>
-      <li>1회 30웨이브. 뚫리면 연맹센터 내구도가 깎이고, 0이 되면 폐허가 되어 남은 웨이브 보상이 사라집니다.</li>
-      <li><b>경고 시점에 연맹센터가 없거나 폐허면 보상 0.</b> 공격 중에 연맹센터를 옮겨도 적은 원래 자리를 계속 공격합니다.</li>
+      <li><b>공격 예고: 화·금 서버 00:00 (한국 11:00).</b> 이벤트 화면의 카운트다운이 끝나는 시각입니다. <b>그 전에 연맹센터를 지어 두세요.</b></li>
+      <li><b>공격 시작: 같은 날 서버 11:00~11:30 (한국 22:00~22:30).</b> Cpt Hedge는 11:00, LastWarTutorial은 11:30으로 적었으니 22시 전에 주둔을 끝내세요. 1분 간격으로 30웨이브, 30분 넘게 이어집니다.</li>
+      <li>1회 30웨이브. 막은 웨이브 수만큼 연맹 보상을 받습니다. 한 웨이브가 뚫리면 연맹센터 내구도가 깎이지만, <b>다음 웨이브를 막으면 보상은 계속 받습니다.</b> 내구도가 0이 되면 폐허가 되고, 그 뒤 웨이브는 보상이 없습니다.</li>
+      <li><b>침공 예고 때 연맹센터가 없거나 폐허면 방어 실패로 처리되어 보상이 없습니다.</b> 침공 도중에도 옮길 수는 있지만, 이미 출발한 괴물은 목표가 바뀌지 않아 그 웨이브는 방어 실패가 됩니다. (게임 규칙 설명)</li>
       <li>보상: 일반 웨이브 군공 150 등, 5번째마다 군공 1,200·다이아 300 등. 30웨이브 모두 막으면 1회당 <b>군공 10,800 + 다이아 1,800</b>.</li>
-      <li>준비: 연맹센터 미리 설치, 최대한 많이 주둔, 참호전·Garrisoned Troops 사용.</li>
+      <li>준비: 연맹센터 미리 설치, 최대한 많이 주둔, 참호전·방어 협조 부대 사용.</li>
     </ul>
     <ul class="e">
       <li>Official: defend your Alliance Center from mummy waves; every successful defense gives rewards.</li>
-      <li>30 waves per attack. Waves that get through hit durability; at 0 it becomes Ruins and the rest of the rewards are lost.</li>
-      <li><b>No Alliance Center at the warning = no rewards.</b> Moving it mid-attack doesn't help.</li>
+      <li><b>Warning: Tue &amp; Fri at 00:00 server time (11:00 KST).</b> This is when the countdown on the event page ends. <b>Have your Alliance Center built before then.</b></li>
+      <li><b>Attack: the same day at 11:00–11:30 server time (22:00–22:30 KST).</b> Cpt Hedge says 11:00, LastWarTutorial 11:30, so finish garrisoning before 11:00. 30 waves, 1 minute apart, lasting over 30 minutes.</li>
+      <li>30 waves per attack; the alliance is rewarded for each wave it holds. A wave that gets through lowers durability, but <b>you still earn rewards for later waves you hold</b>. At 0 durability it becomes Ruins and later waves give nothing.</li>
+      <li><b>If the Alliance Center is missing or in Ruins at the warning, it counts as a failed defense with no rewards.</b> You can move it mid-attack, but monsters already on the march keep their target, so that wave is lost. (In-game rules)</li>
       <li>Rewards: 150 War Merit per wave, 1,200 War Merit and 300 Diamonds every 5th. Hold all 30: <b>10,800 War Merit + 1,800 Diamonds</b> per attack.</li>
       <li>Prep: build the Alliance Center early, garrison as many as possible, use Trench Warfare and Garrisoned Troops.</li>
     </ul>
     <ul class="j">
       <li>公式：連盟センターをミイラの攻撃から守り、防衛に成功するたびに報酬を獲得。</li>
-      <li>1回30ウェーブ。突破されると連盟センターの耐久値が減り、0になると廃墟になって残りの報酬は得られません。</li>
-      <li><b>予告の時点で連盟センターがない、または廃墟なら報酬なし。</b>攻撃中に移しても敵は元の場所を攻撃し続けます。</li>
+      <li><b>攻撃の予告：火・金のサーバー00:00（日本時間11:00）。</b>イベント画面のカウントダウンが終わる時刻です。<b>それまでに連盟センターを建てておきましょう。</b></li>
+      <li><b>攻撃開始：同じ日のサーバー11:00〜11:30（日本時間22:00〜22:30）。</b>Cpt Hedgeは11:00、LastWarTutorialは11:30としているので、22時までに駐留を終えましょう。1分間隔で30ウェーブ、30分以上続きます。</li>
+      <li>1回30ウェーブ。防いだウェーブ数に応じて連盟報酬を獲得。突破されると連盟センターの耐久値が減りますが、<b>次のウェーブを防げば報酬は引き続きもらえます。</b>耐久値が0になると廃墟になり、その後のウェーブは報酬がありません。</li>
+      <li><b>予告の時点で連盟センターがない、または廃墟なら防衛失敗扱いで報酬なし。</b>攻撃中の移設はできますが、すでに出発したモンスターの目標は変わらず、そのウェーブは防衛失敗になります。（ゲーム内ルール）</li>
       <li>報酬：通常ウェーブ軍功150など、5ウェーブごとに軍功1,200・ダイヤ300など。30ウェーブすべて防げば1回で<b>軍功10,800＋ダイヤ1,800</b>。</li>
-      <li>準備：連盟センターを早めに設置、できるだけ多く駐留、持久戦・Garrisoned Troopsを使用。</li>
+      <li>準備：連盟センターを早めに設置、できるだけ多く駐留、持久戦・防衛協力部隊を使用。</li>
     </ul>
   </article>
 
@@ -1582,7 +1666,7 @@ footer.src li { break-inside: avoid; }
       <li>레벨 올리기 버튼은 없고, 연맹이 가진 금가루에 따라 레벨이 정해집니다(Lv20 = 3,165,000). 금가루가 줄면 레벨이 내려가고 부속 건물이 잠길 수 있습니다. 생산은 레벨당 시간당 120 금가루(Lv20 2,400).</li>
       <li>영지 안 연맹원 버프: 내구도 피해 +250, 행군 속도 +10%.</li>
       <li><b>이전:</b> R4·R5가 금가루 1,000으로 이전 자리를 먼저 짓습니다(옮길 때 추가 비용 없음). 이전 자리 사이 쿨타임 4시간, 하루 최대 6번. 한 번 놓은 자리는 못 옮기고, 100% 완성되면 보호가 풀려 공격받을 수 있습니다. 내구도가 다 차 있어야 옮길 수 있으니, 완성되면 바로 옮기세요.</li>
-      <li><b>12/18부터</b> 연맹센터끼리 최소 거리가 생겼습니다. 이미 있는 센터는 그대로지만, 다시 짓거나 옮길 때는 거리 조건을 지켜야 합니다(거리 수치 미공개).</li>
+      <li><b>12/18부터</b> 연맹센터끼리 최소 거리가 생겼습니다. 이미 있는 센터는 그대로지만, 다시 짓거나 옮길 때는 거리 조건을 지켜야 합니다(9칸 이상이라는 정보가 있지만 한 곳에서만 확인됨).</li>
     </ul>
     <ul class="e">
       <li>Produces Gold Dust and buffs members in range. <b>Bases in range are not knocked away by Large and Giant Sandworms.</b></li>
@@ -1591,7 +1675,7 @@ footer.src li { break-inside: avoid; }
       <li>There is no upgrade button: the level follows the Gold Dust the alliance holds (Lv20 = 3,165,000). Losing Gold Dust can drop the level and lock side buildings. It produces 120 Gold Dust/h per level (2,400 at Lv20).</li>
       <li>Members in the territory get +250 durability damage and +10% march speed.</li>
       <li><b>Relocation:</b> an R4 or R5 places a relocation spot for 1,000 Gold Dust (moving onto it costs nothing more). 4-hour cooldown between spots, up to 6 moves a day. Once placed it can't move; at 100% its protection ends and it can be attacked. You can only move when it is fully repaired, so move right after it completes.</li>
-      <li><b>Since Dec 18</b> there is a minimum distance between Alliance Centers. Existing centers are not affected, but rebuilding or relocating must respect it (distance not published).</li>
+      <li><b>Since Dec 18</b> there is a minimum distance between Alliance Centers. Existing centers are not affected, but rebuilding or relocating must respect it (at least 9 tiles, per a single source).</li>
     </ul>
     <ul class="j">
       <li>金砂を生産し、範囲内の連盟員にバフ。<b>範囲内の基地は大型・巨大砂虫に飛ばされません。</b></li>
@@ -1600,7 +1684,7 @@ footer.src li { break-inside: avoid; }
       <li>レベルアップボタンはなく、連盟が持つ金砂でレベルが決まります（Lv20＝3,165,000）。金砂が減るとレベルが下がり、付属施設がロックされることがあります。生産はレベルごとに毎時120金砂（Lv20で2,400）。</li>
       <li>領地内の連盟員バフ：耐久ダメージ+250、行軍速度+10%。</li>
       <li><b>移設：</b>R4・R5が金砂1,000で先に移設先を建てます（移る時の追加費用なし）。移設先どうしのクールタイム4時間、1日最大6回。一度置くと動かせず、100%完成すると保護が切れて攻撃されます。耐久値が満タンでないと移れないので、完成したらすぐ移りましょう。</li>
-      <li><b>12/18から</b>連盟センターどうしに最小距離ができました。既存のセンターはそのままですが、再建・移設の際は距離条件を守る必要があります（距離の数値は未公開）。</li>
+      <li><b>12/18から</b>連盟センターどうしに最小距離ができました。既存のセンターはそのままですが、再建・移設の際は距離条件を守る必要があります（9マス以上という情報がありますが、情報元は1つだけです）。</li>
     </ul>
     <div class="tbl"><table>
       <thead><tr><th><span class="k">센터 레벨</span><span class="e">Center Lv</span><span class="j">センターLv</span></th><th><span class="k">부속 건물</span><span class="e">Building</span><span class="j">付属施設</span></th><th><span class="k">생산</span><span class="e">Produces</span><span class="j">生産</span></th></tr></thead>
@@ -1611,9 +1695,9 @@ footer.src li { break-inside: avoid; }
         <tr><td>Lv20</td><td>Obelisk</td><td><span class="k">수호자의 나팔 시간당 6개 (Cpt Hedge 기준)</span><span class="e">6 Protector Horns/h (per Cpt Hedge)</span><span class="j">守護者の角笛毎時6個（Cpt Hedge基準）</span></td></tr>
       </tbody>
     </table></div>
-    <div class="callout warn k"><b>주의:</b> 부속 건물이 피해를 입으면 생산이 멈추고, 파괴되면 연맹 금가루가 일정 비율 줄어듭니다. <b>망자의 귀환 공격 단계에 옮기면 방어 실패</b>로 처리되고, 금가루 정복은 준비 단계가 시작되면 이전할 수 없습니다.</div>
-    <div class="callout warn e"><b>Careful:</b> a damaged building stops producing, and a destroyed one costs the alliance a share of its Gold Dust. <b>Moving during the Return of the Dead attack stage counts as a failed defense</b>, and you can't relocate once Gold Dust Conquest preparation starts.</div>
-    <div class="callout warn j"><b>注意：</b>付属施設が損傷すると生産が止まり、破壊されると連盟の金砂が一定割合減ります。<b>亡者の逆襲の攻撃段階に移設すると防衛失敗</b>扱いになり、金砂征服は準備段階が始まると移設できません。</div>
+    <div class="callout warn k"><b>주의:</b> 부속 건물이 피해를 입으면 생산이 멈추고, 파괴되면 연맹 금가루가 일정 비율 줄어듭니다. <b>망자의 귀환 도중에 옮기면 이미 출발한 웨이브는 방어 실패</b>로 처리되고, 금가루 정복은 준비 단계가 시작되면 이전할 수 없습니다.</div>
+    <div class="callout warn e"><b>Careful:</b> a damaged building stops producing, and a destroyed one costs the alliance a share of its Gold Dust. <b>If you move during Return of the Dead, waves already on the march count as failed defenses</b>, and you can't relocate once Gold Dust Conquest preparation starts.</div>
+    <div class="callout warn j"><b>注意：</b>付属施設が損傷すると生産が止まり、破壊されると連盟の金砂が一定割合減ります。<b>亡者の逆襲の途中で移設すると、すでに出発したウェーブは防衛失敗</b>扱いになり、金砂征服は準備段階が始まると移設できません。</div>
   </article>
   <!-- Oasis -->
   <article class="part" id="p-oasis">
@@ -1666,16 +1750,22 @@ footer.src li { break-inside: avoid; }
     <div class="callout official j"><b>公式の使用制限：</b>サンドワームの巣・烈火の嵐・雷霆パルスは議事堂争奪戦・陣営対決・金砂争奪戦でのみ、建築物メンテナンスは金砂争奪戦でのみ使用できます。</div>
     <ul class="k">
       <li>신규 4종: 웜홀, 모래벌레 둥지, 건물 유지 보수, 지정 돌파. 기존 스킬 귀환: 평온한 회귀 → 달의 위상 역전, 천둥 깃털 → 천둥 펄스, 군주 미사일 → 화염 폭풍.</li>
-      <li>신전 한도 3개(도시 8개와 별도). <b>모래벌레 신전과 거센 불꽃 신전은 동시에 가질 수 없습니다.</b></li>
+      <li><b>개방 시간:</b> 매주 월요일 서버 12:00, 1시간. 인접 영토는 필요 없습니다. 재사용 대기: <b>웜홀 1일, 나머지 6종 6일</b>.</li>
+      <li><b>12/18 변경:</b> 모래벌레 둥지·건물 유지 보수를 시전 중인 사람은 전투일이 아니어도 공격받을 수 있습니다. 금가루 쟁탈전 상대가 정해진 연맹은 화염 폭풍·모래벌레 둥지를 선전포고·초대 단계에 쓸 수 없고, 준비·전투 단계에 연맹센터 근처에서만 쓸 수 있습니다. 상대가 없는 연맹은 선전포고부터 전투 다음 날 0시까지 쓸 수 없습니다.</li>
+      <li>신전 한도 3개(도시 8개와 별도).<b>모래벌레 신전과 거센 불꽃 신전은 동시에 가질 수 없습니다.</b></li>
       <li>공격 스킬은 금가루 쟁탈전용으로 아끼세요. 예: 웜홀로 이동 → 화염 폭풍·모래벌레 둥지로 적 배치 교란, 또는 건물 유지 보수로 거점 유지 + 지정 돌파 순간에 화력 집중.</li>
     </ul>
     <ul class="e">
       <li>New: Wormhole, Sandworm Nest, Building Maintenance, Targeted Strike. Returning in new form: Tranquil Rewind → Lunar Inversion, Thunder Feathers → Thunder Pulse, Warlord Missile → Flame Storm.</li>
-      <li>Temple limit 3 (separate from 8 cities). <b>You can't hold a Sandworm Temple and an Inferno Temple at once.</b></li>
+      <li><b>Opening:</b> every Monday at 12:00 server time for 1 hour, no adjacent land needed. Cooldown: <b>Wormhole 1 day, the other six 6 days</b>.</li>
+      <li><b>Dec 18 change:</b> members channeling Sandworm Nest or Building Maintenance can be attacked on non-battle days too. Alliances with a Golddust target can't use Flame Storm or Sandworm Nest during Declaration and Invitation, only near the Alliance Center in Prep and Battle. Alliances without a target can't use them from Declaration until 00:00 the day after the battle.</li>
+      <li>Temple limit 3 (separate from 8 cities).<b>You can't hold a Sandworm Temple and an Inferno Temple at once.</b></li>
       <li>Save attack skills for Golddust Conquest. Example: Wormhole in, then Flame Storm or Sandworm Nest to break their setup; or hold with Building Maintenance and strike when Targeted Strike is active.</li>
     </ul>
     <ul class="j">
       <li>新規4種：ワームホール、サンドワームの巣、建築物メンテナンス、指定突破。定番スキルの再登場：安寧の回帰［月相逆転］、雷の嵐［雷霆パルス］、アレースミサイル［烈火の嵐］。</li>
+      <li><b>開放時間：</b>毎週月曜のサーバー12:00から1時間。隣接する領土は不要。クールダウン：<b>ワームホール1日、ほかの6種は6日</b>。</li>
+      <li><b>12/18の変更：</b>サンドワームの巣・建築物メンテナンスの発動中は、戦闘日以外でも攻撃されることがあります。金砂争奪戦の相手がいる連盟は、烈火の嵐・サンドワームの巣を宣戦・招待段階では使えず、準備・戦闘段階に連盟センター付近でのみ使えます。相手がいない連盟は、宣戦から戦闘翌日の0時まで使えません。</li>
       <li>神殿の上限は3（都市8とは別）。<b>砂虫の神殿と烈火の神殿は同時に保有できません。</b></li>
       <li>攻撃スキルは金砂争奪戦まで温存を。例：ワームホールで移動→烈火の嵐やサンドワームの巣で敵の配置を崩す、または建築物メンテナンスで陣地を固め、指定突破のタイミングで集中攻撃。</li>
     </ul>
@@ -1687,24 +1777,33 @@ footer.src li { break-inside: avoid; }
     <span class="when"><span class="k">금가루 24일부터 매주 수·토 · 국회 28일 · 진영 대결 49일</span><span class="e">Golddust from day 24, Wed &amp; Sat · Capitol day 28 · Duel day 49</span><span class="j">金砂 24日目から毎週水・土・議事堂 28日目・陣営対決 49日目</span></span>
     <ul class="k">
       <li><b>금가루 쟁탈전 (공식):</b> 매주 수요일과 토요일, 두 진영이 공격·방어 역할을 번갈아 맡습니다. 공격 진영 연맹은 상대 진영 연맹센터에 선전포고할 수 있고, 이기면 소속 진영이 금가루를 얻습니다.</li>
-      <li>날짜: 24 · 27 · 31 · 34 · 38 · 41 · 45 · 48일차.</li>
-      <li><b>국회 쟁탈전:</b> 4주차 일요일(28일차)에 서버의 국회(피라미드) 쟁탈.</li>
+      <li><b>공격 순서는 단순 교대가 아닙니다</b>(Cpt Hedge). Scarlet Legion 공격: 24 · 34 · 41 · 45일차 / Golden Tribe 공격: 27 · 31 · 38 · 48일차.</li>
+      <li><b>진행(서버 시간):</b> 전날 선전포고 → 당일 0–12시 초대 → 12:00 준비 → 12:30 전투(최대 40분).</li>
+      <li><b>약탈:</b> 부속 건물 하나당 3%(4개) + 연맹센터 6% = <b>최대 18%</b>. 연맹센터가 무너지면 전투가 끝나니 부속 건물부터 부수세요. 공격에 실패해도 부순 건물만큼은 얻습니다.</li>
+      <li>공격 연맹은 한 곳만 노릴 수 있고, 한 연맹을 최대 3개 연맹이 공격할 수 있습니다. 도와주러 온 연맹은 금가루를 잃지 않습니다.</li>
+      <li><b>국회 쟁탈전:</b> 4주차 일요일(28일차) 서버 12:00, 최대 4시간. 인접 영토 필요. 승리 연맹원: 성수 150,000, 미스릴 300,000, 군공 3,000, 전술 카드 팩 SSR 3·SR 2.</li>
       <li><b>진영 대결:</b> 49일차 「전투의 날」. 시즌 막바지 진영 간 마지막 결전.</li>
-      <li>3주차에 시즌 그룹의 서버들이 두 진영으로 나뉩니다.</li>
+      <li><b>진영 구성(3주차):</b> 15–16일차에 가장 강한 두 서버가 대표가 되고, 17–18일차에 각 서버 대통령이 진영을 고릅니다(진영당 최대 4개 서버). 19–21일차에 확정.</li>
     </ul>
     <ul class="e">
       <li><b>Golddust Conquest (official):</b> every Wednesday and Saturday the two factions swap attack and defense. Attacking alliances can declare on the other faction's Alliance Centers; wins give Gold Dust to their faction.</li>
-      <li>Days 24, 27, 31, 34, 38, 41, 45, 48.</li>
-      <li><b>Capitol Conquest:</b> the fight for your server's Great Pyramid on day 28 (Sunday of week 4).</li>
+      <li><b>The attack order is not a plain alternation</b> (Cpt Hedge). Scarlet Legion attacks on days 24, 34, 41, 45; Golden Tribe on days 27, 31, 38, 48.</li>
+      <li><b>Flow (server time):</b> declare the day before → invitations 00:00–12:00 → prep 12:00 → war 12:30 (up to 40 min).</li>
+      <li><b>Loot:</b> 3% per support building (4) + 6% for the Alliance Center = <b>18% max</b>. The war ends when the Center falls, so take the support buildings first. They count even if the attack fails.</li>
+      <li>One target per attacking alliance, up to 3 attackers per defender. Assisting alliances lose no Gold Dust.</li>
+      <li><b>Capitol Conquest:</b> day 28 (Sunday of week 4) at 12:00 server time, up to 4 hours, adjacent land required. Winning members: 150,000 Sacred Water, 300,000 Mithril, 3,000 War Merit, 3 SSR + 2 SR Tactics Card Packs.</li>
       <li><b>Faction Duel:</b> day 49, the final showdown between factions.</li>
-      <li>Warzones in a season group split into two factions in week 3.</li>
+      <li><b>Factions form in week 3:</b> days 15–16 the two strongest warzones become leaders, days 17–18 each president picks a side (max 4 warzones per faction), days 19–21 it is final.</li>
     </ul>
     <ul class="j">
       <li><b>金砂争奪戦（公式）：</b>毎週水曜と土曜、2つの陣営が攻撃側と防衛側を交代します。攻撃側の連盟は相手陣営の連盟センターに宣戦布告でき、勝利すると所属陣営が金砂を獲得します。</li>
-      <li>日程：24・27・31・34・38・41・45・48日目。</li>
-      <li><b>議事堂争奪戦：</b>第4週の日曜日（28日目）に自戦域の議事堂を争奪。</li>
+      <li><b>攻撃の順番は単純な交代ではありません</b>（Cpt Hedge）。Scarlet Legionの攻撃：24・34・41・45日目 / Golden Tribeの攻撃：27・31・38・48日目。</li>
+      <li><b>流れ（サーバー時間）：</b>前日に宣戦→当日0–12時に招待→12:00準備→12:30戦闘（最大40分）。</li>
+      <li><b>略奪：</b>付属施設1つにつき3%（4つ）＋連盟センター6%＝<b>最大18%</b>。連盟センターが落ちると戦闘が終わるので、付属施設から壊しましょう。攻撃に失敗しても壊した分は獲得できます。</li>
+      <li>攻撃側の連盟が狙えるのは1か所、1つの連盟を攻撃できるのは最大3連盟。支援に来た連盟は金砂を失いません。</li>
+      <li><b>議事堂争奪戦：</b>第4週の日曜日（28日目）サーバー12:00、最大4時間。隣接する領土が必要。勝利連盟のメンバー：聖水150,000、ミスリル300,000、軍功3,000、戦術カードパックSSR×3・SR×2。</li>
       <li><b>陣営対決：</b>49日目「開戦日」。シーズン終盤、陣営間の最終決戦です。</li>
-      <li>第3週にシーズングループのサーバーが2つの陣営に分かれます。</li>
+      <li><b>陣営の決定（第3週）：</b>15–16日目に最も強い2サーバーが代表になり、17–18日目に各サーバーの大統領が陣営を選択（1陣営最大4サーバー）。19–21日目に確定。</li>
     </ul>
   </article>
 
@@ -1753,13 +1852,57 @@ footer.src li { break-inside: avoid; }
     </ul>
   </article>
 
+  <!-- Desert Raid / Stronghold Raid -->
+  <article class="part" id="p-raid">
+    <header><h3><span class="k">사막 강습 · 요새 강습</span><span class="e">Desert Raid &amp; Stronghold Raid</span><span class="j">砂漠強襲・拠点強襲</span></h3></header>
+    <span class="when"><span class="k">사막 강습 29–56일차 · 요새 강습은 서버별 공지</span><span class="e">Desert Raid days 29–56 · Stronghold Raid by server notice</span><span class="j">砂漠強襲 29–56日目・拠点強襲はサーバーごとに告知</span></span>
+    <h4><span class="k">사막 강습 (S7 신규, 혼자 하는 공성)</span><span class="e">Desert Raid (new in S7, solo siege)</span><span class="j">砂漠強襲（S7新要素・ソロ攻城）</span></h4>
+    <ul class="k">
+      <li><b>공식:</b> 29일차부터 56일차까지 28일간, 84스테이지. 매일 새 스테이지가 열리고 스테이지마다 별 3개까지 얻습니다. 놓친 별은 다시 도전할 수 있습니다.</li>
+      <li>적 진형을 보고 병종과 배치할 칸을 고르면 부대가 알아서 싸웁니다. 붉은 구역에는 배치할 수 없습니다.</li>
+      <li>적 기지·자원 창고를 부수면 자원을 얻습니다(보상마다 한 번만). 5스테이지마다, 그리고 별 총합에 따라 추가 보상이 있습니다.</li>
+      <li><b>모집령</b>으로 병력을 모집하고, 같은 병력을 모아 레벨을 올립니다. 병력 레벨 합계가 오르면 기간 한정 시즌 버프가 열립니다.</li>
+      <li>Cpt Hedge 기준: 첫날 9스테이지, 이후 하루 3스테이지. 모집령은 하루 최대 20개이고 못 받은 한도는 이월됩니다(레이더 임무, 종말의 정예병, 좀비 등). 레벨 합계 200까지 채우면 건설·연구·훈련·치료 속도 각 +10%. 공략 사이트들은 종료일을 55일차로 적었습니다.</li>
+    </ul>
+    <ul class="e">
+      <li><b>Official:</b> days 29 to 56 (28 days), 84 stages. New stages open daily, up to 3 stars each, and you can replay for missed stars.</li>
+      <li>Check the enemy layout, pick units and tiles, and the troops fight on their own. No deploying in red areas.</li>
+      <li>Destroy the Enemy Base and Resource Depot for resources (each reward once). Extra rewards every 5 stages and by total stars.</li>
+      <li>Use <b>Recruit Orders</b> to recruit units; collect copies to level them. A higher combined unit level unlocks limited-time season buffs.</li>
+      <li>Per Cpt Hedge: 9 stages on the first day, then 3 a day. Up to 20 Recruit Orders a day, unused limit carries over (Radar Tasks, Doom Elites, zombies and more). At combined level 200: +10% each to Construction, Research, Training and Healing speed. Guide sites give day 55 as the end.</li>
+    </ul>
+    <ul class="j">
+      <li><b>公式：</b>29日目から56日目までの28日間、全84ステージ。毎日新しいステージが開き、各ステージ最大★3。逃した星は再挑戦できます。</li>
+      <li>敵の配置を見て兵種と配置マスを選ぶと、部隊が自動で戦います。赤いエリアには配置できません。</li>
+      <li>敵本部・資源倉庫を壊すと資源を獲得（各報酬1回のみ）。5ステージごとと星の合計で追加報酬があります。</li>
+      <li><b>募集令</b>で兵士を募集し、同じ兵士を集めてレベルを上げます。合計レベルが上がると期間限定のシーズンバフが解放されます。</li>
+      <li>Cpt Hedgeによると：初日9ステージ、以降1日3ステージ。募集令は1日最大20個で、未取得分は持ち越し（レーダークエスト、終末精鋭、ゾンビなど）。合計レベル200で建設・研究・訓練・治療速度が各+10%。攻略サイトは終了日を55日目としています。</li>
+    </ul>
+    <h4><span class="k">요새 강습 (실시간 1대1)</span><span class="e">Stronghold Raid (real-time 1v1)</span><span class="j">拠点強襲（リアルタイム1対1）</span></h4>
+    <ul class="k">
+      <li><b>우리 서버 일정은 아직 없습니다.</b> 공식 1차는 서버 3–164만, 2026-12-17 ~ 2027-01-20입니다. 다른 서버는 나중에 공지합니다.</li>
+      <li>조건: 기지 Lv20 이상. 정해진 시간 없이 언제든 참가. 랭킹전 매칭과 친구 대결이 있습니다.</li>
+      <li>육각 칸 전장에서 코인으로 땅을 차지하고 병영을 지어 적 기지를 부숩니다. 시간이 끝나면 칸이 더 많은 쪽이 이깁니다.</li>
+    </ul>
+    <ul class="e">
+      <li><b>No date for our server yet.</b> The official first wave is servers 3–164 only, Dec 17, 2026 to Jan 20, 2027. Others will be announced later.</li>
+      <li>Base Lv20 or above, play any time. Ranked Matchmaking and Friend Match.</li>
+      <li>On a hex map, spend Coins to claim tiles and build Barracks, then destroy the enemy Base. If time runs out, the side with more tiles wins.</li>
+    </ul>
+    <ul class="j">
+      <li><b>自サーバーの日程はまだありません。</b>公式の第1陣はサーバー3–164のみ、2026-12-17〜2027-01-20。ほかのサーバーは後日告知されます。</li>
+      <li>条件：基地Lv20以上。時間の決まりはなく、いつでも参加可能。ランキング戦とフレンド対戦があります。</li>
+      <li>六角マスの戦場でコインを使って土地を取り、兵舎を建てて敵の基地を壊します。時間切れならマスの多い側が勝ちです。</li>
+    </ul>
+  </article>
+
   <!-- Hero Awakening -->
   <article class="part" id="p-awake">
     <header><h3><span class="k">영웅 각성</span><span class="e">Hero Awakening</span><span class="j">英雄覚醒</span></h3></header>
     <span class="when"><span class="k">1·3·5주 · 4일차 세 명 동시 개방</span><span class="e">Weeks 1, 3, 5 · all three open on day 4</span><span class="j">第1・3・5週・4日目に3人同時開放</span></span>
-    <div class="callout official k"><b>공식:</b> 칼리·맥그리거·머피 3명의 각성이 동시에 열립니다. 원하는 영웅을 골라 집중 육성하고, 조건을 채우면 붉은 별 등급까지 올려 각성 스킬을 해제합니다.</div>
-    <div class="callout official e"><b>Official:</b> Carlie, McGregor and Murphy open together. Pick one, focus it, and upgrade it to red stars to unlock its Awakened Skill.</div>
-    <div class="callout official j"><b>公式：</b>カーリー、マクレガー、マーフィーの3名の英雄覚醒が同時に解放。重点的に育成する英雄を選び、条件を達成して赤星まで強化すると覚醒スキルが解放されます。</div>
+    <div class="callout official k"><b>공식:</b> 칼리·맥그리거·머피 3명의 각성이 동시에 열립니다. 1주차에 세 명 모두 각성할 수 있고, 그다음 집중 육성할 영웅을 고릅니다. 조건을 채우면 붉은 별 등급까지 올려 각성 스킬을 해제합니다.</div>
+    <div class="callout official e"><b>Official:</b> Carlie, McGregor and Murphy open together, and all three can be awakened in week 1. After that, pick one to focus and upgrade it to red stars to unlock its Awakened Skill.</div>
+    <div class="callout official j"><b>公式：</b>カーリー、マクレガー、マーフィーの3名の英雄覚醒が同時に解放され、第1週に3人とも覚醒できます。その後、重点的に育成する英雄を選び、条件を達成して赤星まで強化すると覚醒スキルが解放されます。</div>
     <p class="k">조건: <b>5성 + 전속무기 Lv20 + 각성 조각 50개</b>. 각성 스킬은 전투당 1회, 쿨감 영향 없음. 스킬 메달로 강화(1성 최대 Lv20, 5성 최대 Lv40). <b>18일차(3주차 4일)부터 각성 별 교환</b>: S7에 각성한 영웅끼리만 바꿀 수 있고, S6 각성 영웅은 같은 날 열리는 S6 교환 탭에서 따로 바꿉니다. 기본 3회(최대 6회). 일부 가이드는 29일차로 표기합니다.</p>
     <p class="e">Requirements: <b>5★ + Exclusive Weapon Lv20 + 50 Awakening Shards</b>. Awakening skills fire once per battle and ignore cooldown reduction. Upgrade with Skill Medals (max Lv20 at 1★, Lv40 at 5★). <b>Awakening Swap from day 18 (week 3, day 4)</b>: only heroes awakened in S7 can be swapped with each other; S6-awakened heroes use a separate S6 swap tab that opens the same day. 3 attempts by default (up to 6). Some guides say day 29.</p>
     <p class="j">条件：<b>星5＋専用武器Lv20＋覚醒の欠片50個</b>。覚醒スキルは1戦闘1回、クールダウン短縮の影響なし。スキルメダルで強化（赤星1つで最大Lv20、5つで最大Lv40）。<b>18日目（第3週4日目）から覚醒の星の交換</b>：S7で覚醒した英雄どうしのみ交換でき、S6で覚醒した英雄は同じ日に開くS6交換タブで別に交換します。基本3回（最大6回）。29日目とするガイドもあります。</p>
@@ -1771,21 +1914,59 @@ footer.src li { break-inside: avoid; }
         <tr><td><span class="k">머피</span><span class="e">Murphy</span><span class="j">マーフィー</span></td><td><span class="k">탱크</span><span class="e">Tank</span><span class="j">戦車</span></td><td>Dawnbreak Bulwark · <span class="k">아군 전체 스킬 피해 -15% (5초)</span><span class="e">all allies -15% Tactics Damage (5 s)</span><span class="j">味方全体の戦術被ダメージ-15%（5秒）</span></td><td><span class="k">1성 최고 공격 아군 -30%, 3성 본인 -30%, 5성 탱크 영웅당 저항 중첩. 각성 시 HP +97,144</span><span class="e">1★ -30% on top-Attack ally, 3★ -30% on Murphy, 5★ Resist stack per Tank. HP +97,144 on awakening</span><span class="j">1つ星で攻撃力最大の味方-30%、3つ星で自身-30%、5つ星で戦車英雄ごとに耐性スタック。覚醒時HP+97,144</span></td></tr>
       </tbody>
     </table></div>
+    <h4><span class="k">1주차에 세 명 모두 각성하기 (공식)</span><span class="e">Awaken all three in week 1 (official)</span><span class="j">第1週に3人とも覚醒させる（公式）</span></h4>
+    <ol class="k">
+      <li><b>영웅 시련 3개를 먼저 끝냅니다.</b> 영웅마다 귀속 조각 10개(모두 30개). 다른 영웅에게 옮길 수 없습니다. 세 명 모두 10/50인지 확인하세요.</li>
+      <li>세계 원정 1차에서 <b>1,000점 → 선택상자Ⅲ 110개</b>를 받습니다. 여기까지 140개라서 두 명은 50/50, 한 명은 40/50이 됩니다.</li>
+      <li>남은 10개는 「각성 지원」 출석 상자로 채웁니다.</li>
+      <li>시련 조각을 받기 전이라면 <b>한 영웅에게 상자를 40개까지만</b> 쓰세요. 50개를 먼저 채우면 나중에 받는 시련 조각 10개가 쓸모없어집니다.</li>
+    </ol>
+    <ol class="e">
+      <li><b>Finish all three Hero's Trials first.</b> 10 bound shards per hero (30 total), not transferable. Check that every hero is at 10/50.</li>
+      <li>Reach <b>1,000 points in Global Expedition Phase 1 for 110 Choice Chest III</b>. That makes 140 shards: two heroes at 50/50 and one at 40/50.</li>
+      <li>Fill the last 10 with the Awakening Boost check-in chests.</li>
+      <li>If a hero's trial shards are still unclaimed, open <b>at most 40 chests for that hero</b>. Filling 50 first leaves 10 unusable trial shards.</li>
+    </ol>
+    <ol class="j">
+      <li><b>先に3つの英雄試練を終えます。</b>英雄ごとに専用の欠片10個（計30個）。ほかの英雄には移せません。3人とも10/50か確認しましょう。</li>
+      <li>世界遠征 第1期で<b>1,000pt→選択宝箱Ⅲ×110</b>。ここまでで140個になり、2人が50/50、1人が40/50になります。</li>
+      <li>残りの10個は「覚醒支援」のログイン報酬で補います。</li>
+      <li>試練の欠片を受け取る前なら、<b>1人に使うボックスは40個まで</b>。先に50個にすると、後で届く試練の欠片10個が無駄になります。</li>
+    </ol>
+    <h4><span class="k">각성 지원 (7일 출석 이벤트)</span><span class="e">Awakening Boost (7-day login event)</span><span class="j">覚醒支援（7日間ログインイベント）</span></h4>
+    <p class="k">매일 접속해서 보상을 받으면 됩니다. 7일 모두 받으면 <b>영웅 각성 조각 선택상자Ⅲ 25개</b>로, 세 명 각성에 모자라는 10개를 채우고도 남습니다.</p>
+    <p class="e">Log in and claim each day. All 7 days give <b>25 Hero Awakening Shard Choice Chest III</b>, more than enough for the last 10 shards you need to awaken all three.</p>
+    <p class="j">毎日ログインして受け取ります。7日分すべてで<b>覚醒かけら選択宝箱Ⅲ×25</b>。3人の覚醒に足りない10個を補っても余ります。</p>
+    <div class="tbl"><table>
+      <thead><tr><th><span class="k">출석</span><span class="e">Login day</span><span class="j">ログイン</span></th><th><span class="k">보상</span><span class="e">Reward</span><span class="j">報酬</span></th></tr></thead>
+      <tbody>
+        <tr><td><span class="k">1일 차</span><span class="e">Day 1</span><span class="j">1日目</span></td><td><b><span class="k">선택상자Ⅲ 5개</span><span class="e">Choice Chest III ×5</span><span class="j">選択宝箱Ⅲ×5</span></b></td></tr>
+        <tr><td><span class="k">2일 차</span><span class="e">Day 2</span><span class="j">2日目</span></td><td><span class="k">다이아 1,000 × 3</span><span class="e">1,000 Diamonds ×3</span><span class="j">ダイヤ1,000×3</span></td></tr>
+        <tr><td><span class="k">3일 차</span><span class="e">Day 3</span><span class="j">3日目</span></td><td><b><span class="k">선택상자Ⅲ 5개</span><span class="e">Choice Chest III ×5</span><span class="j">選択宝箱Ⅲ×5</span></b></td></tr>
+        <tr><td><span class="k">4일 차</span><span class="e">Day 4</span><span class="j">4日目</span></td><td><span class="k">1시간 가속 24개</span><span class="e">1h speedup ×24</span><span class="j">1時間加速×24</span></td></tr>
+        <tr><td><span class="k">5일 차</span><span class="e">Day 5</span><span class="j">5日目</span></td><td><b><span class="k">선택상자Ⅲ 5개</span><span class="e">Choice Chest III ×5</span><span class="j">選択宝箱Ⅲ×5</span></b></td></tr>
+        <tr><td><span class="k">6일 차</span><span class="e">Day 6</span><span class="j">6日目</span></td><td><span class="k">1시간 가속 24개</span><span class="e">1h speedup ×24</span><span class="j">1時間加速×24</span></td></tr>
+        <tr><td><span class="k">7일 차</span><span class="e">Day 7</span><span class="j">7日目</span></td><td><b><span class="k">선택상자Ⅲ 10개</span><span class="e">Choice Chest III ×10</span><span class="j">選択宝箱Ⅲ×10</span></b></td></tr>
+      </tbody>
+    </table></div>
+    <p class="small-note k">출처: 게임 화면(2026-12-28).</p>
+    <p class="small-note e">Source: in-game screen (2026-12-28).</p>
+    <p class="small-note j">出典：ゲーム画面（2026-12-28）。</p>
     <ul class="k">
-      <li>무료 조각: 7일 출석 「각성 부스트」 선택 상자 II 25개(1·3·5일 5개, 7일 10개), 세계 원정, 범용 각성 조각.</li>
+      <li>그 밖의 무료 조각: 세계 원정, 범용 각성 조각.</li>
       <li>S7 모집 배너(Legend Returns, Weapons of Legends)에 전속무기 조각이 있으니 모집권을 아끼세요.</li>
     </ul>
     <ul class="e">
-      <li>Free shards: 7-day Awakening Boost login (25 Choice Chest II: 5 on days 1, 3, 5 and 10 on day 7), Global Expedition, Universal Awakening Shards.</li>
+      <li>Other free shards: Global Expedition, Universal Awakening Shards.</li>
       <li>The S7 banners Legend Returns and Weapons of Legends include Exclusive Weapon shards; save your tickets.</li>
     </ul>
     <ul class="j">
-      <li>無料の欠片：7日間ログイン「Awakening Boost」の選択ボックスII×25（1・3・5日目に5個、7日目に10個）、世界遠征、汎用覚醒の欠片。</li>
+      <li>その他の無料の欠片：世界遠征、汎用覚醒の欠片。</li>
       <li>S7の募集バナー（Legend Returns、Weapons of Legends）に専用武器の欠片があるので、募集券を温存しましょう。</li>
     </ul>
-    <div class="callout warn k"><b>주의:</b> 군공 상점의 「영웅 각성 조각 선택 상자 II」는 S6 영웅(Kimberly·DVA·Tesla)용입니다. 이름이 같으니 사기 전에 확인하세요.</div>
-    <div class="callout warn e"><b>Careful:</b> the War Merit Shop "Hero Awakening Shard Choice Chest II" is for Season 6 heroes (Kimberly, DVA, Tesla). Same name, different heroes.</div>
-    <div class="callout warn j"><b>注意：</b>軍功交換所の「英雄覚醒の欠片 選択ボックスII」はS6英雄（Kimberly・DVA・Tesla）用です。名前が同じなので購入前に確認を。</div>
+    <div class="callout warn k"><b>주의:</b> 군공 상점의 「영웅 각성 조각 선택 상자 II」는 S6 영웅(Kimberly·DVA·Tesla)용입니다. S7 영웅용은 <b>Ⅲ</b>이니 사기 전에 숫자를 확인하세요.</div>
+    <div class="callout warn e"><b>Careful:</b> the War Merit Shop "Hero Awakening Shard Choice Chest II" is for Season 6 heroes (Kimberly, DVA, Tesla). The Season 7 one is <b>III</b>, so check the number before buying.</div>
+    <div class="callout warn j"><b>注意：</b>軍功交換所の「英雄覚醒の欠片 選択ボックスII」はS6英雄（Kimberly・DVA・Tesla）用です。S7英雄用は<b>Ⅲ</b>なので、購入前に数字を確認しましょう。</div>
   </article>
 
   <!-- Global Expedition -->
@@ -1794,19 +1975,19 @@ footer.src li { break-inside: avoid; }
     <span class="when"><span class="k">1차 4–17일 · 제2기 18–31일 · 제3기 32–49일</span><span class="e">Phase 1 days 4–17 · Phase 2 days 18–31 · Phase 3 days 32–49</span><span class="j">第1期 4–17日目・第2期 18–31日目・第3期 32–49日目</span></span>
     <ul class="k">
       <li>공식: 매 라운드 3명의 주요 영웅이 동시에 등장. 집중 육성할 영웅을 골라 진행하면서 보상을 받습니다.</li>
-      <li>라운드마다 칼리·맥그리거·머피 중 조각 받을 영웅 선택 → <b>한 명에 몰아주기</b>.</li>
+      <li><b>1차 원정 1,000점 → 영웅 각성 조각 선택상자Ⅲ 110개</b>(상자당 원하는 영웅 조각 1개, 공식). 한 명에 몰지 말고 세 명에게 나누세요. 순서는 「영웅 각성」 파트 참고.</li>
       <li>스테이지 1개 = 1점. 점수 이정표에서 해당 영웅 각성 조각, 이후 범용 각성 조각.</li>
       <li><b>코어 외 전술 카드 레벨이 원정 영웅 공격·방어를 올립니다.</b> 라운드 시작 전에 카드를 강화하세요.</li>
     </ul>
     <ul class="e">
       <li>Official: three featured heroes every round. Pick one to focus and earn rewards as you go.</li>
-      <li>Each phase choose Carlie, McGregor or Murphy for shards → <b>focus one hero</b>.</li>
+      <li><b>Phase 1, 1,000 points → 110 Hero Awakening Shard Choice Chest III</b> (1 shard of your choice each, official). Split them across all three heroes; see Hero Awakening for the order.</li>
       <li>1 point per stage; milestones give that hero's shards, then Universal Awakening Shards.</li>
       <li><b>Non-Core Tactics Card levels raise Expedition heroes' Attack and Defense.</b> Upgrade cards before each phase.</li>
     </ul>
     <ul class="j">
       <li>公式：各ラウンドで厳選された3名の英雄が同時に登場。重点的に育成する英雄を選んで進めながら報酬を獲得。</li>
-      <li>各期でカーリー・マクレガー・マーフィーから欠片を受け取る英雄を選択→<b>1人に集中</b>。</li>
+      <li><b>第1期 1,000pt → 覚醒かけら選択宝箱Ⅲ×110</b>（1個につき好きな英雄の欠片1個、公式）。1人に集中せず3人に分けましょう。順番は「英雄覚醒」を参照。</li>
       <li>1ステージ＝1pt。ポイント目標でその英雄の覚醒の欠片、その後は汎用覚醒の欠片。</li>
       <li><b>コア以外の戦術カードのレベルが遠征英雄の攻撃・防御を上げます。</b>各期の前にカードを強化しましょう。</li>
     </ul>
@@ -1838,21 +2019,21 @@ footer.src li { break-inside: avoid; }
 
   <!-- Season passes -->
   <article class="part" id="p-pass">
-    <header><h3><span class="k">시즌 패스 · 주간 패스 (무료 바우처)</span><span class="e">Season &amp; Weekly Pass (free vouchers)</span><span class="j">シーズンパス・週間パス（無料引換券）</span></h3></header>
-    <div class="callout official k"><b>S7 최대 변화:</b> 시즌 시작 때 우편으로 <b>S7 배틀 패스 바우처 2장</b>이 옵니다. 고급(Advanced)과 럭셔리(Luxury)는 <b>따로따로</b>라서, 둘 다 받으려면 바우처 2장을 모두 쓰세요.</div>
-    <div class="callout official e"><b>Biggest S7 change:</b> at season start you get <b>2 S7 Battle Pass Vouchers</b> by mail. Advanced and Luxury are <b>separate</b>, so use both vouchers to get both columns.</div>
-    <div class="callout official j"><b>S7最大の変化：</b>シーズン開始時に<b>S7バトルパス引換券2枚</b>がメールで届きます。アドバンスとラグジュアリーは<b>別々</b>なので、両方使いましょう。</div>
+    <header><h3><span class="k">시즌 배틀패스 (무료) · 주간 패스 (다이아)</span><span class="e">Season Battle Pass (free) &amp; Weekly Pass (Diamonds)</span><span class="j">シーズンバトルパス（無料）・週間パス（ダイヤ）</span></h3></header>
+    <div class="callout official k"><b>S7 최대 변화:</b> 시즌 시작 때 우편으로 <b>S7 배틀 패스 바우처 2장</b>이 옵니다. <b>일반 패스와 고급 패스를 둘 다 무료</b>로 받을 수 있습니다. 두 패스는 따로 켜야 하니 바우처 2장을 모두 쓰세요. (영문 이름: Advanced / Luxury)</div>
+    <div class="callout official e"><b>Biggest S7 change:</b> at season start you get <b>2 S7 Battle Pass Vouchers</b> by mail. <b>Both the Advanced and Luxury passes are free.</b> They are separate, so use both vouchers to get both columns.</div>
+    <div class="callout official j"><b>S7最大の変化：</b>シーズン開始時に<b>S7バトルパス引換券2枚</b>がメールで届きます。<b>アドバンスとラグジュアリーの両方が無料</b>です。別々に有効化するので、2枚とも使いましょう。</div>
     <ul class="k">
       <li><b>시즌 배틀 패스(49일):</b> 미스릴이 가장 많이 나오는 곳입니다. 패스를 켜면 일일 임무 보상(전투 준비 점수)을 두 번 받으니 <b>첫날 바로 사용</b>하세요.</li>
-      <li><b>주간 패스(다이아 1,000, 7일):</b> 전용 축복의 샘 추가, 저주 내성 +250, 행군 속도 증가, 미스릴 2만. 매일 수호자의 나팔 50, 체력 50, 미스릴 2만, 5분 가속 60, 전술 카드 팩 1. 8주차에는 살 수 없습니다.</li>
+      <li><b>주간 패스(7일): 현금 없이 다이아 1,000으로 살 수 있습니다.</b> 전용 축복의 샘 추가, 저주 내성 +250, 행군 속도 증가, 미스릴 2만. 매일 수호자의 나팔 50, 체력 50, 미스릴 2만, 5분 가속 60, 전술 카드 팩 1. 8주차에는 살 수 없습니다.</li>
     </ul>
     <ul class="e">
       <li><b>Season Battle Pass (49 days):</b> the biggest Mithril source. It doubles daily task rewards (Combat Readiness Points), so <b>redeem on day 1</b>.</li>
-      <li><b>Weekly Pass (1,000 Diamonds, 7 days):</b> extra Blessing Fountain, +250 Curse Resistance, March Speed, 20k Mithril. Daily: 50 Protector Horns, 50 stamina, 20k Mithril, 60× 5m speedups, 1 Tactics Card Pack. Not available in week 8.</li>
+      <li><b>Weekly Pass (7 days): buy it with 1,000 Diamonds, no cash needed.</b> Extra Blessing Fountain, +250 Curse Resistance, March Speed, 20k Mithril. Daily: 50 Protector Horns, 50 stamina, 20k Mithril, 60× 5m speedups, 1 Tactics Card Pack. Not available in week 8.</li>
     </ul>
     <ul class="j">
       <li><b>シーズンバトルパス（49日）：</b>ミスリルの最大の入手先。デイリー報酬（戦闘準備ポイント）が2倍になるので<b>初日にすぐ使用</b>。</li>
-      <li><b>週間パス（ダイヤ1,000・7日）：</b>専用の祝福の泉、耐性+250、行軍速度アップ、ミスリル2万。毎日：守護者の角笛50、体力50、ミスリル2万、5分加速60、戦術カードパック1。第8週は購入不可。</li>
+      <li><b>週間パス（7日）：課金なしでダイヤ1,000で購入できます。</b>専用の祝福の泉、耐性+250、行軍速度アップ、ミスリル2万。毎日：守護者の角笛50、体力50、ミスリル2万、5分加速60、戦術カードパック1。第8週は購入不可。</li>
     </ul>
   </article>
   <!-- Shop -->
@@ -1861,22 +2042,42 @@ footer.src li { break-inside: avoid; }
     <span class="when"><span class="k">1–8주 · 매주 갱신</span><span class="e">Weeks 1–8 · weekly refresh</span><span class="j">第1–8週・毎週更新</span></span>
     <ul class="k">
       <li>일일·주간 구매 한도는 안 사면 <b>이월</b>됩니다. 계급은 쓴 양이 아니라 <b>번 총량</b>으로 오릅니다.</li>
-      <li>군공 획득처: 토벌 작전 상위권 하루 40,000–56,000, 망자의 귀환 웨이브 150·1,200, 모래벌레 임무 200, Lv3 도시 첫 점령 2,000.</li>
+      <li>군공 획득처: 토벌 작전 상위권 하루 40,000–56,000, 망자의 귀환 웨이브 150·1,200, 모래벌레 임무 200, 전투 계획 사용 1회 300, 그날 첫 모래벌레 처치 1,000, 모래벌레 상자 10/30/60(하루 최대 1,500), 도시 첫 점령 1,600(Lv1)~2,600(Lv6), 요새 700~1,200.</li>
+      <li>일요일 토벌 작전 보상은 다음 주 군공으로 계산됩니다.</li>
     </ul>
     <ul class="e">
       <li>Unused daily/weekly stock <b>carries over</b>. Rank is based on <b>total earned</b>, not spent.</li>
-      <li>Sources: Purge Action top ranks 40,000–56,000/day, Return of the Dead 150 / 1,200 per wave, Sandworm missions 200, Lv3 city first capture 2,000.</li>
+      <li>Sources: Purge Action top ranks 40,000–56,000/day, Return of the Dead 150 / 1,200 per wave, Sandworm missions 200, each Combat Plan used 300, first sandworm kill of the day 1,000, sandworm chests 10/30/60 (up to 1,500/day), city first capture 1,600 (Lv1) to 2,600 (Lv6), stronghold 700–1,200.</li>
+      <li>Sunday's Purge Action rewards count toward the next week.</li>
     </ul>
     <ul class="j">
       <li>1日・1週間の購入上限は、買わなければ<b>持ち越し</b>されます。階級は使った量ではなく<b>獲得した総量</b>で上がります。</li>
-      <li>軍功の入手先：殲滅作戦の上位で1日40,000–56,000、亡者の逆襲のウェーブ150・1,200、砂虫任務200、Lv3都市の初占領2,000。</li>
+      <li>軍功の入手先：殲滅作戦の上位で1日40,000–56,000、亡者の逆襲のウェーブ150・1,200、砂虫任務200、作戦計画の使用1回300、その日最初の砂虫撃破1,000、砂虫の宝箱10/30/60（1日最大1,500）、都市の初占領1,600（Lv1）〜2,600（Lv6）、拠点700〜1,200。</li>
+      <li>日曜の殲滅作戦の報酬は翌週の軍功として計算されます。</li>
     </ul>
+    <h4><span class="k">계급 19단계와 저주 내성</span><span class="e">All 19 ranks and Curse Resistance</span><span class="j">19段階の階級と耐性</span></h4>
     <div class="tbl"><table>
-      <thead><tr><th>Faction War Rank</th><th><span class="k">누적 군공</span><span class="e">Total War Merit</span><span class="j">累計軍功</span></th><th><span class="k">해금</span><span class="e">Unlocks</span><span class="j">解放</span></th></tr></thead>
+      <thead><tr><th><span class="k">진영 계급 (황금 …)</span><span class="e">Rank (Golden …)</span><span class="j">階級（Golden …）</span></th><th><span class="k">누적 군공</span><span class="e">Total War Merit</span><span class="j">累計軍功</span></th><th><span class="k">저주 내성</span><span class="e">Curse Resistance</span><span class="j">耐性</span></th></tr></thead>
       <tbody>
-        <tr><td>Golden Vanguard II</td><td class="n">112,000</td><td><span class="k">7일차 · UR 전술 카드 팩 1</span><span class="e">Day 7 · UR Tactics Card Pack ×1</span><span class="j">7日目・UR戦術カードパック×1</span></td></tr>
-        <tr><td>Golden Warrior I</td><td class="n">392,000</td><td><span class="k">15일차 · UR 전술 카드 팩 1</span><span class="e">Day 15 · UR Tactics Card Pack ×1</span><span class="j">15日目・UR戦術カードパック×1</span></td></tr>
-        <tr><td>Golden Elite III</td><td class="n">704,420</td><td><span class="k">29일차 · UR 전술 카드 팩 1, 훈련 증서 / 36·43일 추가 품목</span><span class="e">Day 29 · UR Tactics Card Pack ×1, Training Certificate / more on days 36, 43</span><span class="j">29日目・UR戦術カードパック×1、訓練証書／36・43日目に追加商品</span></td></tr>
+        <tr><td><span class="k">신병</span><span class="e">Recruit</span><span class="j">Recruit</span></td><td class="n">0</td><td class="n">0</td></tr>
+        <tr><td><span class="k">정찰병 I / II</span><span class="e">Scout I / II</span><span class="j">Scout I / II</span></td><td class="n">12,000 / 30,000</td><td class="n">0</td></tr>
+        <tr><td><span class="k">선봉대 I / II / III</span><span class="e">Vanguard I / II / III</span><span class="j">Vanguard I / II / III</span></td><td class="n">60,000 / 112,000 / 166,000</td><td class="n"><b>+250</b></td></tr>
+        <tr><td><span class="k">수호병 I / II / III</span><span class="e">Guardian I / II / III</span><span class="j">Guardian I / II / III</span></td><td class="n">221,000 / 277,000 / 334,000</td><td class="n"><b>+500</b></td></tr>
+        <tr><td><span class="k">전사 I / II / III</span><span class="e">Warrior I / II / III</span><span class="j">Warrior I / II / III</span></td><td class="n">392,000 / 452,000 / 513,000</td><td class="n">+500</td></tr>
+        <tr><td><span class="k">정예 I / II / III</span><span class="e">Elite I / II / III</span><span class="j">Elite I / II / III</span></td><td class="n">575,000 / 638,000 / 704,420</td><td class="n">+500</td></tr>
+        <tr><td><span class="k">수호대 / 지휘관 / 대장 / 총사령관</span><span class="e">Guard / Commander / General / Supreme</span><span class="j">Guard / Commander / General / Supreme</span></td><td><span class="k">시즌 총 군공 순위 100 / 60 / 30 / 10위 안</span><span class="e">season War Merit top 100 / 60 / 30 / 10</span><span class="j">シーズン総軍功ランキング100 / 60 / 30 / 10位以内</span></td><td class="n">+500</td></tr>
+      </tbody>
+    </table></div>
+    <p class="small-note k">계급이 하나 오를 때마다 영웅 공격·방어·체력 +1%(최대 +15%). 마지막 네 계급은 정예 III에 오른 뒤 매주 순위 결산 때만 올라갈 수 있고, 순위에서 밀리면 내려갑니다. 한글 이름은 게임 화면 표기입니다. 출처: 게임 화면, Cpt Hedge, lastwarsurvival.com.</p>
+    <p class="small-note e">Each rank adds +1% Hero Attack, Defense and HP (max +15%). The last four ranks can be lost at the weekly settlement. Sources: Cpt Hedge, lastwarsurvival.com.</p>
+    <p class="small-note j">階級が1つ上がるごとに英雄の攻撃・防御・HP+1%（最大+15%）。最後の4階級は週間集計で下がることがあります。出典：Cpt Hedge、lastwarsurvival.com。</p>
+    <h4><span class="k">계급별 상점 해금</span><span class="e">Shop unlocks by rank</span><span class="j">階級ごとの商品解放</span></h4>
+    <div class="tbl"><table>
+      <thead><tr><th><span class="k">진영 계급</span><span class="e">Faction War Rank</span><span class="j">Faction War Rank</span></th><th><span class="k">누적 군공</span><span class="e">Total War Merit</span><span class="j">累計軍功</span></th><th><span class="k">해금</span><span class="e">Unlocks</span><span class="j">解放</span></th></tr></thead>
+      <tbody>
+        <tr><td><span class="k">황금 선봉대 II</span><span class="e">Golden Vanguard II</span><span class="j">Golden Vanguard II</span></td><td class="n">112,000</td><td><span class="k">7일차 · UR 전술 카드 팩 1</span><span class="e">Day 7 · UR Tactics Card Pack ×1</span><span class="j">7日目・UR戦術カードパック×1</span></td></tr>
+        <tr><td><span class="k">황금 전사 I</span><span class="e">Golden Warrior I</span><span class="j">Golden Warrior I</span></td><td class="n">392,000</td><td><span class="k">15일차 · UR 전술 카드 팩 1</span><span class="e">Day 15 · UR Tactics Card Pack ×1</span><span class="j">15日目・UR戦術カードパック×1</span></td></tr>
+        <tr><td><span class="k">황금 정예 III</span><span class="e">Golden Elite III</span><span class="j">Golden Elite III</span></td><td class="n">704,420</td><td><span class="k">29일차 · UR 전술 카드 팩 1, 훈련 증서 / 36·43일 추가 품목</span><span class="e">Day 29 · UR Tactics Card Pack ×1, Training Certificate / more on days 36, 43</span><span class="j">29日目・UR戦術カードパック×1、訓練証書／36・43日目に追加商品</span></td></tr>
       </tbody>
     </table></div>
     <div class="tbl"><table>
@@ -1905,7 +2106,7 @@ footer.src li { break-inside: avoid; }
       <li><b>시즌 중간 결산 (공식):</b> 연맹의 현재 금가루 수치에 따라 연맹 전원에게 지급. 1.8M↑ T1, 1.5–1.8M T2, 1.2–1.5M T3, 800K–1.2M T4, 600K–800K T5. <b>저주 연구소 Lv5 필요.</b></li>
       <li><b>시즌 결산 (공식):</b> 연맹의 금가루 순위에 따라 지급. 금가루 순위 또는 (총 군공 순위 + 최소 금가루)로 티어 결정.</li>
       <li>진영 보상: 이긴 진영 1위 보상, 진 진영 2위 보상. <b>저주 연구소 Lv20 필요.</b></li>
-      <li>개인 보상: 최종 계급 기준 우편. 시즌이 끝나기 전에 남은 군공·파워셀을 모두 쓰세요.</li>
+      <li>개인 보상: 최종 계급 기준 우편. 시즌이 끝나기 전에 남은 군공·에너지배터리를 모두 쓰세요.</li>
     </ul>
     <ul class="e">
       <li><b>Mid-Season Settlement (official):</b> every member is rewarded by the alliance's current Gold Dust. T1 1.8M+, T2 1.5–1.8M, T3 1.2–1.5M, T4 800K–1.2M, T5 600K–800K. <b>Curse Research Lab Lv5 required.</b></li>
@@ -1932,6 +2133,32 @@ footer.src li { break-inside: avoid; }
         <tr><td>8</td><td>121–999</td><td><span class="k">연맹 스킬 1회 성공 사용</span><span class="e">One successful Alliance Skill use</span><span class="j">連盟スキルを1回成功させる</span></td></tr>
       </tbody>
     </table></div>
+    <h4><span class="k">명예 포인트 보상 (Honor Points)</span><span class="e">Honor Points rewards</span><span class="j">Honor Points 報酬</span></h4>
+    <div class="tbl"><table>
+      <thead><tr><th><span class="k">연맹 순위</span><span class="e">Alliance rank</span><span class="j">連盟順位</span></th><th>Leader (1)</th><th>Tactician (4)</th><th><span class="k">그 외 역할</span><span class="e">Other roles</span><span class="j">その他の役割</span></th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td class="n">150K</td><td class="n">120K</td><td class="n">100K</td></tr>
+        <tr><td>2–3</td><td class="n">145K</td><td class="n">115K</td><td class="n">95K</td></tr>
+        <tr><td>4–10</td><td class="n">140K</td><td class="n">110K</td><td class="n">90K</td></tr>
+        <tr><td>11–20</td><td class="n">135K</td><td class="n">105K</td><td class="n">85K</td></tr>
+        <tr><td>21–50</td><td class="n">130K</td><td class="n">100K</td><td class="n">80K</td></tr>
+        <tr><td>51–80</td><td class="n">125K</td><td class="n">95K</td><td class="n">75K</td></tr>
+        <tr><td>81–120</td><td class="n">120K</td><td class="n">90K</td><td class="n">70K</td></tr>
+        <tr><td>121–999</td><td class="n">115K</td><td class="n">85K</td><td class="n">65K</td></tr>
+      </tbody>
+    </table></div>
+    <ul class="k">
+      <li>역할: Leader 1명, Tactician 4명, Core 15명, Elite 30명, Valued 50명. R5 또는 집사(Butler)가 정하고, 지급한 뒤에는 바꿀 수 없습니다.</li>
+      <li>1–10위 연맹은 Solar Temple 기지 스킨(30일)도 받습니다. 진영 보상은 승리 80K, 패배 65K. 중간 결산은 T1–T5 순서로 30K / 28K / 25K / 20K / 15K. 출처: LastWarTutorial(12/22).</li>
+    </ul>
+    <ul class="e">
+      <li>Roles: 1 Leader, 4 Tacticians, 15 Core, 30 Elite, 50 Valued. R5 or the Butler assigns them; final once sent.</li>
+      <li>Alliances ranked 1–10 also get the Solar Temple base skin (30 days). Faction reward: 80K for winners, 65K for the other side. Mid-season T1–T5: 30K / 28K / 25K / 20K / 15K. Source: LastWarTutorial (Dec 22).</li>
+    </ul>
+    <ul class="j">
+      <li>役割：Leader 1人、Tactician 4人、Core 15人、Elite 30人、Valued 50人。R5またはButlerが割り当て、配布後は変更できません。</li>
+      <li>1–10位の連盟はSolar Temple基地スキン（30日）も獲得。陣営報酬は勝利80K、敗北65K。中間集計はT1–T5の順に30K / 28K / 25K / 20K / 15K。出典：LastWarTutorial（12/22）。</li>
+    </ul>
   </article>
 
   <!-- Desert Storm -->
@@ -2006,6 +2233,10 @@ footer.src li { break-inside: avoid; }
       <li><a href="https://wiki.lastwar.com/ko/show/635" target="_blank" rel="noopener"><span class="k">공식 위키 · 연맹 스킬</span><span class="e">Official wiki · Alliance Skills</span><span class="j">公式Wiki・連盟スキル</span></a></li>
       <li><a href="https://wiki.lastwar.com/ko/show/624" target="_blank" rel="noopener"><span class="k">공식 위키 · 사막폭풍 전장</span><span class="e">Official wiki · Desert Storm</span><span class="j">公式Wiki・砂漠の戦場</span></a></li>
       <li><a href="https://wiki.lastwar.com/ko/show/620" target="_blank" rel="noopener"><span class="k">공식 위키 · S7 미리보기</span><span class="e">Official wiki · S7 preview</span><span class="j">公式Wiki・シーズン7プレビュー</span></a></li>
+      <li><a href="https://wiki.lastwar.com/ko/show/652" target="_blank" rel="noopener"><span class="k">공식 위키 · 영웅 3명 모두 각성하기</span><span class="e">Official wiki · Awaken all three heroes</span><span class="j">公式Wiki・英雄3人を初週に覚醒</span></a></li>
+      <li><a href="https://wiki.lastwar.com/ko/show/649" target="_blank" rel="noopener"><span class="k">공식 위키 · 사막 강습</span><span class="e">Official wiki · Desert Raid</span><span class="j">公式Wiki・砂漠強襲</span></a></li>
+      <li><a href="https://wiki.lastwar.com/ko/show/648" target="_blank" rel="noopener"><span class="k">공식 위키 · 요새 강습</span><span class="e">Official wiki · Stronghold Raid</span><span class="j">公式Wiki・拠点強襲</span></a></li>
+      <li><a href="https://wiki.lastwar.com/ko/show/643" target="_blank" rel="noopener"><span class="k">공식 위키 · 겨울폭풍 전장 전투 계획 체험</span><span class="e">Official wiki · Winter Storm Combat Plan trial</span><span class="j">公式Wiki・雪嵐の戦場 作戦計画お試し</span></a></li>
       <li><a href="https://cpt-hedge.com/guides/season-7-ultimate-guide" target="_blank" rel="noopener">Cpt Hedge · Season 7 Ultimate Guide</a></li>
       <li><a href="https://www.lastwartutorial.com/season-7-return-to-the-golden-realm/" target="_blank" rel="noopener">LastWarTutorial · Season 7 Overview</a></li>
       <li><a href="https://cpt-hedge.com/guides" target="_blank" rel="noopener">Cpt Hedge · <span class="k">가이드 목록 (Season 7 필터)</span><span class="e">Guides (Season 7 filter)</span><span class="j">ガイド一覧（Season 7）</span></a></li>
@@ -2033,7 +2264,7 @@ footer.src li { break-inside: avoid; }
         <legend><span class="k">추가 내성</span><span class="e">Extra resistance</span><span class="j">追加の耐性</span></legend>
         <label><input type="checkbox" id="lab-weekly" checked> <span class="k">주간 패스 +250</span><span class="e">Weekly Pass +250</span><span class="j">週間パス +250</span></label>
         <label><input type="checkbox" id="lab-temp"> <span class="k">「내성 일시 증가」 계획 +250 (60분)</span><span class="e">Temporary Resistance Boost plan +250 (60 min)</span><span class="j">「一時耐性強化」+250（60分）</span></label>
-        <label><input type="checkbox" id="lab-prot"> <span class="k">수호자 Power of Adaptation +250 (수호자 부대만)</span><span class="e">Protector Power of Adaptation +250 (Protector squads only)</span><span class="j">守護者 Power of Adaptation +250（守護者部隊のみ）</span></label>
+        <label><input type="checkbox" id="lab-prot"> <span class="k">수호자 「적응의 힘」 +250 (수호자 500 이상 보유 시, 수호자 부대만)</span><span class="e">Protector Power of Adaptation +250 (Protector squads only)</span><span class="j">守護者 Power of Adaptation +250（守護者部隊のみ）</span></label>
       </fieldset>
     </div>
     <div class="calc-out lab-out">
@@ -2075,6 +2306,15 @@ footer.src li { break-inside: avoid; }
       <p class="calc-hint k">「내성 일시 증가」 계획과 주간패스는 각각 +250입니다.</p>
       <p class="calc-hint e">The Temporary Resistance Boost plan and the Weekly Pass each add +250.</p>
       <p class="calc-hint j">「一時耐性強化」と週間パスはそれぞれ+250です。</p>
+      <label for="res-rank"><span class="k">계급이 오르면 미리 보기</span><span class="e">Preview a rank-up</span><span class="j">階級が上がった場合を試算</span></label>
+      <select id="res-rank" class="res-rank"></select>
+      <p class="calc-hint k">내 내성은 기지 화면 왼쪽 위 <b>방독면 아이콘 → 「상태 현황」의 「현재 내성」</b>에서 볼 수 있습니다.</p>
+      <p class="calc-hint e">Find yours at the top left of your base: tap the <b>gas mask icon</b> and read the current resistance.</p>
+      <p class="calc-hint j">自分の耐性は、基地画面左上の<b>ガスマスクのアイコン</b>をタップすると確認できます。</p>
+      <p class="calc-hint k">「현재 내성」에는 <b>지금 계급의 내성이 이미 들어 있습니다.</b> 그대로 넣고, 계급이 올랐을 때를 미리 보고 싶을 때만 고르세요.</p>
+      <p class="calc-hint e">The in-game number <b>already includes your current rank.</b> Enter it as is, and choose an option only to preview a rank-up.</p>
+      <p class="calc-hint j">ゲームに表示される耐性には<b>今の階級の分がすでに含まれています。</b>そのまま入力し、階級が上がった場合を試すときだけ選んでください。</p>
+      <p class="res-total" id="res-total" aria-live="polite"></p>
     </div>
     <div class="calc-out">
       <div class="res-card"><span class="rc-name"><span class="k">요새 보스</span><span class="e">Stronghold Boss</span><span class="j">拠点のボス</span></span><b id="out-boss">–</b><span class="rc-sub" id="out-boss-next"></span></div>
@@ -2332,9 +2572,9 @@ footer.src li { break-inside: avoid; }
     <p class="k">연맹원을 위해 만든 비공식 팬 가이드입니다. 틀린 내용이나 제안은 게임 안에서 #1017 서버 윈디에게 알려 주세요.</p>
     <p class="e">An unofficial fan guide made for alliance members. Spotted a mistake or have an idea? Message Windy on server #1017 in game.</p>
     <p class="j">連盟メンバーのために作った非公式ファンガイドです。誤りやご意見は、ゲーム内で#1017サーバーのWindyまでお知らせください。</p>
-    <p class="fine k">정보 출처: Last War 공식 위키 · Cpt Hedgehog's Battle HQ · LastWarTutorial · 마지막 업데이트 2026-12-21<br>Last War: Survival 및 FunFly Pte. Ltd.와 관련이 없습니다. 게임 이미지와 상표의 권리는 각 소유자에게 있습니다.</p>
-    <p class="fine e">Sources: official Last War wiki · Cpt Hedgehog's Battle HQ · LastWarTutorial · Last updated 2026-12-21<br>Not affiliated with Last War: Survival or FunFly Pte. Ltd. Game images and trademarks belong to their owners.</p>
-    <p class="fine j">情報元：Last War 公式Wiki・Cpt Hedgehog's Battle HQ・LastWarTutorial・最終更新 2026-12-21<br>Last War: Survival および FunFly Pte. Ltd. とは関係ありません。ゲーム画像と商標の権利は各権利者に帰属します。</p>
+    <p class="fine k">정보 출처: Last War 공식 위키 · Cpt Hedgehog's Battle HQ · LastWarTutorial · 마지막 업데이트 2026-12-28<br>Last War: Survival 및 FunFly Pte. Ltd.와 관련이 없습니다. 게임 이미지와 상표의 권리는 각 소유자에게 있습니다.</p>
+    <p class="fine e">Sources: official Last War wiki · Cpt Hedgehog's Battle HQ · LastWarTutorial · Last updated 2026-12-28<br>Not affiliated with Last War: Survival or FunFly Pte. Ltd. Game images and trademarks belong to their owners.</p>
+    <p class="fine j">情報元：Last War 公式Wiki・Cpt Hedgehog's Battle HQ・LastWarTutorial・最終更新 2026-12-28<br>Last War: Survival および FunFly Pte. Ltd. とは関係ありません。ゲーム画像と商標の権利は各権利者に帰属します。</p>
   </div>
 </footer>
 
@@ -2366,7 +2606,7 @@ footer.src li { break-inside: avoid; }
     add(c[0], 'city', 'Lv' + c[1] + ' 도시 개방', 'Lv' + c[1] + ' cities open', 'Lv' + c[1] + '都市 開放');
   });
   [9, 12, 16, 19, 23, 26].forEach(function (d, i) {
-    add(d, 'dead', '망자의 귀환 ' + (i + 1) + '회차', 'Return of the Dead #' + (i + 1), '亡者の逆襲 ' + (i + 1) + '回目');
+    add(d, 'dead', '망자의 귀환 ' + (i + 1) + '회차 (서버 11:00~11:30)', 'Return of the Dead #' + (i + 1) + ' (11:00–11:30 server)', '亡者の逆襲 ' + (i + 1) + '回目（サーバー11:00〜11:30）');
   });
   [14, 21, 28, 35, 42].forEach(function (d) { add(d, 'trade', '무역센터 Lv1–2', 'Trade Post Lv1–2', '交易地 Lv1–2'); });
   [18, 25, 32, 39, 46].forEach(function (d) { add(d, 'trade', '무역센터 Lv3–4', 'Trade Post Lv3–4', '交易地 Lv3–4'); });
@@ -2384,12 +2624,13 @@ footer.src li { break-inside: avoid; }
   add(15, 'hero', '영웅 승급 개방', 'Hero Promotion opens', 'Hero Promotion 開放');
   // pre-season: the 14 days before day 1 (days -13 … 0). Only its start is dated officially.
   add(-13, 'pre', '프리시즌 시작 · 시즌 부스트', 'Pre-Season starts · Season Boosts', 'プレシーズン開始・シーズンブースト');
-  add(-13, 'pre', '시즌 미리보기 7일 · 시작일은 게임 공지 확인', 'Season Preview, 7 days · check in-game notice for start', 'シーズンプレビュー7日間・開始日はゲーム内告知で確認');
+  add(-6, 'pre', '시즌 미리보기 시작 (7일, 매일 1단계)', 'Season Preview starts (7 days, 1 stage a day)', 'シーズンプレビュー開始（7日間・毎日1段階）');
+  add(-2, 'pre', '프리시즌 국회 쟁탈전 (서버 12:00)', 'Pre-Season Capitol Conquest (12:00 server)', 'プレシーズン議事堂争奪戦（サーバー12:00）');
   add(0, 'pre', '내일 본 시즌 시작', 'Season starts tomorrow', '明日本シーズン開始');
   add(18, 'hero', '각성 별 교환 가능 (S7·S6 탭 따로)', 'Awakening Swap (separate S7 / S6 tabs)', '覚醒の星の交換（S7・S6タブ別）');
   add(29, 'city', '녹지화 2단계', 'Build an Oasis Phase 2', '緑化 第2段階');
-  [[7, 'Vanguard II'], [15, 'Warrior I'], [29, 'Elite III']].forEach(function (c) {
-    add(c[0], 'misc', 'UR 전술 카드 팩 (' + c[1] + ')', 'UR Tactics Card Pack (' + c[1] + ')', 'UR戦術カードパック（' + c[1] + '）');
+  [[7, 'Vanguard II', '선봉대 II'], [15, 'Warrior I', '전사 I'], [29, 'Elite III', '정예 III']].forEach(function (c) {
+    add(c[0], 'misc', 'UR 전술 카드 팩 (' + c[2] + ')', 'UR Tactics Card Pack (' + c[1] + ')', 'UR戦術カードパック（' + c[1] + '）');
   });
   // multi-day events shown as strips: [from, to, color, ko, en, ja]
   var RANGES = [
@@ -2398,7 +2639,8 @@ footer.src li { break-inside: avoid; }
     [1, 14, 'var(--ev-gold)', '요새 쟁탈전', 'Stronghold Conquest', '拠点争奪戦'],
     [1, 14, 'var(--ev-dead)', '모래벌레의 위협', 'Sandworm Crisis', 'Sandworm Crisis'],
     [15, 49, 'var(--ev-temple)', '벌레사냥 달인', 'Worm Slayer', '虫狩りの達人'],
-    [4, 49, 'var(--ev-hero)', '세계 원정', 'Global Expedition', '世界遠征']
+    [4, 49, 'var(--ev-hero)', '세계 원정', 'Global Expedition', '世界遠征'],
+    [29, 56, 'var(--ev-misc)', '사막 강습', 'Desert Raid', '砂漠強襲']
   ];
   var LEG = [
     ['pre', '프리시즌', 'Pre-Season', 'プレシーズン'], ['city', '도시·녹지화', 'Cities · Oasis', '都市・緑化'], ['dead', '망자의 귀환', 'Return of the Dead', '亡者の逆襲'],
@@ -2417,7 +2659,7 @@ footer.src li { break-inside: avoid; }
   var NOTE = { ko: '공식 일정은 1일차가 월요일 기준입니다. 고른 날짜는 월요일이 아니라서 요일이 공식 표기(화·금, 수·토 등)와 달라질 수 있습니다.',
                en: 'The official schedule assumes day 1 is a Monday. Your date is not a Monday, so weekdays may differ from the official ones (Tue/Fri, Wed/Sat).',
                ja: '公式日程は1日目が月曜日の前提です。選んだ日付は月曜日ではないため、曜日が公式（火・金、水・土など）と異なる場合があります。' };
-  var DEFAULT = '2027-02-22';
+  var DEFAULT = '2027-01-11'; // pre-season starts 2026-12-28 (Mon), season day 1 two weeks later
 
   var input = document.getElementById('cal-start');
   var grid = document.getElementById('cal-grid');
@@ -2447,7 +2689,11 @@ footer.src li { break-inside: avoid; }
   function render(dir) {
     var L = lang();
     var start = parse(input.value) || parse(DEFAULT);
-    if (input.value !== lastStart || !view) { view = new Date(start.getFullYear(), start.getMonth(), 1); lastStart = input.value; }
+    if (input.value !== lastStart || !view) {
+      // open on the current month while the (pre-)season is running, otherwise on the start month
+      var now = new Date(), nd = seasonDay(now, start), base = nd >= 1 - PRE && nd <= 56 ? now : start;
+      view = new Date(base.getFullYear(), base.getMonth(), 1); lastStart = input.value;
+    }
     var b = bounds(start);
     if (view < b[0]) view = b[0];
     if (view > b[1]) view = b[1];
@@ -2555,8 +2801,8 @@ footer.src li { break-inside: avoid; }
   monthBox.setAttribute('tabindex', '0');
   monthBox.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1); });
 
-  /* '2027-01-04' was the old default and got saved on every visit; treat it as "not chosen" */
-  try { var saved = localStorage.getItem('s7-start'); if (saved && saved !== '2027-01-04' && parse(saved)) input.value = saved; } catch (e) {}
+  /* old defaults got saved on every visit; treat them as "not chosen" */
+  try { var saved = localStorage.getItem('s7-start'); if (saved && ['2027-01-04', '2027-02-22'].indexOf(saved) < 0 && parse(saved)) input.value = saved; } catch (e) {}
   input.addEventListener('change', function () { render(); });
   input.addEventListener('input', function () { render(); });
   document.getElementById('cal-reset').addEventListener('click', function () { input.value = DEFAULT; render(); });
@@ -2620,9 +2866,24 @@ footer.src li { break-inside: avoid; }
   var NONE = { ko: '아직 없음', en: 'None yet', ja: 'まだなし' };
   function lang() { var l = document.documentElement.getAttribute('data-lang'); return l === 'en' || l === 'ja' ? l : 'ko'; }
 
+  // Faction War Rank bonus: totals, not cumulative (Vanguard +250, Guardian and above +500)
+  var rankSel = document.getElementById('res-rank');
+  var RANKS = [
+    ['none', 0, '지금 계급 그대로', 'My current rank', '今の階級のまま'],
+    ['up-van', 250, '신병·정찰병 → 황금 선봉대: +250', 'Recruit/Scout → Vanguard: +250', 'Recruit/Scout → Vanguard：+250'],
+    ['up-gua', 250, '선봉대 → 황금 수호병: +250', 'Vanguard → Guardian: +250', 'Vanguard → Guardian：+250'],
+    ['up-gua2', 500, '신병·정찰병 → 황금 수호병: +500', 'Recruit/Scout → Guardian: +500', 'Recruit/Scout → Guardian：+500']
+  ];
+  rankSel.innerHTML = RANKS.map(function (r) { return '<option value="' + r[0] + '"></option>'; }).join('');
+  try { var savedRank = localStorage.getItem('s7-res-rank'); if (RANKS.some(function (r) { return r[0] === savedRank; })) rankSel.value = savedRank; } catch (e) {}
+  var TOTAL = { ko: '계산에 쓰는 내성: ', en: 'Resistance used: ', ja: '計算に使う耐性：' };
+
   function update() {
-    var me = Math.max(0, Math.min(30000, parseInt(input.value, 10) || 0));
+    var base = Math.max(0, Math.min(30000, parseInt(input.value, 10) || 0));
     var L = lang();
+    RANKS.forEach(function (r, i) { rankSel.options[i].textContent = r[L === 'en' ? 3 : L === 'ja' ? 4 : 2]; });
+    var bonus = RANKS[rankSel.selectedIndex][1], me = base + bonus;
+    document.getElementById('res-total').textContent = TOTAL[L] + (bonus ? fmt(base) + ' + ' + fmt(bonus) + ' = ' : '') + fmt(me);
     [['boss', 'out-boss'], ['de', 'out-de'], ['zb', 'out-zb']].forEach(function (p) {
       var list = sets[p[0]];
       var b = best(list, me), n = nextOf(list, me);
@@ -2640,8 +2901,9 @@ footer.src li { break-inside: avoid; }
       rows.forEach(function (tr) { tr.classList.remove('cur'); if (+tr.getAttribute('data-res') <= me) last = tr; });
       if (last) last.classList.add('cur');
     });
-    try { localStorage.setItem('s7-res', String(me)); } catch (e) {}
+    try { localStorage.setItem('s7-res', String(base)); localStorage.setItem('s7-res-rank', rankSel.value); } catch (e) {}
   }
+  rankSel.addEventListener('change', update);
   try { var saved = localStorage.getItem('s7-res'); if (saved !== null) input.value = saved; } catch (e) {}
   input.addEventListener('input', update);
   document.getElementById('res-minus').addEventListener('click', function () { input.value = Math.max(0, (parseInt(input.value, 10) || 0) - 250); update(); });
